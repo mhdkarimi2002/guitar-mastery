@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f3eb">
+<meta name="description" content="Your personal nylon-string guitar practice studio.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com; img-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Stillnote — Guitar practice studio</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+ <a href="#today" class="brand"><span class="brand-mark" aria-hidden="true">∿</span><span>stillnote<span class="brand-sub">GUITAR STUDIO</span></span></a>
+ <nav id="nav" aria-label="Main navigation"></nav>
+ <div class="sidebar-bottom"><div class="sidebar-note">“Make the notes you play mean something.”</div><button id="theme" class="plain full">◐ &nbsp; Change appearance</button><button id="syncSide" class="plain full">↥ &nbsp; GitHub sync</button></div>
+</aside>
+<div class="workspace">
+<header class="topbar"><div class="top-left"><button id="menu" class="icon-btn mobile-only" aria-label="Toggle navigation">☰</button><span id="breadcrumb">Studio / Today</span></div><div class="top-right"><span id="syncStatus" class="sync-status"><i></i> Saved on device</span><button class="btn small secondary" data-go="settings">Sync settings</button></div></header>
+<main id="main" tabindex="-1"></main>
+<footer>Stillnote · A practice studio for fingerstyle, blues and ambient guitar.</footer>
+</div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="dialog"></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
