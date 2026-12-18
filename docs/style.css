@@ -12,3 +12,18 @@
 .phase-card:hover{border-color:var(--green2)}.phase-card h3{font:500 27px/1.1 Georgia,serif;letter-spacing:-.7px}.phase-card p{font-size:13px;flex:1}
 .phase-card .progress-row{margin-top:5px}.level-card.locked{background:var(--bg)}.level-card.locked .tag{background:var(--surface);border:1px solid var(--line);color:var(--muted)}
 .phase-section{padding:21px 0;border-top:1px solid var(--line)}.phase-section .section-title{align-items:flex-start}
+
+/* Each skill has a directly associated learning source, separate from the checkbox. */
+.skill-detail{flex:1;min-width:0}
+.skill-row{padding:13px 0}
+.skill-resources{display:grid;gap:6px;margin:6px 0 0 28px;min-width:0}
+.skill-resource{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;text-decoration:none;font-size:12px;line-height:1.45;min-width:0}
+.skill-resource:hover .resource-title{text-decoration:underline}
+.learn-label{font-size:10px;font-weight:750;line-height:1.5;color:var(--green);background:var(--soft);border-radius:4px;padding:1px 5px}
+.resource-title{font-weight:650;overflow-wrap:anywhere}
+.resource-provider{color:var(--muted);font-size:11px}
+.skill-focus{font-size:12px;line-height:1.5;margin:1px 0 0;color:var(--muted)}
+.skill-resources.compact-resource{margin-left:0}
+.skill-help{margin-top:4px}
+.search-skill>.muted{max-width:38%;text-align:right;overflow-wrap:anywhere}
+@media(max-width:550px){.skill-row{gap:7px}.skill-row .btn.small{font-size:11px;padding:6px 8px;white-space:nowrap}.skill-resources{margin-left:28px}.skill-resource{gap:4px}.resource-provider{width:100%;margin-left:0}.search-skill{flex-direction:column}.search-skill>.muted{max-width:none;text-align:left}}
