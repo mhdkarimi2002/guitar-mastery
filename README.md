@@ -10,7 +10,7 @@ In the repository's **Settings → Pages**, choose **Deploy from a branch**, **m
 
 ## What is included
 
-- Complete six-level curriculum (skills, exercises, 24 pieces, listening references, tone, projects, tests and free lessons)
+- Three sequential six-level learning paths (18 levels): Fingerstyle → Ambient → Blues, with 24 pieces, skills, tests and genre-specific practice. Future paths are preview-only until all six levels of the prior path pass.
 - Progress dashboard, weekly practice goal and journal
 - Song performance checklists, notes, readiness scoring, skill search
 - Timed routines, Web Audio metronome, simple twelve-bar blues backing, adaptive ear trainer, fretboard explorer and quiz, reference pitch tuner, local microphone recorder, emotion challenges
@@ -19,7 +19,7 @@ In the repository's **Settings → Pages**, choose **Deploy from a branch**, **m
 
 ## Data model and GitHub sync
 
-Personal progress is saved immediately to browser localStorage. On the site open Settings → GitHub sync. Create a **fine-grained personal access token** restricted to this repository with **Contents: read and write** and a sensible expiration. Enter it in the app, not in the repository or ChatGPT. Choose a long, unique encryption passphrase (12 characters minimum; random 5+ words or password-manager-generated is recommended). Use the same passphrase on other devices; each device can use its own scoped token.
+Personal progress is saved immediately to browser localStorage. The sequential curriculum keeps previous skill and song IDs; journal and review records are retained. The earlier mixed-course assessment records are not overwritten or counted as new genre-specific assessments. Genre-specific level tests and scores must be completed afresh. On the site open Settings → GitHub sync. Create a **fine-grained personal access token** restricted to this repository with **Contents: read and write** and a sensible expiration. Enter it in the app, not in the repository or ChatGPT. Choose a long, unique encryption passphrase (12 characters minimum; random 5+ words or password-manager-generated is recommended). Use the same passphrase on other devices; each device can use its own scoped token.
 
 Remote storage is `data/progress.enc.json` on `main`, written through the GitHub Contents API when connected. The site retrieves existing ciphertext, decrypts in browser, merges each record by timestamp, encrypts the merged state using AES-256-GCM and a fresh random 128-bit salt / 96-bit IV with PBKDF2-SHA256 (600,000 iterations), then commits via SHA-based concurrency checking. Sync runs on connection and after changes (debounced). A wrong passphrase never replaces existing ciphertext. A conflict retries once; local progress remains safe on failures. Deletions use tombstones. An automatic write may create a Pages rebuild; no public site output includes the data folder.
 

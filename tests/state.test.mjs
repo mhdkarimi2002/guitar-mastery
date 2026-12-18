@@ -1,13 +1,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {emptyState,writeRecord,mergeStates,weekDates,scheduleReview,encryptState,decryptState,syncWithGitHub} from '../docs/state.js';
-import {levels,allSongs,allSkills,allTasks,weekly,routines} from '../docs/curriculum.js';
+import {levels,genres,allSongs,allSkills,allTasks,weekly,routines,phaseWeek,isPhaseUnlocked,getCurrentLevel,isLevelReady} from '../docs/paths.js';
+import {allSkills as oldSkills,allSongs as oldSongs} from '../docs/curriculum.js';
 test('curriculum completeness and stable unique IDs',()=>{
- assert.equal(levels.length,6);assert.equal(allSongs.length,24);
+ assert.equal(levels.length,18);assert.equal(allSongs.length,24);
  assert.equal(weekly.reduce((s,d)=>s+d.minutes,0),540);
  for(const [m,r] of Object.entries(routines))assert.equal(r.reduce((s,d)=>s+d[1],0),Number(m));
  assert.equal(new Set(allTasks.map(t=>t.id)).size,allTasks.length);
  assert.ok(allSkills.length>200);
+ assert.deepEqual(genres.map(g=>g.name),['Fingerstyle','Ambient','Blues']);
+ assert.equal(genres.every(g=>g.levels.length===6),true);
+ assert.ok(oldSkills.every(s=>allSkills.some(t=>t.id===s.id&&t.text===s.text)));
+ assert.ok(oldSongs.every(s=>allSongs.some(t=>t.id===s.id&&t.title===s.title)));
+ for(const g of genres){assert.equal(phaseWeek(g.name).reduce((s,w)=>s+w.minutes,0),540);assert.ok(phaseWeek(g.name).every(w=>w.style===g.name));}
+ for(const l of levels){assert.ok(l.songs.every(s=>s.genre===l.genre));assert.ok(l.groups.every(g=>!['Fingerstyle','Ambient','Blues'].includes(g.name)||g.name===l.genre))}
  for(const l of levels){assert.ok(l.resources.length);assert.ok(l.exercises.length);assert.ok(l.tests.length)}
 });
 test('Saturday-Friday week and spaced review',()=>{
@@ -53,4 +60,27 @@ test('wrong passphrase stops before PUT',async()=>{
  const fake=async(url,params={})=>{if(params.method==='PUT')writes++;return new Response(JSON.stringify(url.includes('/contents/')?{sha:'abc',content:Buffer.from(JSON.stringify(encrypted)).toString('base64')}:{ }),{status:200})};
  await assert.rejects(syncWithGitHub({repo:'owner/repo',token:'fake',password:'incorrect-password',getLocal:emptyState,fetcher:fake}),/Could not decrypt/);
  assert.equal(writes,0);
+});
+
+test('phase progression uses mastery gates and preserves existing song and skill IDs',()=>{
+ const s=emptyState();const ready=l=>isLevelReady(l,s);
+ function pass(l){
+  for(const t of [...l.groups.flatMap(g=>g.tasks),...l.testTasks])writeRecord(s,'checks',t.id,true);
+  for(const song of l.songs)writeRecord(s,'songs',song.id,{stage:'mastered'});
+  writeRecord(s,'scores',l.key,{values:Array(10).fill(4)});
+ }
+ assert.equal(getCurrentLevel(ready).genre,'Fingerstyle');
+ assert.equal(isPhaseUnlocked('Fingerstyle',ready),true);
+ assert.equal(isPhaseUnlocked('Ambient',ready),false);
+ assert.equal(isPhaseUnlocked('Blues',ready),false);
+ // Prior mixed-course score must not count as a genre-specific assessment.
+ writeRecord(s,'scores','1',{values:Array(10).fill(5)}); assert.equal(ready(levels[0]),false);
+ for(const l of genres[0].levels.slice(0,-1))pass(l);
+ assert.equal(getCurrentLevel(ready).rank,6);
+ assert.equal(isPhaseUnlocked('Ambient',ready),false);
+ pass(genres[0].levels.at(-1));assert.equal(getCurrentLevel(ready).genre,'Ambient');
+ assert.equal(isPhaseUnlocked('Ambient',ready),true);assert.equal(isPhaseUnlocked('Blues',ready),false);
+ for(const l of genres[1].levels)pass(l);
+ assert.equal(getCurrentLevel(ready).genre,'Blues');assert.equal(isPhaseUnlocked('Blues',ready),true);
+ for(const l of genres[2].levels)pass(l);assert.ok(levels.every(ready));
 });

@@ -6,3 +6,9 @@
 @media(max-width:400px){.hero .ring{display:none}.level-grid{grid-template-columns:1fr}.top-right .btn{font-size:11px;padding:7px}.chart{gap:5px}.metric .label{font-size:11px}.metric .big{font-size:25px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 .fretboard button.fret{border:0;border-right:1px solid var(--line);border-radius:0;color:var(--ink);padding:0;cursor:pointer}.fretboard button.fret:disabled{opacity:1;cursor:default}.blues-bar:disabled{opacity:.9}.blues-bar.selected{background:var(--green);color:var(--surface);opacity:1}.tabs a{text-decoration:none;display:inline-block}.hero .btn:hover{filter:brightness(.93)}.nav-link .tag{margin-left:auto}.card .metric{padding:10px 0}.tool-options button.selected{border-color:var(--green2)}
+/* Sequential mastery paths */
+.phase-card{display:flex;flex-direction:column;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;text-decoration:none;color:var(--ink);min-width:0}
+.phase-card.current{border-color:var(--green2);background:var(--soft);box-shadow:var(--shadow)}
+.phase-card:hover{border-color:var(--green2)}.phase-card h3{font:500 27px/1.1 Georgia,serif;letter-spacing:-.7px}.phase-card p{font-size:13px;flex:1}
+.phase-card .progress-row{margin-top:5px}.level-card.locked{background:var(--bg)}.level-card.locked .tag{background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+.phase-section{padding:21px 0;border-top:1px solid var(--line)}.phase-section .section-title{align-items:flex-start}
