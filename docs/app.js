@@ -1,3 +1,4 @@
+import {mediaForSong,songMedia} from './song-media.js';
 import {resourcesForSkill} from './skill-resources.js';
 import {levels,genres,phaseWeek,phaseWeeks,allocation,routines,methods,scoreNames,songCriteria,emotionPrompts,skillTree,allSongs,allSkills,allTasks,sources,levelLabel,getCurrentLevel,isPhaseUnlocked,isLevelReady,taskLookup,songLookup} from './paths.js';
 import {STORAGE_KEY,emptyState,validateState,mergeStates,writeRecord,getRecord,localDate,dayOffset,weekDates,scheduleReview,encryptState,decryptState,syncWithGitHub} from './state.js';
@@ -75,7 +76,18 @@ function skillResourceLinks(id,context=''){
 }
 function checkRow(t,review=false){const done=check(t.id),locked=taskLocked(t.id),links=skillResourceLinks(t.id);return `<div class="checkrow${links?' skill-row':''}"><div class="skill-detail"><label><input type="checkbox" data-check="${esc(t.id)}" ${done?'checked':''} ${locked?'disabled':''}><span class="${done?'checked-text':''}">${esc(t.text)}</span></label>${links}</div>${review?`<button class="btn small secondary" data-review-add="${esc(t.id)}" title="Add to spaced review" ${locked?'disabled':''}>${getRecord(state,'reviews',t.id,null)?'↻ Review':'＋ Review'}</button>`:''}</div>`;}
 
-function songrow(s){const st=songState(s.id);return `<article class="song"><div class="song-icon" aria-hidden="true">♫</div><div class="song-info"><div class="song-title">${esc(s.title)}</div><div class="song-sub">${esc(s.artist)} · ${esc(levelLabel(levels[s.level-1]))}</div><div class="song-tags">${tag(s.style)}<span class="tag">${esc(s.goal)}</span></div></div><select aria-label="Progress: ${esc(s.title)}" data-song-stage="${s.id}" ${songLocked(s)?'disabled':''}>${stageNames.map(x=>`<option value="${x}" ${st.stage===x?'selected':''}>${cap(x)}</option>`).join('')}</select><button class="btn small secondary" data-song="${s.id}">${songLocked(s)?'Preview':'Practice'}</button></article>`}
+function songMediaRow(s){
+ const m=mediaForSong(s.id);if(!m)return '';
+ const primary=m.lessons[0];
+ return `<div class="song-media-actions"><a class="song-media-link" data-song-recording="${esc(s.id)}" href="${esc(m.recording.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc('Listen to '+s.title+' on YouTube')}" title="${esc(m.recording.title)}">▶ <span>Watch song</span></a><a class="song-media-link" data-song-tutorial="${esc(s.id)}" href="${esc(primary.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(primary.scope+' for '+s.title+' on YouTube')}" title="${esc(primary.title)}">▸ <span>${esc(primary.scope==='Song tutorial'||primary.scope==='Part 1'||primary.scope==='Movement I'?'Tutorial':primary.scope)}</span></a>${m.lessons.length>1?`<span class="muted song-more">${m.lessons.length} learning videos</span>`:''}</div>`;
+}
+function songMediaPanel(s){
+ const m=mediaForSong(s.id);if(!m)return '';
+ const videoRow=(v)=>`<div class="song-video-row"><div class="song-video-info"><div class="song-video-type">${esc(v.scope)}</div><strong>${esc(v.title)}</strong></div><div class="song-video-buttons"><button class="btn small secondary" data-action="load-song-video" data-video-id="${esc(v.id)}">▶ Play here</button><a class="btn small secondary" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div></div>`;
+ return `<section class="song-media-panel" aria-label="Song recording and tutorials"><h3>Listen & learn</h3>${videoRow(m.recording)}${m.lessons.map(videoRow).join('')}<div id="song-video-player" class="song-video-player" aria-live="polite"></div><div class="info-box"><strong>Practice this piece</strong><p>${esc(m.guide)}</p></div></section>`;
+}
+function songrow(s){const st=songState(s.id);return `<article class="song"><div class="song-icon" aria-hidden="true">♫</div><div class="song-info"><div class="song-title">${esc(s.title)}</div><div class="song-sub">${esc(s.artist)} · ${esc(levelLabel(levels[s.level-1]))}</div><div class="song-tags">${tag(s.style)}<span class="tag">${esc(s.goal)}</span></div>${songMediaRow(s)}</div><select aria-label="Progress: ${esc(s.title)}" data-song-stage="${s.id}" ${songLocked(s)?'disabled':''}>${stageNames.map(x=>`<option value="${x}" ${st.stage===x?'selected':''}>${cap(x)}</option>`).join('')}</select><button class="btn small secondary" data-song="${s.id}">${songLocked(s)?'Preview':'Practice'}</button></article>`}
+
 function levelCards(items=genres.find(g=>g.name===activeGenre()).levels){return items.map(l=>`<a href="#roadmap/${l.id}" class="level-card ${currentLevel().id===l.id?'current':''} ${lockedLevel(l)?'locked':''}"><div class="level-head"><span class="eyebrow">LEVEL ${String(l.rank).padStart(2,'0')}</span>${lockedLevel(l)?'<span class="tag">Locked</span>':levelReady(l)?'<span class="tag">Passed</span>':currentLevel().id===l.id?'<span class="tag">Current</span>':''}</div><h3>${esc(l.name)}</h3><div class="muted">${l.time} · ${l.hours}</div><p>${esc(l.summary)}</p><div class="bottom"><div class="progress-row">${bar(progress(l))}<span class="muted">${progress(l)}%</span></div></div></a>`).join('')}
 const navs=[['Studio',[['today','⌂','Today'],['roadmap','▤','Roadmap'],['repertoire','♫','Repertoire'],['tools','♧','Practice tools'],['reviews','↻','Review queue'],['journal','◷','Practice journal']]],['Learn',[['guide','◎','Learning system'],['settings','⚙','Settings']]]];
 function navigation(){ $('#nav').innerHTML=navs.map(([group,items])=>`<div class="nav-label">${group}</div>`+items.map(([id,icon,label])=>`<a class="nav-link ${page===id?'active':''}" href="#${id}" ${page===id?'aria-current="page"':''}><span class="nav-icon" aria-hidden="true">${icon}</span>${label}${id==='reviews'&&dueReviews().length?`<span class="tag">${dueReviews().length}</span>`:''}</a>`).join('')).join('');
@@ -134,8 +146,8 @@ function renderRepertoire(){
  <div class="card section"><h3>Learn a song</h3><p class="muted">Listen → identify structure → find key → learn melody and harmony → practice small chunks → connect → record → vary the idea. Aim for musical independence, not copying a recording note-for-note.</p></div>`;
 }
 function songDialog(id){
- const s=songLookup.get(id);if(!s)return;const st=songState(id);if(songLocked(s)){openDialog(s.title,`<div class="stack"><p>${esc(s.artist)} · ${esc(levelLabel(levels[s.level-1]))}</p><div class="info-box">Preview only. ${esc(s.goal)}. ${esc(s.practice)} Finish the preceding genre to unlock practice tracking.</div></div>`);return}
- openDialog(s.title,`<div class="stack"><p>${esc(s.artist)} · ${esc(levelLabel(levels[s.level-1]))} · ${esc(s.style)}</p><div class="info-box">${esc(s.goal)}. ${esc(s.practice)}</div><div class="row">${external('Find recording / lesson ↗',yt(s.artist+' '+s.title+' guitar'))}<button class="btn small secondary" data-exercise="${esc(s.title)}">Practice timer</button></div><form id="songForm" data-id="${s.id}" class="stack"><label class="field">Progress<select name="stage">${stageNames.map(x=>`<option value="${x}" ${st.stage===x?'selected':''}>${cap(x)}</option>`).join('')}</select></label><h3>Performance checklist</h3><div class="checklist">${songCriteria.map((c,i)=>`<div class="checkrow"><label><input type="checkbox" name="criteria" value="${i}" ${st.criteria?.includes(i)?'checked':''}>${esc(c)}</label></div>`).join('')}</div><label class="field">Practice notes<textarea name="notes" placeholder="Tempo, difficult passage, personal interpretation…">${esc(st.notes)}</textarea></label><button class="btn" type="submit">Save song progress</button></form></div>`);
+ const s=songLookup.get(id);if(!s)return;const st=songState(id);if(songLocked(s)){openDialog(s.title,`<div class="stack"><p>${esc(s.artist)} · ${esc(levelLabel(levels[s.level-1]))}</p><div class="info-box">Preview only. ${esc(s.goal)}. ${esc(s.practice)} Finish the preceding genre to unlock practice tracking.</div>${songMediaPanel(s)}</div>`);return}
+ openDialog(s.title,`<div class="stack"><p>${esc(s.artist)} · ${esc(levelLabel(levels[s.level-1]))} · ${esc(s.style)}</p><div class="info-box">${esc(s.goal)}. ${esc(s.practice)}</div>${songMediaPanel(s)}<div class="row"><button class="btn small secondary" data-exercise="${esc(s.title)}">Practice timer</button></div><form id="songForm" data-id="${s.id}" class="stack"><label class="field">Progress<select name="stage">${stageNames.map(x=>`<option value="${x}" ${st.stage===x?'selected':''}>${cap(x)}</option>`).join('')}</select></label><h3>Performance checklist</h3><div class="checklist">${songCriteria.map((c,i)=>`<div class="checkrow"><label><input type="checkbox" name="criteria" value="${i}" ${st.criteria?.includes(i)?'checked':''}>${esc(c)}</label></div>`).join('')}</div><label class="field">Practice notes<textarea name="notes" placeholder="Tempo, difficult passage, personal interpretation…">${esc(st.notes)}</textarea></label><button class="btn" type="submit">Save song progress</button></form></div>`);
 }
 let timer={mode:'routine',minutes:45,activity:'',steps:routines[45],index:0,remaining:300,elapsed:0,running:false,end:0};
 function setTimer(minutes,activity=''){
@@ -275,6 +287,7 @@ try{theme(localStorage.getItem('stillnote-theme')||'light')}catch{}
 $('#menu').addEventListener('click',()=>$('#sidebar').classList.toggle('open'));
 $('#theme').addEventListener('click',()=>theme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
 $('#syncSide').addEventListener('click',()=>go('settings'));
+$('#dialog').addEventListener('close',()=>{const player=$('#song-video-player');if(player)player.innerHTML=''});
 function download(data,name,type){const url=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
 document.addEventListener('click',async e=>{
  const el=e.target.closest('button[data-action],button[data-song],button[data-review-add],button[data-skillfilter],button[data-leveltab],button[data-exercise],button[data-timer-preset],button[data-metro-bpm],button[data-ear-mode],button[data-ear-answer],button[data-fret-note],button[data-fret-answer],button[data-tone],button[data-review-filter],button[data-review-again],button[data-review-good],button[data-log-edit],button[data-log-delete],[data-go]');if(!el)return;
@@ -317,6 +330,15 @@ document.addEventListener('click',async e=>{
    break;
   }
   case 'record-download':if(recorded)download(recorded,'stillnote-'+today()+ (recorded.type.includes('mp4')?'.m4a':recorded.type.includes('ogg')?'.ogg':'.webm'));break;
+  case 'load-song-video':{
+   const match=Object.values(songMedia).flatMap(m=>[m.recording,...m.lessons]).find(v=>v.id===d.videoId);
+   const player=$('#song-video-player');
+   if(match&&player&&/^[A-Za-z0-9_-]{11}$/.test(match.id)){
+    player.innerHTML=`<div class="row spread song-now-playing"><strong>${esc(match.title)}</strong>${external('Open on YouTube ↗',match.url)}</div><iframe title="${esc(match.title)}" src="https://www.youtube-nocookie.com/embed/${match.id}?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+    player.scrollIntoView({behavior:'smooth',block:'nearest'});
+   }
+   break;
+  }
   case 'close-dialog':$('#dialog').close();break;
   case 'confirm-delete':write('sessions',d.id,null);$('#dialog').close();render();toast('Session removed.');break;
   case 'sync-now':await runSync();break;

@@ -27,3 +27,23 @@
 .skill-help{margin-top:4px}
 .search-skill>.muted{max-width:38%;text-align:right;overflow-wrap:anywhere}
 @media(max-width:550px){.skill-row{gap:7px}.skill-row .btn.small{font-size:11px;padding:6px 8px;white-space:nowrap}.skill-resources{margin-left:28px}.skill-resource{gap:4px}.resource-provider{width:100%;margin-left:0}.search-skill{flex-direction:column}.search-skill>.muted{max-width:none;text-align:left}}
+
+/* Repertoire recordings and tutorials: direct links without a third-party
+   player request until the learner explicitly chooses Play here. */
+.song-media-actions{display:flex;flex-wrap:wrap;align-items:center;gap:7px 10px;margin-top:10px}
+.song-media-link{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:7px;padding:5px 9px;color:var(--green);font-size:12px;line-height:1.4;font-weight:650;text-decoration:none;background:var(--surface)}
+.song-media-link:hover{background:var(--soft);border-color:var(--green2)}
+.song-more{font-size:11px}
+.song-media-panel{display:grid;gap:8px;min-width:0}
+.song-media-panel>h3{margin:2px 0}
+.song-video-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.song-video-info{min-width:0;flex:1}
+.song-video-info strong{display:block;font-size:13px;font-weight:650;overflow-wrap:anywhere}
+.song-video-type{font-size:10px;color:var(--muted);font-weight:750;text-transform:uppercase;letter-spacing:.7px;margin-bottom:3px}
+.song-video-buttons{display:flex;gap:5px;flex-shrink:0;flex-wrap:wrap}
+.song-video-player:empty{display:none}
+.song-video-player{display:grid;gap:7px}
+.song-video-player iframe{border:0;width:100%;aspect-ratio:16/9;border-radius:10px;background:#171917;display:block}
+.song-now-playing{font-size:12px}
+.song-media-panel .info-box p{font-size:13px;margin-top:4px}
+@media(max-width:550px){.song-video-row{flex-wrap:wrap}.song-video-info{flex:1 1 100%}.song-video-buttons{width:100%}.song-media-link{font-size:11px}}

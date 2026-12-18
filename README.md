@@ -13,6 +13,7 @@ In the repository's **Settings → Pages**, choose **Deploy from a branch**, **m
 - Three sequential six-level learning paths (18 levels): Fingerstyle → Ambient → Blues, with 24 pieces, skills, tests and genre-specific practice. Future paths are preview-only until all six levels of the prior path pass.
 - Direct, labeled free learning resources for all 316 skill, music theory and ear-training checklist entries, including interactive exercises and timestamped video chapters. Advanced/open-ended skills include a focus cue for applying the linked concept.
 - Progress dashboard, weekly practice goal and journal
+- All 24 repertoire pieces have a direct YouTube recording, a separate tutorial or clearly labeled guided-study lesson, a nylon-string practice guide and optional click-to-load in-app playback.
 - Song performance checklists, notes, readiness scoring, skill search
 - Timed routines, Web Audio metronome, simple twelve-bar blues backing, adaptive ear trainer, fretboard explorer and quiz, reference pitch tuner, local microphone recorder, emotion challenges
 - Spaced-repetition scheduler, learning system, skill tree, first eight weeks, encrypted backup/import
