@@ -4,7 +4,7 @@
 
 Eleven levels take a beginning guitarist from nylon-string fundamentals to electric blues and original performances. The first six levels are planned around two years on nylon. The schedule is flexible. Practice 45 minutes on four days and two hours on Monday, Thursday and Friday.
 
-The roadmap includes an eight-week starter plan, artist studies, 174 linked skills, 33 drills and 19 repertoire assignments with recordings and tutorials. The practice lab includes dominant, quick-change and minor twelve-bar backing tracks. Use the dashboard for the first unfinished level or browse freely.
+The roadmap includes an eight-week starter plan, artist studies, 174 linked skills, 33 drills and 33 repertoire assignments (three per level) with recordings and tutorials. The practice lab includes dominant, quick-change and minor twelve-bar backing tracks. Use the dashboard for the first unfinished level or browse freely.
 
 GitHub Pages publishes main from /docs. No build step is required. Existing progress stays in place. Shared skill IDs and returning blues song IDs keep their history. Previous course scores remain stored separately and do not pass the new tests.
 

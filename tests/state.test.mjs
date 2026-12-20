@@ -4,7 +4,9 @@ import {emptyState,writeRecord,mergeStates,weekDates,scheduleReview,encryptState
 import {levels,genres,allSongs,allSkills,allTasks,weekly,routines,phaseWeek,isPhaseUnlocked,getCurrentLevel,isLevelReady} from '../docs/paths.js';
 import {BluesTrack} from '../docs/audio.js';
 test('curriculum completeness and stable unique IDs',()=>{
- assert.equal(levels.length,11);assert.equal(allSongs.length,19);
+ assert.equal(levels.length,11);assert.equal(allSongs.length,33);
+ assert.ok(levels.every(l=>l.songs.length>=3));
+ for(const key of ['id','title']) assert.equal(new Set(allSongs.map(s=>s[key])).size,allSongs.length);
  assert.equal(weekly.reduce((s,d)=>s+d.minutes,0),540);
  for(const [m,r] of Object.entries(routines))assert.equal(r.reduce((s,d)=>s+d[1],0),Number(m));
  assert.equal(new Set(allTasks.map(t=>t.id)).size,allTasks.length);
