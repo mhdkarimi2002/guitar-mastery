@@ -15,12 +15,12 @@ test('all pages and curriculum tabs render using a minimal DOM harness',async()=
  const err=console.error;const errors=[];console.error=(e)=>errors.push(e);
  try{
   await import('../docs/app.js');
-  assert.match(nodes.get('#main').innerHTML,/PHASE 1 · FINGERSTYLE · LEVEL 1/);
-  assert.match(nodes.get('#main').innerHTML,/Locked/);
-  const pages=['today','roadmap','repertoire','tools/practice','tools/ear','tools/fretboard','tools/record','tools/emotion','reviews','journal','guide','settings',...Array.from({length:18},(_,i)=>['skills','exercises','songs','expression','projects','assessment','resources'].map(t=>'roadmap/'+(i+1)+'/'+t)).flat()];
-  for(const path of pages){location.hash='#'+path;listeners.hashchange();const html=nodes.get('#main').innerHTML;assert.match(html,/<h1>/,path);assert.ok(!errors.length,path+': '+errors.map(e=>e.message).join(','));if(/^roadmap\/\d+\/skills$/.test(path)){const level=levels[Number(path.split('/')[1])-1];assert.equal((html.match(/data-skill-resource="/g)||[]).length,level.groups.flatMap(g=>g.tasks).length,path);assert.match(html,/target="_blank" rel="noopener noreferrer"/);assert.match(html,/class="learn-label">Learn/)}if(/^roadmap\/\d+\/songs$/.test(path)){const level=levels[Number(path.split('/')[1])-1];assert.equal((html.match(/data-song-recording="/g)||[]).length,level.songs.length,path);assert.equal((html.match(/data-song-tutorial="/g)||[]).length,level.songs.length,path);for(const song of level.songs){const m=mediaForSong(song.id);assert.ok(html.includes(m.recording.url),song.title);assert.ok(html.includes(m.lessons[0].url),song.title)}assert.doesNotMatch(html,/<iframe/)}if(path==='roadmap/7/skills'||path==='roadmap/13/skills'){assert.match(html,/Preview only/);assert.match(html,/data-check=.*?disabled/)}if(path==='tools/practice')assert.doesNotMatch(html,/12-bar blues backing/);if(path==='repertoire'){assert.match(html,/Study No. 1/);assert.doesNotMatch(html,/Boom Boom/)}}
-  // Active and preview dialogs expose the same learning material, while
-  // progress stays locked. YouTube iframes are added only after Play here.
+  assert.match(nodes.get('#main').innerHTML,/BLUES · NYLON · LEVEL 1/);
+  assert.match(nodes.get('#main').innerHTML,/Muddy Waters/);
+  const pages=['today','roadmap','repertoire','tools/practice','tools/ear','tools/fretboard','tools/record','tools/emotion','reviews','journal','guide','settings',...Array.from({length:levels.length},(_,i)=>['skills','exercises','songs','expression','projects','assessment','resources'].map(t=>'roadmap/'+(i+1)+'/'+t)).flat()];
+  for(const path of pages){location.hash='#'+path;listeners.hashchange();const html=nodes.get('#main').innerHTML;assert.match(html,/<h1>/,path);assert.ok(!errors.length,path+': '+errors.map(e=>e.message).join(','));if(/^roadmap\/\d+\/skills$/.test(path)){const level=levels[Number(path.split('/')[1])-1];assert.equal((html.match(/data-skill-resource="/g)||[]).length,level.groups.flatMap(g=>g.tasks).length,path);assert.match(html,/target="_blank" rel="noopener noreferrer"/);assert.match(html,/class="learn-label">Learn/)}if(/^roadmap\/\d+\/songs$/.test(path)){const level=levels[Number(path.split('/')[1])-1];assert.equal((html.match(/data-song-recording="/g)||[]).length,level.songs.length,path);assert.equal((html.match(/data-song-tutorial="/g)||[]).length,level.songs.length,path);for(const song of level.songs){const m=mediaForSong(song.id);assert.ok(html.includes(m.recording.url),song.title);assert.ok(html.includes(m.lessons[0].url),song.title)}assert.doesNotMatch(html,/<iframe/)}assert.doesNotMatch(html,/fingerstyle|ambient|preceding genre|three paths/i,path);
+  if(path==='tools/practice'){assert.match(html,/12-bar blues backing/);assert.match(html,/Quick change/)}
+  if(path==='repertoire'){assert.match(html,/Mannish Boy/);assert.match(html,/Boom Boom/)}}
   const activate=async dataset=>docListeners.click({target:{closest(){return {dataset}}}});
   for(const song of allSongs){
    await activate({song:song.id});const dialog=nodes.get('#dialog').innerHTML;
@@ -29,8 +29,7 @@ test('all pages and curriculum tabs render using a minimal DOM harness',async()=
    for(const v of m.lessons)assert.ok(dialog.includes(v.url),v.title);
    assert.match(dialog,/Practice this piece/);
    assert.doesNotMatch(dialog,/<iframe/);
-   if(song.genre!=='Fingerstyle')assert.doesNotMatch(dialog,/id="songForm"/);
-   else assert.match(dialog,/id="songForm"/);
+   assert.match(dialog,/id="songForm"/);
   }
   await activate({action:'load-song-video',videoId:mediaForSong(allSongs[0].id).recording.id});
   assert.match(nodes.get('#song-video-player').innerHTML,/youtube-nocookie\.com\/embed\//);

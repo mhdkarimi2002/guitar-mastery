@@ -31,16 +31,22 @@ export class Metronome{
  stop(){this.running=false;this.generation++;clearInterval(this.timer);this.onBeat(-1)}
 }
 export class BluesTrack{
+ form='standard';
+ get progression(){
+  const minor=this.form==='minor';
+  return [0,this.form==='quick'?5:0,0,0,5,5,0,0,minor?8:7,minor?7:5,0,7].map(n=>[n,minor&&(n===0||n===5)?'m7':'7']);
+ }
+
  constructor(onBar){this.onBar=onBar;this.running=false;this.bpm=75;this.root=45;this.generation=0;}
  async start(){
   if(this.running)return;this.running=true;const gen=++this.generation;
   const c=await audioContext();if(!this.running||gen!==this.generation)return;
-  let time=c.currentTime+.06,b=0;const prog=[0,0,0,0,5,5,0,0,7,5,0,7];
+  let time=c.currentTime+.06,b=0;const prog=this.progression;
   this.timer=setInterval(()=>{
    while(time<c.currentTime+.15){
-    const bar=Math.floor(b/4)%12,beat=b%4,root=this.root+prog[bar],step=60/this.bpm;
+    const bar=Math.floor(b/4)%12,beat=b%4,root=this.root+prog[bar][0],step=60/this.bpm;
     toneAt(c,midiFreq(root+(beat%2?7:0)),time,step*.8,.08,'triangle');
-    if(beat%2===1){[4,10,14].forEach(n=>toneAt(c,midiFreq(root+n+12),time,step*.65,.017,'triangle'));}
+    if(beat%2===1){[prog[bar][1]==='m7'?3:4,10,14].forEach(n=>toneAt(c,midiFreq(root+n+12),time,step*.65,.017,'triangle'));}
     if(beat===0)setTimeout(()=>{if(this.running&&gen===this.generation)this.onBar(bar)},Math.max(0,(time-c.currentTime)*1000));
     time+=step;b++;
    }
