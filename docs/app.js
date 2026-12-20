@@ -1,3 +1,5 @@
+import {chords,plans,diagram} from './chords.js';
+import {chordLesson} from './skill-resources.js';
 import {mediaForSong,songMedia} from './song-media.js';
 import {resourcesForSkill} from './skill-resources.js';
 import {levels,genres,phaseWeek,phaseWeeks,allocation,routines,methods,scoreNames,songCriteria,emotionPrompts,skillTree,allSongs,allSkills,allTasks,sources,levelLabel,getCurrentLevel,isPhaseUnlocked,isLevelReady,taskLookup,songLookup} from './paths.js';
@@ -89,7 +91,7 @@ function songMediaPanel(s){
 function songrow(s){const st=songState(s.id);return `<article class="song"><div class="song-icon" aria-hidden="true">♫</div><div class="song-info"><div class="song-title">${esc(s.title)}</div><div class="song-sub">${esc(s.artist)} · ${esc(levelLabel(levels[s.level-1]))}</div><div class="song-tags">${tag(s.style)}<span class="tag">${esc(s.goal)}</span></div>${songMediaRow(s)}</div><select aria-label="Progress: ${esc(s.title)}" data-song-stage="${s.id}" ${songLocked(s)?'disabled':''}>${stageNames.map(x=>`<option value="${x}" ${st.stage===x?'selected':''}>${cap(x)}</option>`).join('')}</select><button class="btn small secondary" data-song="${s.id}">${songLocked(s)?'Preview':'Practice'}</button></article>`}
 
 function levelCards(items=genres.find(g=>g.name===activeGenre()).levels){return items.map(l=>`<a href="#roadmap/${l.id}" class="level-card ${currentLevel().id===l.id?'current':''} ${lockedLevel(l)?'locked':''}"><div class="level-head"><span class="eyebrow">LEVEL ${String(l.rank).padStart(2,'0')}</span>${lockedLevel(l)?'<span class="tag">Locked</span>':levelReady(l)?'<span class="tag">Passed</span>':currentLevel().id===l.id?'<span class="tag">Current</span>':''}</div><h3>${esc(l.name)}</h3><div class="muted">${l.time} · ${l.hours}</div><p>${esc(l.summary)}</p><div class="bottom"><div class="progress-row">${bar(progress(l))}<span class="muted">${progress(l)}%</span></div></div></a>`).join('')}
-const navs=[['Studio',[['today','⌂','Today'],['roadmap','▤','Roadmap'],['repertoire','♫','Repertoire'],['tools','♧','Practice tools'],['reviews','↻','Review queue'],['journal','◷','Practice journal']]],['Learn',[['guide','◎','Learning system'],['settings','⚙','Settings']]]];
+const navs=[['Studio',[['today','⌂','Today'],['roadmap','▤','Roadmap'],['chordbook','♯','Chordbook'],['repertoire','♫','Repertoire'],['tools','♧','Practice tools'],['reviews','↻','Review queue'],['journal','◷','Practice journal']]],['Learn',[['guide','◎','Learning system'],['settings','⚙','Settings']]]];
 function navigation(){ $('#nav').innerHTML=navs.map(([group,items])=>`<div class="nav-label">${group}</div>`+items.map(([id,icon,label])=>`<a class="nav-link ${page===id?'active':''}" href="#${id}" ${page===id?'aria-current="page"':''}><span class="nav-icon" aria-hidden="true">${icon}</span>${label}${id==='reviews'&&dueReviews().length?`<span class="tag">${dueReviews().length}</span>`:''}</a>`).join('')).join('');
  $('#breadcrumb').textContent='Studio / '+(navs.flatMap(x=>x[1]).find(n=>n[0]===page)?.[2]||'Today');updateSync();
 }
@@ -110,15 +112,33 @@ function renderToday(){
  <div class="grid two section">${card('Next in your roadmap',next.map(t=>checkRow(t)).join('')||'<p>All skills checked. Complete your assessment and repertoire.</p>',`<a href="#roadmap/${l.id}" class="btn small secondary">Open level</a>`)}${card('Spaced review',`<h2 style="margin-bottom:6px">${dueReviews().length} due</h2><p>Recall previously learned techniques before checking the answer.</p><div class="row" style="margin-top:16px"><a class="btn secondary" href="#reviews">Review queue →</a></div>`)}</div>
  ${artistStudy(l)}<div class="section"><div class="section-title"><h2>Blues roadmap</h2><a href="#roadmap">${overall}% of skills · All levels →</a></div><div class="level-grid">${levelCards(levels.slice(Math.max(0,Math.min(l.id-1,levels.length-3)),l.id+2))}</div></div>`;
 }
+let bookLevel=0;
+function chordCard(c){
+ const code=c.frets.map(f=>f??'x').join(' ');
+ return `<article class="card" data-voicing="${c.id}"><div class="row spread"><h3>${c.name}</h3><span class="tag">Level ${c.level}</span></div><span class="muted">${c.form}</span>${diagram(c)}<div class="shape">${code}</div><div class="row" style="justify-content:center">${['Strum','Note by note'].map((s,i)=>`<button class="btn small secondary" data-action="hear-chord" data-shape="${c.id}" data-speed="${i}" aria-label="${s} ${c.name} ${c.form}">▶ ${s}</button>`).join('')}</div><p>${c.tip}</p><label class="chord-done"><input type="checkbox" data-check="${c.id}" ${check(c.id)?'checked':''}>Playable from memory</label></article>`
+}
+function chordBook(n){
+ const items=chords.filter(c=>!n||c.level===n),done=items.filter(c=>check(c.id)).length;
+ const grid=cs=>`<div class="chord-grid">${cs.map(chordCard).join('')}</div>`;
+ const [review,loop,how,ref]=plans[n-1]||[],lesson=chordLesson(ref);
+ const intro=n?`<div class="chord-plan"><div class="eyebrow">LEVEL ${n} · ${levels[n-1].hours.toUpperCase()} · PRACTICE LOOP</div><strong>${loop}</strong><p>${how}</p><div class="row">${external(lesson.title+' ↗',lesson.url)}<button class="btn small secondary" data-exercise="Level ${n} chord changes">Practice 10 min</button><a href="#tools/practice">Metronome & backing</a></div></div>`:'';
+ const recap=review?chords.filter(c=>c.level<n&&review.split(' ').includes(c.name)):[];
+ return `${intro}<div class="section-title section"><h2>${n?'Learn these shapes':'All chord shapes'}</h2><span class="tag">${done} / ${items.length} learned</span></div>${bar(pct(done,items.length))}<p class="muted" style="margin-top:12px">Standard tuning · Read left to right from low E to high e. × skip · ○ open · 1 index · 2 middle · 3 ring · 4 little finger. A line joins notes held by one finger. The number at left gives the first fret shown.</p><p class="muted">Check a shape after three clean changes from memory and a repeat the next day. Chord checks are separate from level scores.</p>${grid(items)}${recap.length?'<h2>Review earlier shapes</h2>'+grid(recap):''}`;
+}
+function renderChordBook(){
+ return head('Blues guitar','Chordbook','Choose a level to see the new shapes, review chords and practice loop.',`<a class="btn secondary" href="#roadmap/${currentLevel().id}/chords">Current level →</a>`)+`<div class="filters">${[0,...levels.map(l=>l.id)].map(n=>`<a class="btn small ${n===bookLevel?'':'secondary'}" href="#chordbook/${n}">${n?'Level '+n:'All shapes'}</a>`).join('')}</div>${chordBook(bookLevel)}`
+}
+
 function renderRoadmap(){
  if(!levelId)return head('Curriculum','The blues roadmap','Start on nylon with a pick. Move to electric around year three. Dates are estimates. Pass each playing test at your own pace.',`<a class="btn" href="#roadmap/${currentLevel().id}">Continue learning →</a>`)+`${firstPlan()}${pathOverview()}<div class="section card"><h2>Find a skill</h2><div class="filters"><input id="roadSearch" placeholder="Search all 11 levels…" value="${esc(roadSearch)}"></div><div id="searchResults">${searchResults()}</div></div>`;
  const l=levels[levelId-1],skills=l.groups.flatMap(g=>g.tasks),checked=skills.filter(t=>check(t.id)).length;
- const tabs=[['skills','Skills'],['exercises','Exercises'],['songs','Songs'],['expression','Tone & feel'],['projects','Projects'],['assessment','Assessment'],['resources','Resources']];
+ const tabs=[['skills','Skills'],['chords','Chords'],['exercises','Exercises'],['songs','Songs'],['expression','Tone & feel'],['projects','Projects'],['assessment','Assessment'],['resources','Resources']];
  let body='';
  if(levelTab==='skills'){
   const groups=l.groups.filter(g=>!skillFilter||g.name===skillFilter);
-  body=`${l.id===1?firstPlan():""}${artistStudy(l)}<p class="muted skill-help" style="margin-top:18px">Open Learn for the lesson or exercise matched to each skill. Complete the practice before checking it off.</p><div class="filters"><button class="btn small ${!skillFilter?'':'secondary'}" data-skillfilter="">All skills</button>${l.groups.map(g=>`<button class="btn small ${skillFilter===g.name?'':'secondary'}" data-skillfilter="${esc(g.name)}">${esc(g.name)}</button>`).join('')}</div><div class="grid two">${groups.map(g=>card(g.name,g.tasks.map(t=>checkRow(t,true)).join(''),`<span class="tag">${g.tasks.filter(t=>check(t.id)).length}/${g.tasks.length}</span>`)).join('')}</div>`;
+  body=`<a class="btn small secondary" href="#roadmap/${l.id}/chords">Level ${l.id} chords · ${chords.filter(c=>c.level===l.id).map(c=>c.name).join(" · ")} →</a>${l.id===1?firstPlan():""}${artistStudy(l)}<p class="muted skill-help" style="margin-top:18px">Open Learn for the lesson or exercise matched to each skill. Complete the practice before checking it off.</p><div class="filters"><button class="btn small ${!skillFilter?'':'secondary'}" data-skillfilter="">All skills</button>${l.groups.map(g=>`<button class="btn small ${skillFilter===g.name?'':'secondary'}" data-skillfilter="${esc(g.name)}">${esc(g.name)}</button>`).join('')}</div><div class="grid two">${groups.map(g=>card(g.name,g.tasks.map(t=>checkRow(t,true)).join(''),`<span class="tag">${g.tasks.filter(t=>check(t.id)).length}/${g.tasks.length}</span>`)).join('')}</div>`;
  }
+ if(levelTab==='chords')body=chordBook(l.id);
  if(levelTab==='exercises')body=card('Deliberate practice',l.exercises.map(e=>`<div class="exercise"><div class="exercise-head"><strong>${esc(e.name)}</strong>${e.target?tag(e.target):''}</div><p>${esc(e.how)}</p>${checkRow({id:e.id,text:'Practiced with control'},true)}<div><button class="btn small secondary" data-exercise="${esc(e.name)}" ${lockedLevel(l)?'disabled':''}>Practice with timer</button></div></div>`).join(''));
  if(levelTab==='songs')body=`<div class="song-list">${l.songs.map(songrow).join('')}</div>${artistStudy(l)}`;
  if(levelTab==='expression')body=`<div class="grid two">${card('Tone & expression',`<ul class="bullet">${l.tone.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>${lockedLevel(l)?'':'<a href="#tools/emotion" class="btn secondary">Emotion practice</a>'}`)}${card('Mistakes to avoid',`<ul class="bullet">${l.mistakes.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`)}</div>`;
@@ -194,10 +214,10 @@ let fretRoot=0,fretMode='Major',fretQuiz=null,fretAnswer='',earMode='interval',e
 const scalePatterns={'Major':[0,2,4,5,7,9,11],'Natural minor':[0,2,3,5,7,8,10],'Minor pentatonic':[0,3,5,7,10],'Major pentatonic':[0,2,4,7,9],'Blues':[0,3,5,6,7,10],'Dorian':[0,2,3,5,7,9,10],'Phrygian':[0,1,3,5,7,8,10],'Mixolydian':[0,2,4,5,7,9,10],'Lydian':[0,2,4,6,7,9,11],'Locrian':[0,1,3,5,6,8,10],'Major triad':[0,4,7],'Minor triad':[0,3,7],'Dominant 7':[0,4,7,10],'Major 7':[0,4,7,11],'Minor 7':[0,3,7,10],'Add 9':[0,2,4,7],'sus2':[0,2,7],'sus4':[0,5,7]};
 const fretStrings=[64,59,55,50,45,40];
 const intervals=[['Minor 2nd',1],['Major 2nd',2],['Minor 3rd',3],['Major 3rd',4],['Perfect 4th',5],['Tritone',6],['Perfect 5th',7],['Minor 6th',8],['Major 6th',9],['Minor 7th',10],['Major 7th',11],['Octave',12]];
-const chords=[['Major',[0,4,7]],['Minor',[0,3,7]],['Dominant 7',[0,4,7,10]],['Major 7',[0,4,7,11]],['Minor 7',[0,3,7,10]]];
+const earChords=[['Major',[0,4,7]],['Minor',[0,3,7]],['Dominant 7',[0,4,7,10]],['Major 7',[0,4,7,11]],['Minor 7',[0,3,7,10]]];
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 function newEar(){
- const options=earMode==='interval'?(currentLevel().rank<2?intervals.filter(x=>[7,12].includes(x[1])):currentLevel().rank<3?intervals.filter(x=>[3,4,5,7,12].includes(x[1])):intervals):(currentLevel().rank<3?chords.slice(0,2):chords);
+ const options=earMode==='interval'?(currentLevel().rank<2?intervals.filter(x=>[7,12].includes(x[1])):currentLevel().rank<3?intervals.filter(x=>[3,4,5,7,12].includes(x[1])):intervals):(currentLevel().rank<3?earChords.slice(0,2):earChords);
  earQuestion={choice:pick(options),options,root:48+Math.floor(Math.random()*13),answered:false};earFeedback='';
 }
 async function playEar(){if(!earQuestion)newEar();const {root,choice}=earQuestion;
@@ -276,7 +296,7 @@ function renderSettings(){
 let renderedGenre;
 function render(){
  const genre=activeGenre();if(genre!==renderedGenre){earQuestion=null;fretMode=genre==='Blues'?'Minor pentatonic':'Major';if(genre!=='Blues')blues.stop();renderedGenre=genre;}
- navigation();const pages={today:renderToday,roadmap:renderRoadmap,repertoire:renderRepertoire,tools:renderTools,reviews:renderReviews,journal:renderJournal,guide:renderGuide,settings:renderSettings};
+ navigation();const pages={chordbook:renderChordBook,today:renderToday,roadmap:renderRoadmap,repertoire:renderRepertoire,tools:renderTools,reviews:renderReviews,journal:renderJournal,guide:renderGuide,settings:renderSettings};
  try{$('#main').innerHTML=pages[page]();if(page==='tools'&&toolTab==='practice')updateTimer();updateSync();}
  catch(e){console.error(e);$('#main').textContent='Unable to display this page: '+e.message;}
 }
@@ -285,7 +305,8 @@ function route(){
  const next=navs.flatMap(x=>x[1]).some(x=>x[0]===raw)?raw:'today';
  if(next!=='tools'||sub&&sub!=='practice'){metro.stop();blues.stop()}
  page=next;
- if(page==='roadmap'){levelId=Number(sub)>=1&&Number(sub)<=levels.length?Number(sub):0;levelTab=['skills','exercises','songs','expression','projects','assessment','resources'].includes(tab)?tab:'skills';skillFilter=''}
+ if(page==='chordbook')bookLevel=sub==='0'?0:levels.find(l=>String(l.id)===sub)?.id||currentLevel().id;
+ if(page==='roadmap'){levelId=Number(sub)>=1&&Number(sub)<=levels.length?Number(sub):0;levelTab=['skills','chords','exercises','songs','expression','projects','assessment','resources'].includes(tab)?tab:'skills';skillFilter=''}
  if(page==='tools')toolTab=['practice','ear','fretboard','record','emotion'].includes(sub)?sub:'practice';
  $('#sidebar').classList.remove('open');render();window.scrollTo({top:0,behavior:'instant'});
 }
@@ -320,6 +341,11 @@ document.addEventListener('click',async e=>{
  if(d.logEdit){logDialog({id:d.logEdit});return}
  if(d.logDelete){openDialog('Remove this session?',`<p>It will be removed from your journal and synced as a deletion marker.</p><div class="row section"><button class="btn danger" data-action="confirm-delete" data-id="${esc(d.logDelete)}">Remove session</button><button class="btn secondary" data-action="close-dialog">Cancel</button></div>`);return}
  switch(d.action){
+  case 'hear-chord':{
+   const voicing=chords.find(c=>c.id===d.shape);
+   if(voicing)await Promise.all(voicing.midi.map((pitch,i)=>note(pitch,1.25,i*(d.speed==='1' ? .32 : .025),.04)));
+   break;
+  }
   case 'log':logDialog();break;
   case 'start-today':setTimer(todayRoutine().minutes);go('tools/practice');break;
   case 'timer-toggle':startTimer();break;

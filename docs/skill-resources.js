@@ -125,3 +125,4 @@ export function attachLesson(id,key){
 }
 export const resourceForSkill=id=>assignments.get(id)||null;
 export const resourcesForSkill=id=>assignments.has(id)?[assignments.get(id)]:[];
+export const chordLesson=key=>catalog[key];

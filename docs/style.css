@@ -47,3 +47,17 @@
 .song-now-playing{font-size:12px}
 .song-media-panel .info-box p{font-size:13px;margin-top:4px}
 @media(max-width:550px){.song-video-row{flex-wrap:wrap}.song-video-info{flex:1 1 100%}.song-video-buttons{width:100%}.song-media-link{font-size:11px}}
+
+.chord-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin:14px 0 24px}
+.chord-grid .card{padding:16px;display:flex;flex-direction:column;gap:8px;max-width:390px}
+.chord-grid h3{font:600 24px Georgia,serif}
+.chord-chart{width:100%;max-width:190px;align-self:center}
+.chord-chart text{font:600 12px system-ui;fill:currentColor;text-anchor:middle}
+.chord-grid .shape{text-align:center;font:600 14px monospace;letter-spacing:1px}
+.chord-grid .chord-done{margin-top:auto;display:flex;align-items:center;gap:8px;padding-top:10px;font-size:13px;border-top:1px solid var(--line);cursor:pointer}
+.chord-grid p{font-size:13px;margin-bottom:6px}
+.chord-plan{display:grid;gap:10px;padding:20px;background:var(--soft);border-radius:14px}
+.chord-plan strong{font:600 20px/1.5 Georgia,serif;color:var(--green)}
+.chord-plan .row a{font-size:13px;font-weight:650}
+.chord-grid .row{gap:5px}
+.chord-grid .btn.small{padding:6px 9px}
