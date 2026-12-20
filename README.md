@@ -1,12 +1,12 @@
 # Stillnote — Fingerstyle mastery
 
-[Practice by the fire](https://mhdkarimi2002.github.io/guitar-mastery/)
+[Open the forest studio](https://mhdkarimi2002.github.io/guitar-mastery/) · [Teaching sources](https://mhdkarimi2002.github.io/guitar-mastery/#guide) · [Read & echo](https://mhdkarimi2002.github.io/guitar-mastery/#tools/reading)
 
-Six levels take a beginning guitarist from open strings to a 30–45 minute recital on nylon. The schedule allows 45 minutes on four days and two hours on Monday, Thursday and Friday. Timelines are estimates. Use the playing tests to decide when to advance.
+Six levels take a beginning guitarist from open strings to a 30–45 minute recital on nylon. The schedule allows 45 minutes on four days and two hours on Monday, Thursday and Friday. Use the playing tests to decide when to advance.
 
-Start with the eight-week plan in Level 1. Each level includes three required works with recordings, lessons and a specific performance target. Some assignments cover a passage or the original accompaniment. Across the course there are 179 linked skills, 27 drills and 56 chord shapes. Practice tools include five audible fingerpicking patterns, a metronome, a timer, ear training and a recorder.
+Start with the suggested eight-week plan in Level 1. Each level includes three required works with recordings, lessons and a specific performance target. Some assignments cover a passage or the original accompaniment. Classical Gas is an optional nineteenth piece. The course includes 203 linked skills, 33 exercises and 56 chord shapes. Practice tools include five audible fingerpicking patterns, a metronome, a timer, ear training, a sight-reading and melody playback exercise and a recorder.
 
-GitHub Pages publishes main from /docs. No build step is required. This program uses separate skill, chord, test and score IDs. Prior records stay in the same store. Earlier fingerstyle songs keep their IDs. The dashboard counts fingerstyle sessions and the journal retains the full history.
+GitHub Pages publishes main from /docs. No build step is required. Songs retain their IDs even when they change level. New skills and revised tests need their own checks. The dashboard counts fingerstyle sessions and the journal retains the full history.
 
 ## Data model and GitHub sync
 
@@ -28,4 +28,6 @@ All core functionality works without external JS/CDNs. Audio synth tools require
 
 ## Learning design
 
-The planning timeline is approximate, progress is based on demonstrated skills, and repertory originally written for other instruments should be interpreted on nylon strings, not necessarily duplicated note-for-note. Research links are provided in Learning system. Daily time templates can be flexibly reallocated to match the weekly targets.
+The learning guide links to the Royal Conservatory of Music and Trinity College London syllabuses, and to materials from Bradford Werner, Justin Sandercoe and Simon Powis. These inform the sequence of skills. The course has no formal endorsement. Its levels, 40/50 self-rating and review schedule are local practice aids.
+
+Each level includes technique applied to a piece, playing with a second part, reading unfamiliar music, reproducing a short melody by ear and a prompt for external feedback. The reader generates single lines in 4/4 using natural notes in first position. More advanced assignments add a second pass, a separate duet or an outside score. Read and echo results are self-reported.

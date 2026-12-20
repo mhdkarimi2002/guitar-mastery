@@ -4,8 +4,8 @@ import {emptyState,writeRecord,mergeStates,weekDates,scheduleReview,encryptState
 import {levels,genres,allSongs,allSkills,allTasks,weekly,routines,phaseWeek,isPhaseUnlocked,getCurrentLevel,isLevelReady} from '../docs/paths.js';
 import {PickingLoop,patterns,grips} from '../docs/audio.js';
 test('curriculum completeness and stable unique IDs',()=>{
- assert.equal(levels.length,6);assert.equal(allSongs.length,18);
- assert.ok(levels.every(l=>l.songs.length>=3));
+ assert.equal(levels.length,6);assert.equal(allSongs.length,19);
+ assert.ok(levels.every(l=>l.songs.filter(s=>!s.optional).length===3));
  for(const key of ['id','title']) assert.equal(new Set(allSongs.map(s=>s[key])).size,allSongs.length);
  assert.equal(weekly.reduce((s,d)=>s+d.minutes,0),540);
  for(const [m,r] of Object.entries(routines))assert.equal(r.reduce((s,d)=>s+d[1],0),Number(m));
@@ -68,7 +68,7 @@ test('phase progression uses mastery gates and keeps older course checks separat
  const s=emptyState();const ready=l=>isLevelReady(l,s);
  function pass(l){
   for(const t of [...l.groups.flatMap(g=>g.tasks),...l.testTasks])writeRecord(s,'checks',t.id,true);
-  for(const song of l.songs)writeRecord(s,'songs',song.id,{stage:'mastered'});
+  for(const song of l.songs.filter(s=>!s.optional))writeRecord(s,'songs',song.id,{stage:'mastered'});
   writeRecord(s,'scores',l.key,{values:Array(10).fill(4)});
  }
  writeRecord(s,'checks','L1-G0-0',true);assert.ok(!s.checks[levels[0].groups[0].tasks[0].id]);

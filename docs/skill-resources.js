@@ -1,3 +1,4 @@
+import {studies,studyLinks} from './teaching.js';
 const lessons={
  "fs-L1-G0-0": [
   {
@@ -1394,6 +1395,14 @@ const lessons={
   }
  ]
 };
+
+studies.forEach((s,i)=>{
+ for(const [key,links] of Object.entries(studyLinks(i+1))){
+  lessons['nylon-'+(i+1)+'-'+key]=links;
+ }
+});
+lessons['fs-L3-G0-5'].unshift({title:'Hammer-ons and pull-offs',provider:'This is Classical Guitar',url:'https://www.thisisclassicalguitar.com/lesson-slurs-for-classical-guitar/'});
+lessons['fs-L2-G0-4'].push({title:'Patterns and Travis picking',provider:'JustinGuitar',url:'https://www.justinguitar.com/modules/folk-fingerstyle'});
 export const resourcesForSkill=id=>lessons[id]||[];
 export const resourceForSkill=id=>resourcesForSkill(id)[0]||null;
 export const chordLesson=title=>Object.values(lessons).flat().find(r=>r.title===title);

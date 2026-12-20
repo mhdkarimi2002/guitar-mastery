@@ -2,8 +2,8 @@ export const course=[
  {
   "key": "fireside-1",
   "name": "First notes on nylon",
-  "time": "0–2 months",
-  "goal": "Learn clean notes, classical hand positions and your first solo guitar piece.",
+  "time": "First steps",
+  "goal": "Play clear open strings, build a gentle thumb pulse and learn your first solo study.",
   "mentors": [
    "Fernando Sor — Alternate index and middle fingers through the study. Match the volume of every pair.",
    "Peter Buck — Follow the bass changes in Everybody Hurts while keeping the upper strings even."
@@ -14,11 +14,11 @@ export const course=[
     "tasks": [
      {
       "id": "fs-L1-G0-0",
-      "text": "Correct sitting posture"
+      "text": "Balance the guitar on a stable support with both shoulders relaxed"
      },
      {
       "id": "fs-L1-G0-1",
-      "text": "Standard tuning: E A D G B E"
+      "text": "Tune E A D G B E from low to high"
      },
      {
       "id": "fs-L1-G0-2",
@@ -85,7 +85,7 @@ export const course=[
       "id": "fireside-1-focus-0"
      },
      {
-      "text": "Keep eight bars steady with the click on beats two and four",
+      "text": "Keep eight bars steady with a click on each beat",
       "id": "fireside-1-focus-1"
      }
     ]
@@ -135,10 +135,10 @@ export const course=[
      },
      {
       "id": "fs-L1-G4-11",
-      "text": "Open chords: Am Em E A C D Dm G"
+      "text": "Form Em, Am, D, G, C, E, A and Dm in pairs"
      },
      {
-      "text": "Read treble clef or tab and relate notes to the fretboard",
+      "text": "Read notes on the treble staff and find them on guitar. Use tab to check positions.",
       "id": "fs-fingerstyle-1-theory0"
      }
     ]
@@ -190,7 +190,7 @@ export const course=[
    },
    {
     "name": "Chromatic exercise",
-    "how": "Play frets 5–6–7–8 on one string using one finger per fret. Lift each finger just clear of the string. Descend and repeat on the next string.",
+    "how": "Play frets 5–6–7–8 on one string using one finger per fret. Lift each finger just clear of the string. Descend and repeat on the next string. Use two adjacent frets first if the reach feels tight.",
     "target": "Clean notes"
    },
    {
@@ -220,7 +220,7 @@ export const course=[
    }
   ],
   "tone": [
-   "Compare soft/strong attacks, fingertips/nails, sul tasto and sul ponticello.",
+   "Pluck one open note near the fingerboard for a round sound, then near the bridge for a brighter one. Match the volume.",
    "Make the melody clear and even; practice shaping a three-note phrase."
   ],
   "mistakes": [
@@ -242,16 +242,20 @@ export const course=[
    "Find natural notes on fifth and sixth strings",
    "Identify major/minor chords with at least 80% accuracy over 20 attempts",
    "Perform Sor Study No. 1 from memory",
-   "Record a one-minute original fingerstyle piece",
-   "Record the assigned parts of all three pieces from memory. Repeat on another day and carry on through a slip."
+   "Improvise a four-bar answer using the same open strings. Keep the beat to the end.",
+   "Record the three required parts from memory. Repeat on another day and carry on through a slip."
+  ],
+  "revisedTests": [
+   7
   ]
  },
  {
   "key": "fireside-2",
   "name": "The independent thumb",
-  "time": "2–5 months",
+  "time": "Beginner",
   "goal": "Keep a steady thumb under a singing melody and learn arpeggio-based solo music.",
   "mentors": [
+   "Mauro Giuliani — Sing the line from Andantino and keep its shape when more notes enter underneath.",
    "Kerry Livgren — Keep the thumb steady as the top notes change in Dust in the Wind.",
    "Paul McCartney — Listen for the short releases between moving shapes in Blackbird."
   ],
@@ -285,14 +289,14 @@ export const course=[
      },
      {
       "id": "fs-L2-G0-6",
-      "text": "Basic syncopation"
+      "text": "Add a single offbeat melody note over a regular bass pulse"
      },
      {
       "id": "fs-L2-G0-7",
       "text": "Controlled arpeggios across chord changes"
      },
      {
-      "text": "Play the melody twice as loud as the thumb, then reverse the balance",
+      "text": "Make the melody clearly louder than the thumb, then reverse the balance",
       "id": "fireside-2-focus-0"
      },
      {
@@ -373,9 +377,9 @@ export const course=[
    }
   ],
   "ids": [
+   "andantino",
    "dustwind",
-   "blackbird",
-   "L2-S0"
+   "blackbird"
   ],
   "exercises": [
    {
@@ -391,12 +395,12 @@ export const course=[
    {
     "name": "Natural harmonics",
     "how": "Touch the string lightly over fret twelve, pluck near the bridge and immediately lift the touching finger. Compare with frets seven and five.",
-    "target": "8 steady bars"
+    "target": "3 clear harmonics"
    }
   ],
   "tone": [
    "Keep bass quieter than melody; reverse the balance intentionally.",
-   "Shape long phrases, rather than accenting every pluck."
+   "Choose one peak note in each phrase. Build gently toward it and soften the next two plucks."
   ],
   "mistakes": [
    "Thumb follows melody rhythm",
@@ -414,15 +418,19 @@ export const course=[
    "Change among major/minor/seventh chord voicings cleanly",
    "Reproduce a five-note melody by ear",
    "Sound clear harmonics at frets 5, 7 and 12",
-   "Perform Spanish Romance first section",
-   "Compose a two-minute solo piece",
-   "Record the assigned parts of all three pieces from memory. Repeat on another day and carry on through a slip."
+   "Perform both halves of Andantino and keep the tune clear when the accompaniment changes.",
+   "Create an eight-bar phrase above a steady thumb. Repeat it with a new ending.",
+   "Record the three required parts from memory. Repeat on another day and carry on through a slip."
+  ],
+  "revisedTests": [
+   5,
+   6
   ]
  },
  {
   "key": "fireside-3",
   "name": "Two voices, one guitar",
-  "time": "5–10 months",
+  "time": "Developing",
   "goal": "Play real polyphony, moving basses, legato and connected fretboard positions.",
   "mentors": [
    "Elizabeth Cotten — Separate Freight Train’s running bass from its melody. Use your normal string order.",
@@ -454,7 +462,7 @@ export const course=[
      },
      {
       "id": "fs-L3-G0-5",
-      "text": "Legato"
+      "text": "Connect two notes with a hammer-on and a pull-off at equal volume"
      },
      {
       "id": "fs-L3-G0-6",
@@ -615,18 +623,21 @@ export const course=[
    "Transcribe an unfamiliar two-bar melody",
    "Play one melody in three emotional styles",
    "Perform Lágrima and Freight Train",
-   "Record an original three-minute piece",
-   "Record the assigned parts of all three pieces from memory. Repeat on another day and carry on through a slip."
+   "Record an original eight-bar piece that alternates a moving bass with a held bass.",
+   "Record the three required parts from memory. Repeat on another day and carry on through a slip."
+  ],
+  "revisedTests": [
+   7
   ]
  },
  {
   "key": "fireside-4",
   "name": "Melody, bass & harmony",
-  "time": "10–18 months",
+  "time": "Intermediate",
   "goal": "Play three voices, controlled tremolo, counterpoint and expressive solo repertoire.",
   "mentors": [
    "Chet Atkins — Keep the bass short and the tune connected in Windy and Warm.",
-   "Mason Williams — Mark where the texture changes from flowing notes to rhythmic accents."
+   "Francisco Tárrega — Count the mazurka pulse in Adelita. Keep the accented beats clear under a flowing top line."
   ],
   "groups": [
    {
@@ -658,7 +669,7 @@ export const course=[
      },
      {
       "id": "fs-L4-G0-6",
-      "text": "Selective percussive techniques"
+      "text": "Use a light muted-string accent without striking the guitar body"
      },
      {
       "id": "fs-L4-G0-7",
@@ -714,7 +725,7 @@ export const course=[
       "text": "Harmonic tension and resolution"
      },
      {
-      "text": "Artificial harmonic accompaniment",
+      "text": "Find the octave twelve frets above a stopped note and explain the artificial harmonic",
       "id": "fs-fingerstyle-4-theory0"
      },
      {
@@ -766,8 +777,9 @@ export const course=[
    }
   ],
   "ids": [
-   "L4-S0",
+   "L2-S0",
    "L4-S1",
+   "L4-S0",
    "gas"
   ],
   "exercises": [
@@ -779,12 +791,12 @@ export const course=[
    {
     "name": "Chord melody",
     "how": "Sing a four-note line. Choose one chord under each note with that pitch at the top. Play only the bass and melody before adding thirds.",
-    "target": "4 controlled passes"
+    "target": "One four-note line"
    },
    {
     "name": "Voice leading",
     "how": "Move between Am7, Dm7 and G7. Hold any common tones. Sing the inner line, then reduce its volume beneath a top note.",
-    "target": "4 controlled passes"
+    "target": "3 smooth changes"
    }
   ],
   "tone": [
@@ -805,19 +817,23 @@ export const course=[
    "Maintain bass, inner voice and melody independently",
    "Harmonize a new melody with nearby chord tones",
    "Demonstrate a relaxed, even tremolo",
-   "Improvise a coherent five-minute solo fingerstyle piece",
+   "Improvise two related eight-bar phrases, varying the rhythm or bass on the second pass.",
    "Transcribe melody and basic harmonic foundation",
-   "Perform Adelita and Windy and Warm",
+   "Play Adelita and Windy and Warm with contrasting articulation. Sustain the melody in the E-minor section of Spanish Romance.",
    "Play continuously for 15 minutes",
    "Apply feedback from another musician",
-   "Record the assigned parts of all three pieces from memory. Repeat on another day and carry on through a slip."
+   "Record the three required parts from memory. Repeat on another day and carry on through a slip."
+  ],
+  "revisedTests": [
+   3,
+   5
   ]
  },
  {
   "key": "fireside-5",
   "name": "Tremolo & expression",
-  "time": "18–30 months",
-  "goal": "Create advanced original pieces with intricate rhythms and independent voices.",
+  "time": "Advanced",
+  "goal": "Connect advanced tremolo, moving bass and long phrases in a varied solo set.",
   "mentors": [
    "John Williams — Shape a long melodic line over quiet inner voices in Cavatina.",
    "Tommy Emmanuel — Copy the rise and fall of one phrase in Angelina with bare fingers."
@@ -1001,17 +1017,21 @@ export const course=[
    "Transpose a musical idea through all 12 keys over several sessions",
    "Reharmonize a melody in three ways",
    "Maintain advanced tremolo at an appropriate controlled tempo",
-   "Perform Recuerdos de la Alhambra and Angelina",
-   "Compose five original pieces",
+   "Perform Recuerdos and the assigned theme of Angelina with audible separation of voices.",
+   "Present an original piece with a contrasting section and a clear return.",
    "Perform a coherent 20-minute solo set",
    "Identify and correct your own weaknesses",
-   "Record the assigned parts of all three pieces from memory. Repeat on another day and carry on through a slip."
+   "Record the three required parts from memory. Repeat on another day and carry on through a slip."
+  ],
+  "revisedTests": [
+   4,
+   5
   ]
  },
  {
   "key": "fireside-6",
   "name": "Your solo recital",
-  "time": "30–60+ months",
+  "time": "Performance",
   "goal": "Perform confidently, compose independently and develop a recognizable solo fingerstyle identity.",
   "mentors": [
    "Agustín Barrios — Plan the contrast between the three movements of La Catedral.",
@@ -1028,7 +1048,7 @@ export const course=[
      },
      {
       "id": "fs-L6-G0-1",
-      "text": "Navigate the fretboard instinctively"
+      "text": "Find a requested melody note on three strings and connect it to the next chord"
      },
      {
       "id": "fs-L6-G0-2",
@@ -1056,7 +1076,7 @@ export const course=[
      },
      {
       "id": "fs-L6-G1-2",
-      "text": "Independent voices"
+      "text": "Hold an upper note while moving the bass, then reverse the roles"
      },
      {
       "id": "fs-L6-G1-3",
@@ -1118,7 +1138,7 @@ export const course=[
     "tasks": [
      {
       "id": "fs-L6-G5-0",
-      "text": "Recognize relationships intuitively"
+      "text": "Identify a phrase ending on the tonic and sing its final scale degrees"
      },
      {
       "id": "fs-L6-G5-1",
@@ -1161,7 +1181,7 @@ export const course=[
    {
     "name": "Live performance",
     "how": "Record a one-take set. Practice recovering after a deliberate omitted note by moving to the next strong beat.",
-    "target": "8 bars"
+    "target": "One uninterrupted take"
    },
    {
     "name": "Composition challenges",
@@ -1171,12 +1191,12 @@ export const course=[
    {
     "name": "Musical analysis",
     "how": "Map the loudest and softest points in one performance. Record your own phrase using the same contour, then invert it.",
-    "target": "8 bars"
+    "target": "Two contrasting versions"
    },
    {
     "name": "Self-diagnosis",
     "how": "Listen once without playing. Mark the first audible flaw and design a two-bar drill. Retest it cold tomorrow.",
-    "target": "8 bars"
+    "target": "One correction"
    }
   ],
   "tone": [
@@ -1195,15 +1215,19 @@ export const course=[
    "Develop a personal sound"
   ],
   "tests": [
-   "Perform La Catedral, Rylynn and The Song of the Golden Dragon",
+   "Perform one movement of La Catedral and the assigned sections of Rylynn and The Song of the Golden Dragon.",
    "Perform a 30–45 minute solo recital",
    "Use unfamiliar harmonic progressions in improvised chord melody",
    "Create independent bass, harmony and melody from an internal musical idea",
-   "Produce an eight-piece original solo portfolio",
+   "Include one original solo work in the recital and explain one artistic choice.",
    "Recover naturally from mistakes in performances",
    "Explain and independently correct technical or expressive weaknesses",
    "Obtain constructive feedback and apply it",
-   "Record the assigned parts of all three pieces from memory. Repeat on another day and carry on through a slip."
+   "Record the three required parts from memory. Repeat on another day and carry on through a slip."
+  ],
+  "revisedTests": [
+   0,
+   4
   ]
  }
 ];

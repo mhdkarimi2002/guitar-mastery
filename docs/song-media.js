@@ -62,7 +62,7 @@ export const songMedia={
     "scope": "Section tutorial"
    }
   ],
-  "guide": "Your requirement is the opening E-minor section. Practice the melody alone, then the repeating accompaniment and finally the full texture. The major section is optional at this level."
+  "guide": "Use the E-minor section after the Level 3 shift and barre work. Play the high notes alone, add quiet arpeggios and finally the bass. If the barre tightens your wrist, release it and rehearse the landing on just two strings."
  },
  "dustwind": {
   "guide": "Hold C. Tap the beat, play the bass alone, then add the pinch and offbeat fingers. Change one left-hand note at a time.",
@@ -232,7 +232,7 @@ export const songMedia={
     "scope": "Part 2"
    }
   ],
-  "guide": "Follow the taught tuning and voicings only within comfortable nylon-string range. Work on the intro and recurring melody separately, then assemble the contrasting sections. Substitute comfortable fingerings for steel-string stretches."
+  "guide": "Follow the original introduction and the first statement of the theme. Learn its rhythm on muted strings. If a voicing does not fit the nylon neck, stop and check the fingering with a teacher before continuing."
  },
  "cavatina": {
   "guide": "Follow the John Williams performance. Sing each phrase, mark where the melody can breathe and hold the top note while moving the inner voices.",
@@ -272,7 +272,7 @@ export const songMedia={
     "scope": "Movement III"
    }
   ],
-  "guide": "Learn each movement as an independent musical study. Balance the prelude's voices, shape the slow movement, then build the allegro slowly with relaxed shifts. Perform them together only when each is reliable."
+  "guide": "Start with the opening of each movement. Select one complete movement for assessment. Balance the prelude, shape the slow melody or keep the allegro even. Save the complete suite for a later recital."
  },
  "L6-S1": {
   "recording": {
@@ -302,7 +302,7 @@ export const songMedia={
     "scope": "Intro tutorial"
    }
   ],
-  "guide": "Study the original tuning and capo setup first. Do not force unusual tuning or steel-string techniques onto a classical guitar. Use a comfortable lower tuning or transpose; imitate the sustained melody, bass and rhythmic independence."
+  "guide": "Listen to the open-string resonance. Check the original tuning and partial capo with a teacher if needed. Never raise string tension to chase the steel-string sound. The theme and its return are enough for this assessment."
  },
  "L6-S2": {
   "recording": {
@@ -318,6 +318,26 @@ export const songMedia={
    }
   ],
   "guide": "Study one recurring theme at a time and identify how it returns and changes. Build transitions and dynamic crescendos before attempting the long performance. Learn the musical themes, not every improvised flourish."
+ },
+ "andantino": {
+  "recording": {
+   "id": "3imWoJ43vpY",
+   "title": "Bradford Werner · Le Papillon, first piece at 0:00",
+   "scope": "Recording"
+  },
+  "lessons": [
+   {
+    "id": "atxVSMbI_bo",
+    "title": "Bradford Werner · Andantino performance and lesson",
+    "scope": "Song tutorial"
+   },
+   {
+    "id": "po4y-lwVjIA",
+    "title": "Andantino · score and tablature walkthrough",
+    "scope": "Full tutorial"
+   }
+  ],
+  "guide": "Start at 0:00 in the collection and stop at the second study. Sing the top line, add the lower part softly and keep the same phrase shape when the accompaniment changes."
  }
 };
 for(const m of Object.values(songMedia))for(const v of [m.recording,...m.lessons])v.url="https://www.youtube.com/watch?v="+v.id;

@@ -11,7 +11,7 @@ export async function note(midi,duration=.7,delay=0,volume=.075,type='triangle')
 export function toneAt(c,freq,start,duration=.1,volume=.1,type='sine'){
  const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=freq;
  const end=start+duration;g.gain.setValueAtTime(.0001,start);g.gain.exponentialRampToValueAtTime(volume,start+.008);g.gain.exponentialRampToValueAtTime(.0001,end);
- o.connect(g);g.connect(c.destination);o.start(start);o.stop(end+.015);
+ o.connect(g);g.connect(c.destination);o.start(start);o.stop(end+.015);return o;
 }
 export class Metronome{
  constructor(onBeat){this.onBeat=onBeat;this.bpm=70;this.beats=4;this.running=false;this.generation=0;this.beat=0;this.sub=1;}
