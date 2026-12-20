@@ -4,7 +4,7 @@ import {chords,plans,diagram} from '../docs/chords.js';
 import {levels} from '../docs/paths.js';
 import {chordLesson} from '../docs/skill-resources.js';
 const roots={C:0,'C♯':1,D:2,E:4,F:5,'F♯':6,G:7,A:9,'B♭':10,B:11};
-const types={'':[4,7],m:[3,7],6:[4,9],7:[4,10],m7:[3,10],maj7:[4,11],9:[2,4,10],13:[4,9,10],'7♯9':[3,4,10],'7♭9':[1,4,10],'7♯5':[4,8,10],'m7♭5':[3,6,10],dim7:[3,6,9]};
+const types={'':[4,7],sus2:[2,7],sus4:[5,7],m:[3,7],6:[4,9],7:[4,10],m7:[3,10],maj7:[4,11],9:[2,4,10],13:[4,9,10],'7♯9':[3,4,10],'7♭9':[1,4,10],'7♯5':[4,8,10],'m7♭5':[3,6,10],dim7:[3,6,9]};
 test('voicings contain their named chord tones and consistent fingering',()=>{
  assert.equal(new Set(chords.map(c=>c.id)).size,chords.length);
  for(const c of chords){

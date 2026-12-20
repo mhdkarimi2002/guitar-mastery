@@ -1,9 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<circle cx="32" cy="32" r="31" fill="#ffb663"/>
-<circle cx="32" cy="32" r="29" fill="#111e36"/>
-<g fill="none" stroke="#688fb1" stroke-width="2" transform="rotate(-32 32 32)">
-<circle cx="32" cy="32" r="24" stroke-dasharray="36 39.4"/>
-<circle cx="32" cy="32" r="19" stroke-dasharray="28 31.7"/>
-</g>
-<circle cx="32" cy="32" r="13" fill="#ffad5c"/><circle cx="32" cy="32" r="4" fill="#13223d"/>
+<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path fill="#ff8c43" d="M23 1C13 13 18 19 12 22L8 16Q2 35 23 36C43 35 42 17 35 12L33 18Q24 12 23 1Z"/>
+<path fill="#ffe29a" d="M23 35Q14 32 24 18Q35 33 23 35"/>
+<path stroke="#eec990" stroke-width="4" stroke-linecap="round" d="M8 36l32 9m-32 0 32-9"/>
 </svg>

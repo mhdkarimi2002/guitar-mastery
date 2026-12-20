@@ -1,1 +1,179 @@
-export const repertoire={"L1-S1": {"title": "Boom Boom", "artist": "John Lee Hooker", "style": "Blues", "goal": "Groove and riffs", "practice": "Learn the recognizable riff, rhythm and song structure.", "id": "L1-S1", "level": 13, "rank": 1, "genre": "Blues"}, "L2-S1": {"title": "Sweet Home Chicago", "artist": "Robert Johnson", "style": "Blues", "goal": "Twelve-bar structure and blues rhythm", "practice": "Learn groove and structure; develop your own responses.", "id": "L2-S1", "level": 14, "rank": 2, "genre": "Blues"}, "L3-S2": {"title": "The Thrill Is Gone", "artist": "B.B. King", "style": "Blues", "goal": "Minor blues and emotional phrasing", "practice": "Learn progression, recognizable material and structure; develop your own solos.", "id": "L3-S2", "level": 15, "rank": 3, "genre": "Blues"}, "L4-S2": {"title": "Need Your Love So Bad", "artist": "Fleetwood Mac / Peter Green", "style": "Blues", "goal": "Emotional restraint", "practice": "Interpret melody and lead with warm, spare phrasing.", "id": "L4-S2", "level": 16, "rank": 4, "genre": "Blues"}, "L5-S2": {"title": "Blues Boys Tune", "artist": "B.B. King", "style": "Blues", "goal": "Advanced emotional phrasing", "practice": "Learn recognizable structure, develop your own expressive solos.", "id": "L5-S2", "level": 17, "rank": 5, "genre": "Blues"}, "L5-S3": {"title": "Lenny", "artist": "Stevie Ray Vaughan", "style": "Blues", "goal": "Extended harmony", "practice": "Study harmony and melodic pacing, adapt electric techniques.", "id": "L5-S3", "level": 17, "rank": 5, "genre": "Blues"}, "L6-S3": {"title": "Lucille", "artist": "B.B. King", "style": "Blues", "goal": "Conversational musical storytelling", "practice": "Create a musical conversation and original lead phrases.", "id": "L6-S3", "level": 18, "rank": 6, "genre": "Blues"}, "mud": {"id": "mud", "artist": "Muddy Waters", "title": "Mannish Boy", "goal": "One riff and a clear pulse", "practice": "Tap through the vocal line and answer with the riff. For this first milestone play eight responses with the recording, then repeat without it."}, "dim": {"id": "dim", "artist": "John Lee Hooker", "title": "Dimples", "goal": "Short attacks and rests", "practice": "Learn the repeating figure with a pick. Mark the stops, then play two complete verse cycles with a steady foot tap."}, "reed": {"id": "reed", "artist": "Jimmy Reed", "title": "Baby What You Want Me to Do", "goal": "Relaxed shuffle", "practice": "Learn the rhythm part first. Count through two choruses and add a single response at the end of each vocal line."}, "hide": {"id": "hide", "artist": "Freddie King", "title": "Hide Away", "goal": "Instrumental themes", "practice": "Learn each theme separately. Label the order by ear and play through with clean transitions. Substitute slides for wide bends on nylon."}, "angel": {"id": "angel", "artist": "B.B. King", "title": "Sweet Little Angel", "goal": "Bends and vocal answers", "practice": "Sing the opening response before matching the bend. Learn the form and intro, then play two choruses using your own replies."}, "pride": {"id": "pride", "artist": "Stevie Ray Vaughan", "title": "Pride and Joy", "goal": "Texas shuffle", "practice": "Start with muted upstrokes. Add the bass line, then the fills. Match the recording’s tuning or use a backing in your key."}, "storm": {"id": "storm", "artist": "T-Bone Walker", "title": "Call It Stormy Monday", "goal": "Slow blues accompaniment", "practice": "Map the changes in the version you choose. Play the entire form with small chord shapes and leave space under the vocal."}, "born": {"id": "born", "artist": "Albert King", "title": "Born Under a Bad Sign", "goal": "Pitch and patience", "practice": "Separate the recurring riff from the lead guitar. Keep the riff steady and sing each bend destination before playing the answer."}, "gary": {"id": "gary", "artist": "Gary Moore", "title": "Still Got the Blues", "goal": "Sustain and melodic contour", "practice": "The video covers the intro and main solo. Trace the vocal sections by ear, then connect the themes and your own final solo."}, "slide": {"id": "slide", "artist": "Muddy Waters", "title": "I Can’t Be Satisfied", "goal": "Slide and muting", "practice": "Check the tutorial tuning. Play the hook cleanly on one string before adding accompaniment. Compare every slide arrival with a fretted pitch."}, "rush": {"id": "rush", "artist": "Otis Rush", "title": "Double Trouble", "goal": "Minor-key phrasing", "practice": "Sing the opening line. Use a fretted slide in place of a large bend. Trace the chord changes and play a restrained chorus from memory."}, "buddy": {"id": "buddy", "artist": "Buddy Guy", "title": "Damn Right, I’ve Got the Blues", "goal": "Dynamic contrast", "practice": "Learn the riff and stops. Play a complete take with a quiet first chorus, a stronger response and a coordinated ending."}, "hooch": {"id": "hooch", "artist": "Muddy Waters", "title": "Hoochie Coochie Man", "goal": "Stop-time entrances", "practice": "Play four riff responses without missing an entrance."}, "smoke": {"id": "smoke", "artist": "Howlin’ Wolf", "title": "Smokestack Lightning", "goal": "Steady repetition", "practice": "Repeat the single-note hook eight times at a comfortable pulse."}, "bright": {"id": "bright", "artist": "Jimmy Reed", "title": "Bright Lights, Big City", "goal": "Easy shuffle", "practice": "Play the opening pulse and one verse of rhythm guitar."}, "spoon": {"id": "spoon", "artist": "Howlin’ Wolf", "title": "Spoonful", "goal": "Cutoffs and rests", "practice": "Play the hook twice from memory and keep time through the gap."}, "dust": {"id": "dust", "artist": "Elmore James", "title": "Dust My Broom", "goal": "Triplet pickup", "practice": "Lead into a twelve-bar shuffle with the triplet hook."}, "stumble": {"id": "stumble", "artist": "Freddie King", "title": "The Stumble", "goal": "Connecting positions", "practice": "Join the instrumental theme to its turnaround twice without pausing."}, "everyday": {"id": "everyday", "artist": "B.B. King", "title": "Every Day I Have the Blues", "goal": "Backing a singer", "practice": "Play a chorus of short chords and add two fills in vocal gaps."}, "highway": {"id": "highway", "artist": "Eric Clapton", "title": "Key to the Highway", "goal": "Eight-bar blues", "practice": "Play three eight-bar cycles without adding four extra bars."}, "playblues": {"id": "playblues", "artist": "Albert King", "title": "I’ll Play the Blues for You", "goal": "Bending to pitch", "practice": "Match a sustained bend to its target four times out of five."}, "cold": {"id": "cold", "artist": "Stevie Ray Vaughan", "title": "Cold Shot", "goal": "Muted shuffle", "practice": "Keep the groove through two verses with clear accents."}, "sky": {"id": "sky", "artist": "Elmore James", "title": "The Sky Is Crying", "goal": "Slide intonation", "practice": "Answer three vocal lines with accurately pitched slide phrases."}, "walkways": {"id": "walkways", "artist": "Gary Moore", "title": "Parisienne Walkways", "goal": "Sustain and dynamics", "practice": "Perform the melody twice with two different emotional peaks."}, "howblue": {"id": "howblue", "artist": "B.B. King", "title": "How Blue Can You Get?", "goal": "Vocal dialogue", "practice": "Lead the stops and invent a distinct response to each vocal line."}, "flood": {"id": "flood", "artist": "Stevie Ray Vaughan", "title": "Texas Flood", "goal": "Slow blues storytelling", "practice": "Learn the intro and perform two original solo choruses."}};
+export const repertoire={
+ "L1-S0": {
+  "title": "Study No. 1, Op. 60",
+  "artist": "Fernando Sor",
+  "style": "Fingerstyle",
+  "goal": "Coordination and legato",
+  "practice": "Play the complete original study slowly.",
+  "id": "L1-S0",
+  "level": 1,
+  "rank": 1,
+  "genre": "Fingerstyle"
+ },
+ "embers": {
+  "id": "embers",
+  "title": "Nothing Else Matters",
+  "artist": "Metallica",
+  "goal": "Open-string arpeggio",
+  "practice": "Play the opening open-string figure four times at 50 BPM.",
+  "style": "Fingerstyle"
+ },
+ "hurts": {
+  "id": "hurts",
+  "title": "Everybody Hurts",
+  "artist": "R.E.M.",
+  "goal": "Changing bass strings",
+  "practice": "Play eight bars of the D and G verse accompaniment.",
+  "style": "Fingerstyle"
+ },
+ "L2-S0": {
+  "title": "Spanish Romance — First Section",
+  "artist": "Anonymous",
+  "style": "Fingerstyle",
+  "goal": "Melody accentuation and arpeggios",
+  "practice": "Learn the E minor section first; major section can wait.",
+  "id": "L2-S0",
+  "level": 2,
+  "rank": 2,
+  "genre": "Fingerstyle"
+ },
+ "dustwind": {
+  "id": "dustwind",
+  "title": "Dust in the Wind",
+  "artist": "Kansas",
+  "goal": "Alternating thumb",
+  "practice": "Play the intro and one verse twice without losing the thumb pulse.",
+  "style": "Fingerstyle"
+ },
+ "blackbird": {
+  "id": "blackbird",
+  "title": "Blackbird",
+  "artist": "The Beatles",
+  "goal": "Two-note shifts",
+  "practice": "Play the opening and first verse, linking the moving pairs of notes.",
+  "style": "Fingerstyle"
+ },
+ "L3-S0": {
+  "title": "Lágrima",
+  "artist": "Francisco Tárrega",
+  "style": "Fingerstyle",
+  "goal": "Melody, polyphony and phrasing",
+  "practice": "Study both voices and bring out the melody.",
+  "id": "L3-S0",
+  "level": 3,
+  "rank": 3,
+  "genre": "Fingerstyle"
+ },
+ "L3-S1": {
+  "title": "Freight Train",
+  "artist": "Elizabeth Cotten",
+  "style": "Fingerstyle",
+  "goal": "Alternating bass and independence",
+  "practice": "Develop a steady thumb under the melody.",
+  "id": "L3-S1",
+  "level": 3,
+  "rank": 3,
+  "genre": "Fingerstyle"
+ },
+ "babe": {
+  "id": "babe",
+  "title": "Babe I’m Gonna Leave You",
+  "artist": "Led Zeppelin",
+  "goal": "Descending bass",
+  "practice": "Keep the treble line clear through the first quiet verse.",
+  "style": "Fingerstyle"
+ },
+ "L4-S0": {
+  "title": "Adelita",
+  "artist": "Francisco Tárrega",
+  "style": "Fingerstyle",
+  "goal": "Romantic phrasing and dynamics",
+  "practice": "Play the original guitar piece with flowing phrasing.",
+  "id": "L4-S0",
+  "level": 4,
+  "rank": 4,
+  "genre": "Fingerstyle"
+ },
+ "L4-S1": {
+  "title": "Windy and Warm",
+  "artist": "Chet Atkins",
+  "style": "Fingerstyle",
+  "goal": "Independent bass and melody",
+  "practice": "Maintain the thumb groove beneath the tune.",
+  "id": "L4-S1",
+  "level": 4,
+  "rank": 4,
+  "genre": "Fingerstyle"
+ },
+ "gas": {
+  "id": "gas",
+  "title": "Classical Gas",
+  "artist": "Mason Williams",
+  "goal": "Contrasting textures",
+  "practice": "Perform the opening theme and its first transition at a steady tempo.",
+  "style": "Fingerstyle"
+ },
+ "L5-S0": {
+  "title": "Recuerdos de la Alhambra",
+  "artist": "Francisco Tárrega",
+  "style": "Fingerstyle",
+  "goal": "Tremolo and melodic continuity",
+  "practice": "Long-term tremolo milestone. Slow down and extend timeline if needed.",
+  "id": "L5-S0",
+  "level": 5,
+  "rank": 5,
+  "genre": "Fingerstyle"
+ },
+ "L5-S1": {
+  "title": "Angelina",
+  "artist": "Tommy Emmanuel",
+  "style": "Fingerstyle",
+  "goal": "Polyphony and dynamics",
+  "practice": "Adapt steel-string techniques comfortably to nylon.",
+  "id": "L5-S1",
+  "level": 5,
+  "rank": 5,
+  "genre": "Fingerstyle"
+ },
+ "cavatina": {
+  "id": "cavatina",
+  "title": "Cavatina",
+  "artist": "Stanley Myers",
+  "goal": "Sustained melody",
+  "practice": "Perform the complete guitar theme with continuous upper notes.",
+  "style": "Fingerstyle"
+ },
+ "L6-S0": {
+  "title": "La Catedral",
+  "artist": "Agustín Barrios",
+  "style": "Fingerstyle",
+  "goal": "Advanced polyphony, control and musical architecture",
+  "practice": "Original guitar work; a long-term milestone.",
+  "id": "L6-S0",
+  "level": 6,
+  "rank": 6,
+  "genre": "Fingerstyle"
+ },
+ "L6-S1": {
+  "title": "Rylynn",
+  "artist": "Andy McKee",
+  "style": "Fingerstyle",
+  "goal": "Open-string resonance and texture",
+  "practice": "Choose a comfortable tuning and nylon-string interpretation.",
+  "id": "L6-S1",
+  "level": 6,
+  "rank": 6,
+  "genre": "Fingerstyle"
+ },
+ "L6-S2": {
+  "title": "The Song of the Golden Dragon",
+  "artist": "Estas Tonne",
+  "style": "Fingerstyle",
+  "goal": "Extended melodic development",
+  "practice": "Capture the development of themes and transitions.",
+  "id": "L6-S2",
+  "level": 6,
+  "rank": 6,
+  "genre": "Fingerstyle"
+ }
+};

@@ -2,19 +2,19 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {emptyState,writeRecord,mergeStates,weekDates,scheduleReview,encryptState,decryptState,syncWithGitHub} from '../docs/state.js';
 import {levels,genres,allSongs,allSkills,allTasks,weekly,routines,phaseWeek,isPhaseUnlocked,getCurrentLevel,isLevelReady} from '../docs/paths.js';
-import {BluesTrack} from '../docs/audio.js';
+import {PickingLoop,patterns,grips} from '../docs/audio.js';
 test('curriculum completeness and stable unique IDs',()=>{
- assert.equal(levels.length,11);assert.equal(allSongs.length,33);
+ assert.equal(levels.length,6);assert.equal(allSongs.length,18);
  assert.ok(levels.every(l=>l.songs.length>=3));
  for(const key of ['id','title']) assert.equal(new Set(allSongs.map(s=>s[key])).size,allSongs.length);
  assert.equal(weekly.reduce((s,d)=>s+d.minutes,0),540);
  for(const [m,r] of Object.entries(routines))assert.equal(r.reduce((s,d)=>s+d[1],0),Number(m));
  assert.equal(new Set(allTasks.map(t=>t.id)).size,allTasks.length);
  assert.ok(allSkills.length>=170);
- assert.deepEqual(genres.map(g=>g.name),['Blues']);
- assert.ok(levels.every(l=>l.hours===(l.id<=6?'Nylon':'Electric')&&l.songs.length&&l.mentors.length&&l.exercises.length>=3));
- assert.ok(allSkills.some(t=>t.id==='L1-G0-0'));
- assert.equal(allSongs.find(s=>s.id==='L3-S2').title,'The Thrill Is Gone');
+ assert.deepEqual(genres.map(g=>g.name),['Fingerstyle']);
+ assert.ok(levels.every(l=>l.hours==='Nylon'&&l.songs.length&&l.mentors.length&&l.exercises.length>=3));
+ assert.ok(allSkills.some(t=>t.id==='fs-L1-G0-0'));
+ assert.equal(allSongs.find(s=>s.id==='L3-S0').title,'Lágrima');
  for(const g of genres){assert.equal(phaseWeek(g.name).reduce((s,w)=>s+w.minutes,0),540);assert.ok(phaseWeek(g.name).every(w=>w.style===g.name));}
  for(const l of levels){assert.ok(l.songs.every(s=>s.genre===l.genre));assert.ok(l.groups.every(g=>!['Fingerstyle','Ambient','Blues'].includes(g.name)||g.name===l.genre))}
  for(const l of levels){assert.ok(l.resources.length);assert.ok(l.exercises.length);assert.ok(l.tests.length)}
@@ -64,22 +64,31 @@ test('wrong passphrase stops before PUT',async()=>{
  assert.equal(writes,0);
 });
 
-test('phase progression uses mastery gates and preserves existing song and skill IDs',()=>{
+test('phase progression uses mastery gates and keeps older course checks separate',()=>{
  const s=emptyState();const ready=l=>isLevelReady(l,s);
  function pass(l){
   for(const t of [...l.groups.flatMap(g=>g.tasks),...l.testTasks])writeRecord(s,'checks',t.id,true);
   for(const song of l.songs)writeRecord(s,'songs',song.id,{stage:'mastered'});
   writeRecord(s,'scores',l.key,{values:Array(10).fill(4)});
  }
- writeRecord(s,'scores','blues-1',{values:Array(10).fill(5)});
+ writeRecord(s,'checks','L1-G0-0',true);assert.ok(!s.checks[levels[0].groups[0].tasks[0].id]);
+ writeRecord(s,'scores','blues-studio-1',{values:Array(10).fill(5)});
  assert.equal(ready(levels[0]),false);
  for(const l of levels){assert.equal(getCurrentLevel(ready),l);pass(l);assert.ok(ready(l))}
  assert.ok(levels.every(ready));
 });
-test('backing form and chord display share the same twelve bars',()=>{
- const track=new BluesTrack(()=>{});
- assert.equal(track.progression.length,12);
- assert.deepEqual(track.progression[1],[0,'7']);
- track.form='quick';assert.deepEqual(track.progression[1],[5,'7']);
- track.form='minor';assert.deepEqual(track.progression.slice(8),[[8,'7'],[7,'7'],[0,'m7'],[7,'7']]);
+test('picking patterns map fingers to playable notes and whole beats',()=>{
+ const loop=new PickingLoop(()=>{});
+ assert.deepEqual(loop.steps.flat().map(n=>n.pitch),[40,55,59,64]);
+ for(const chord of Object.keys(grips))for(let i=0;i<patterns.length;i++){
+  loop.chord=chord;loop.form=i;
+  assert.equal(loop.steps.length%patterns[i][1],0);
+  for(const beat of loop.steps)for(const {pitch,string,finger} of beat){
+   assert.ok(Number.isInteger(pitch));assert.equal(pitch,grips[chord][string-1]);
+   assert.match(finger,/^[pima]$/);
+   if(finger==='p')assert.ok(string>=4);
+  }
+ }
+ loop.chord='Am';loop.form=2;
+ assert.deepEqual(loop.steps[0].map(n=>n.pitch),[45,64]);
 });

@@ -30,29 +30,43 @@ export class Metronome{
  }
  stop(){this.running=false;this.generation++;clearInterval(this.timer);this.onBeat(-1)}
 }
-export class BluesTrack{
- form='standard';
- get progression(){
-  const minor=this.form==='minor';
-  return [0,this.form==='quick'?5:0,0,0,5,5,0,0,minor?8:7,minor?7:5,0,7].map(n=>[n,minor&&(n===0||n===5)?'m7':'7']);
+// Each step contains one or more simultaneous [finger, string] pairs.
+// Strings are numbered high to low. Bass strings follow the selected chord.
+export const patterns=[
+ ['Forward roll',2,'p6 i3 m2 a1'],
+ ['Returning roll',3,'p6 i3 m2 a1 m2 i3'],
+ ['Alternating thumb',2,'p6+a1 i3 p4 m2 p6 i3 p4 m2'],
+ ['Reverse roll',2,'p6 a1 m2 i3'],
+ ['Tremolo',4,'p6 a1 m1 i1 p4 a1 m1 i1']
+];
+export const grips={Em:[64,59,55,52,47,40],Am:[64,60,57,52,45],C:[64,60,55,52,48],G:[67,59,55,50,47,43]};
+export class PickingLoop{
+ constructor(onStep){this.onStep=onStep;this.running=false;this.bpm=55;this.form=0;this.chord='Em';this.generation=0}
+ get steps(){
+  const grip=grips[this.chord];
+  return patterns[this.form][2].split(' ').map(beat=>beat.split('+').map(pair=>{
+   const string=Math.min(Number(pair[1]),grip.length);
+   return {finger:pair[0],string,pitch:grip[string-1]};
+  }));
  }
-
- constructor(onBar){this.onBar=onBar;this.running=false;this.bpm=75;this.root=45;this.generation=0;}
  async start(){
-  if(this.running)return;this.running=true;const gen=++this.generation;
-  const c=await audioContext();if(!this.running||gen!==this.generation)return;
-  let time=c.currentTime+.06,b=0;const prog=this.progression;
+  if(this.running)return;
+  const gen=++this.generation,c=await audioContext();
+  if(gen!==this.generation)return;
+  this.running=true;
+  const steps=this.steps,sub=patterns[this.form][1];
+  let time=c.currentTime+.06,b=0;
   this.timer=setInterval(()=>{
-   while(time<c.currentTime+.15){
-    const bar=Math.floor(b/4)%12,beat=b%4,root=this.root+prog[bar][0],step=60/this.bpm;
-    toneAt(c,midiFreq(root+(beat%2?7:0)),time,step*.8,.08,'triangle');
-    if(beat%2===1){[prog[bar][1]==='m7'?3:4,10,14].forEach(n=>toneAt(c,midiFreq(root+n+12),time,step*.65,.017,'triangle'));}
-    if(beat===0)setTimeout(()=>{if(this.running&&gen===this.generation)this.onBar(bar)},Math.max(0,(time-c.currentTime)*1000));
+   if(time<c.currentTime-.15)time=c.currentTime+.06;
+   while(time<c.currentTime+.12){
+    const i=b%steps.length,step=60/this.bpm/sub;
+    for(const n of steps[i])toneAt(c,midiFreq(n.pitch),time,Math.min(1.3,step*2.7),n.finger==='p'?.065:.085,'triangle');
+    setTimeout(()=>{if(this.running&&gen===this.generation)this.onStep(i)},Math.max(0,(time-c.currentTime)*1000));
     time+=step;b++;
    }
-  },25)
+  },25);
  }
- stop(){this.running=false;this.generation++;clearInterval(this.timer);this.onBar(-1)}
+ stop(){this.running=false;this.generation++;clearInterval(this.timer);this.onStep(-1)}
 }
 export async function micRecorder(){
  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error('Microphone recording requires a supported HTTPS browser.');

@@ -1,12 +1,12 @@
-# Stillnote — Blues guitar studio
+# Stillnote — Fingerstyle mastery
 
-[Open Stillnote](https://mhdkarimi2002.github.io/guitar-mastery/)
+[Practice by the fire](https://mhdkarimi2002.github.io/guitar-mastery/)
 
-Eleven levels take a beginning guitarist from nylon-string fundamentals to electric blues and original performances. The first six levels are planned around two years on nylon. The schedule is flexible. Practice 45 minutes on four days and two hours on Monday, Thursday and Friday.
+Six levels take a beginning guitarist from open strings to a 30–45 minute recital on nylon. The schedule allows 45 minutes on four days and two hours on Monday, Thursday and Friday. Timelines are estimates. Use the playing tests to decide when to advance.
 
-The roadmap includes an eight-week starter plan, artist studies, 174 linked skills, 33 drills and 33 repertoire assignments (three per level) with recordings and tutorials. The practice lab includes dominant, quick-change and minor twelve-bar backing tracks. Use the dashboard for the first unfinished level or browse freely.
+Start with the eight-week plan in Level 1. Each level includes three required works with recordings, lessons and a specific performance target. Some assignments cover a passage or the original accompaniment. Across the course there are 179 linked skills, 27 drills and 56 chord shapes. Practice tools include five audible fingerpicking patterns, a metronome, a timer, ear training and a recorder.
 
-GitHub Pages publishes main from /docs. No build step is required. Existing progress stays in place. Shared skill IDs and returning blues song IDs keep their history. Previous course scores remain stored separately and do not pass the new tests.
+GitHub Pages publishes main from /docs. No build step is required. This program uses separate skill, chord, test and score IDs. Prior records stay in the same store. Earlier fingerstyle songs keep their IDs. The dashboard counts fingerstyle sessions and the journal retains the full history.
 
 ## Data model and GitHub sync
 
