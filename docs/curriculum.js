@@ -2,17 +2,11 @@ export const methods=[["Deliberate practice", "Isolate a specific weakness, slow
 export const sources=[{"name": "Dunlosky et al. — Effective learning techniques (2013)", "url": "https://journals.sagepub.com/doi/10.1177/1529100612453266"}, {"name": "Simmons — Distributed music practice (2012)", "url": "https://journals.sagepub.com/doi/full/10.1177/0022429411424798"}, {"name": "Duke, Simmons & Cash — Practice behavior and retention (2009)", "url": "https://journals.sagepub.com/doi/10.1177/0022429408328851"}, {"name": "Carter & Grahn — Interleaved music practice (2016)", "url": "https://pubmed.ncbi.nlm.nih.gov/27588014/"}];
 export const emotionPrompts=["Loneliness", "Nostalgia", "Peace", "Grief", "Hope", "Tenderness", "Tension", "Wonder"];
 const shortDay=[
- ['Warm-up & recall',5],['Technique',8],['Sight-reading',4],['Theory & fretboard',5],
- ['Ear training',5],['Repertoire',13],['Improvisation / composition',5]
+ ['Warm-up & recall',5],['Technique',8],['Blues rhythm',8],['Theory & fretboard',5],
+ ['Ear training',5],['Repertoire',9],['Improvisation',5]
 ];
-const firstHour=[
- ['Warm-up & recall',10],['Technique',15],['Sight-reading',10],
- ['Theory & fretboard',10],['Repertoire',15]
-];
-const secondHour=[
- ['Ear training',10],['Repertoire review',20],['Ensemble',10],
- ['Improvisation / composition',10],['Recording & evaluation',10]
-];
+const firstHour=[['Warm-up & recall',10],['Technique',15],['Blues rhythm',20],['Theory & fretboard',10],['Ear training',5]];
+const secondHour=[['Transcription',10],['Repertoire',25],['Improvisation',15],['Recording & evaluation',10]];
 export const routines={45:shortDay,60:firstHour,120:[...firstHour,...secondHour]};
-export const scoreNames=["Technical accuracy", "Relaxation & control", "Rhythm & groove", "Bass and melody independence", "Fretboard knowledge", "Music theory", "Ear training", "Improvisation", "Tone & expression", "Repertoire"];
+export const scoreNames=["Technical accuracy", "Relaxation & control", "Rhythm & groove", "Blues vocabulary", "Fretboard knowledge", "Music theory", "Ear training", "Improvisation", "Tone & expression", "Repertoire"];
 export const songCriteria=["Play the assigned part from start to finish", "Perform from memory without depending on tabs", "Maintain consistent rhythm", "Stay relaxed and controlled", "Understand the important musical elements", "Communicate its emotional character", "Explain what the piece taught you", "Apply its ideas to original music"];

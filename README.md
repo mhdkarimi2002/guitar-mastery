@@ -1,12 +1,14 @@
-# Stillnote — Fingerstyle mastery
+# Stillnote — Blues Café
 
-[Open the forest studio](https://mhdkarimi2002.github.io/guitar-mastery/) · [Teaching sources](https://mhdkarimi2002.github.io/guitar-mastery/#guide) · [Read & echo](https://mhdkarimi2002.github.io/guitar-mastery/#tools/reading)
+[Open the studio](https://mhdkarimi2002.github.io/guitar-mastery/) · [Roadmap](https://mhdkarimi2002.github.io/guitar-mastery/#roadmap) · [Practice tools](https://mhdkarimi2002.github.io/guitar-mastery/#tools/practice)
 
-Six levels take a beginning guitarist from open strings to a 30–45 minute recital on nylon. The schedule allows 45 minutes on four days and two hours on Monday, Thursday and Friday. Use the playing tests to decide when to advance.
+The first five levels cover guitar fundamentals, blues foundations, rhythm, lead and acoustic performance on nylon. Level 6 introduces electric guitar after two years, followed by advanced musicianship and original performance. The timing is a guide. Listening studies focus on B.B. King, Albert King, T-Bone Walker and John Mayer.
 
-Start with the suggested eight-week plan in Level 1. Each level includes three required works with recordings, lessons and a specific performance target. Some assignments cover a passage or the original accompaniment. Classical Gas is an optional nineteenth piece. The course includes 203 linked skills, 33 exercises and 56 chord shapes. Practice tools include five audible fingerpicking patterns, a metronome, a timer, ear training, a sight-reading and melody playback exercise and a recorder.
+Choose three song parts per level from 40 recordings and tutorials. Stars prioritize songs for the daily timer. Any three mastered songs count. Complete the linked skills and tests and earn at least 40/50 with each self-rating at least 3. These are personal checkpoints with no exam credit.
 
-GitHub Pages publishes main from /docs. No build step is required. Songs retain their IDs even when they change level. New skills and revised tests need their own checks. The dashboard counts fingerstyle sessions and the journal retains the full history.
+Practice 45 minutes on Saturday, Sunday, Tuesday and Wednesday. Monday, Thursday and Friday have two 60-minute blocks. The backing track supports standard, quick-change and minor forms with straight, shuffle and triplet feels. All 49 chord shapes include diagrams and audio.
+
+GitHub Pages publishes /docs on main. The dashboard counts blues sessions. Journal history, prior progress and the existing sync format are retained. The eight levels have separate assessment keys. Favorites sync through the existing settings collection.
 
 ## Data model and GitHub sync
 
@@ -26,8 +28,3 @@ node --test tests/*.test.mjs
 
 All core functionality works without external JS/CDNs. Audio synth tools require a user gesture and a compatible browser; microphone requires permission and HTTPS/localhost. Reference tuner produces a pitch, not automatic pitch detection. Backing is a synthesized chord/bass guide, not a recorded band.
 
-## Learning design
-
-The learning guide links to the Royal Conservatory of Music and Trinity College London syllabuses, and to materials from Bradford Werner, Justin Sandercoe and Simon Powis. These inform the sequence of skills. The course has no formal endorsement. Its levels, 40/50 self-rating and review schedule are local practice aids.
-
-Each level includes technique applied to a piece, playing with a second part, reading unfamiliar music, reproducing a short melody by ear and a prompt for external feedback. The reader generates single lines in 4/4 using natural notes in first position. More advanced assignments add a second pass, a separate duet or an outside score. Read and echo results are self-reported.
