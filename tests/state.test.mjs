@@ -109,3 +109,14 @@ test('three song choices, separate assessments and full weekly schedule',async()
  }
 });
 
+test('all weekly assignments have a real first-level song and distinct feedback criteria',async()=>{
+ const {lessons,later}=await import('../docs/workshop.js');
+ assert.equal(lessons.length,12);
+ assert.equal(new Set(lessons.map(w=>w.id)).size,12);
+ assert.equal(later.length,levels.length-1);
+ for(const w of lessons){
+  assert.ok(levels[0].songs.some(s=>s.id===w.song));
+  for(const key of ['voice','guitar','combine','fix','test'])assert.ok(w[key].length>20);
+ }
+ assert.match(lessons[9].combine,/listening study only/);
+});

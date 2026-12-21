@@ -144,3 +144,11 @@ h3{font:bold 20px/1.26 Georgia,serif;letter-spacing:-.4px}
 :root{--bg:#eae5dc;--surface:#f9f6ee;--soft:#dfd7d1;--ink:#252327;--muted:#665d63;--green:#8f334b;--green2:#536b7b;--accent:#a9445b;--line:#cfc4c1}
 :root[data-theme=dark]{--bg:#17171b;--surface:#222127;--soft:#302d35;--ink:#f3e8df;--muted:#b7aab1;--green:#e99db0;--green2:#a9bdd0;--accent:#d67b98;--line:#423943}
 .hero{background:#25212a;border-color:#59444e;color:#f5e8e1}.hero .eyebrow{color:#e99db0}.hero .btn{background:#e99db0}.hero p{color:#e2d4d7}.stage:before{background:radial-gradient(ellipse at 75% 40%,#8d4859 0%,transparent 55%),repeating-linear-gradient(110deg,transparent 0px,transparent 18px,#ffffff0b 19px,#ffffff0b 20px),linear-gradient(130deg,#17171b,#342731);mask-image:linear-gradient(90deg,transparent,#000 22%)}
+.workshop{display:grid;gap:14px;scroll-margin-top:84px}
+.weekstrip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
+.weekstrip .btn{padding:7px 0;min-height:40px}
+.workshop .exercise{margin:0;padding:12px 0}
+.workshop .exercise p{margin-top:5px}
+.workshop summary{cursor:pointer;color:var(--green);font-weight:600}
+.workshop details button{white-space:normal;text-align:left}
+@media(max-width:980px){.weekstrip{grid-template-columns:repeat(6,minmax(0,1fr))}}

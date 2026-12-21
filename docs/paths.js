@@ -8,16 +8,8 @@ export const weekly=['Pitch & basic chords','Rhythm & melody','Guitar workshop +
 export const phaseWeek=()=>weekly;
 const totals=new Map();for(const d of weekly)for(const [n,m] of routines[d.minutes])totals.set(n,(totals.get(n)||0)+m);
 export const allocation=[...totals];
-export const phaseWeeks=()=>[
-['Tune E A D G B E. Learn to hold the guitar, pick one open string at a time, then Em.','Find a comfortable spoken pitch. Play nearby guitar notes, listen and hum gently for 2–3 seconds. Repeat five times.','Something in the Way: listen, tap the beat, hum a short verse phrase. No need to match original tuning or register.','Record 20 seconds of a hum and one chord. Save as baseline.'],
-['Learn Am and G. Check each string; switch Em–G every four beats at 50 BPM.','Count 1 2 3 4; clap quarter notes. Try five relaxed single-note echoes in your octave.','About a Girl: loop the verse accompaniment without the voice. Speak the rhythm over muted strums.','Make a four-beat melody on two comfortable notes.'],
-['Learn C and D; strum down once per beat. Keep the strumming hand relaxed.','Listen, sing, check: use tone reference at an easy pitch. Echo a two-note pattern, then a three-note pattern.','Polly: learn the beginner open-chord verse. Read or listen to the rhythm, then sing one phrase without guitar.','Play a four-bar chord loop and record a separate hum.'],
-['Add E, A and Dm. Practice transitions in pairs; continue counting after a missed chord.','Mark breath points in one phrase; inhale quietly without lifting shoulders. Never hold your breath to finish a line.','Choose one of the first three songs. Strum only beat one, then sing a two-bar phrase. Repeat at half speed.','Record voice alone, guitar alone, and both; pick one correction.'],
-['Add down-up eighth notes on muted strings. Use downstrokes only beneath difficult vocal entrances.','Hear major/minor contrast. Sing the root of Em or G before changing chords.','Join four bars from your chosen verse. Add a second song; use a comfortable key.','Record a quiet and a slightly stronger clean phrase without pushing.'],
-['Practice 8-bar chord cycles at 55–65 BPM. Test one change cold before checking fingers.','Sing three comfortable notes ascending and descending; check each against the guitar, not the artist’s range.','Practice two song verses. Add one simple chorus or repeat the verse with different dynamics.','Write an original two-line melody over Em–G.'],
-['Keep a constant pulse while speaking and singing; swap from one strum per bar to quarters when ready.','Clap a vocal entrance against the beat; listen for sharp or flat sustained notes.','Pick a third song part. Sing and accompany each independently, then together.','Record a three-part mini-set; write one problem per song.'],
-['Revisit the weakest chord change and practice the chosen patterns at your comfortable tempo.','Retest five pitch matches and three short melodic echoes on a separate day.','Play/sing three chosen sections from memory. Repeat tomorrow; no need to perform at record tempo.','Compare with week 1 recording, set next month’s goals, complete Level 1 checks when ready.']
-];
+import {lessons} from './workshop.js';
+export const phaseWeeks=()=>lessons.map(w=>[w.guitar,w.voice,w.combine,w.test]);
 export const levels=[];
 const split=s=>s.split('|');
 function stage(name,time,ids,goal,mentors,guitar,vocal,theory,coord,drills,tone,mistakes,project,exam){

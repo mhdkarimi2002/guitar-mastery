@@ -4,11 +4,11 @@ import {levels,allSongs} from '../docs/paths.js';
 import {mediaForSong} from '../docs/song-media.js';
 test('all pages and curriculum tabs render using a minimal DOM harness',async()=>{
  const nodes=new Map();
- function element(){return {innerHTML:'',textContent:'',className:'',dataset:{},open:false,disabled:false,classList:{add(){},remove(){},toggle(){}},addEventListener(){},matches(){return false},focus(){},showModal(){this.open=true},close(){this.open=false},scrollIntoView(){}}}
+ function element(){return {getBoundingClientRect(){return {top:0}},innerHTML:'',textContent:'',className:'',dataset:{},open:false,disabled:false,classList:{add(){},remove(){},toggle(){}},addEventListener(){},matches(){return false},focus(){},showModal(){this.open=true},close(){this.open=false},scrollIntoView(){}}}
  const docListeners={};
  const doc={documentElement:element(),querySelector(s){if(!nodes.has(s))nodes.set(s,element());return nodes.get(s)},querySelectorAll(){return[]},addEventListener(name,fn){docListeners[name]=fn}};
  globalThis.document=doc;globalThis.location={hash:'#today'};
- const listeners={};globalThis.window={addEventListener(n,fn){listeners[n]=fn},scrollTo(){}};
+ const listeners={};globalThis.window={addEventListener(n,fn){listeners[n]=fn},scrollBy(){},scrollTo(){}};
  globalThis.localStorage={getItem(){return null},setItem(){}};
  // Do not leave an interval running in Node.
  const initial=globalThis.setInterval;globalThis.setInterval=()=>0;
@@ -21,9 +21,20 @@ test('all pages and curriculum tabs render using a minimal DOM harness',async()=
   for(const path of pages){location.hash='#'+path;listeners.hashchange();const html=nodes.get('#main').innerHTML;assert.match(html,/<h1>/,path);assert.ok(!errors.length,path+': '+errors.map(e=>e.message).join(','));if(/^roadmap\/\d+\/skills$/.test(path)){const level=levels[Number(path.split('/')[1])-1];assert.equal((html.match(/data-skill-resource="/g)||[]).length,level.groups.flatMap(g=>g.tasks).length,path);assert.match(html,/target="_blank" rel="noopener noreferrer"/);assert.match(html,/class="learn-label">Learn/)}if(/^roadmap\/\d+\/songs$/.test(path)){const level=levels[Number(path.split('/')[1])-1];assert.equal((html.match(/data-song-recording="/g)||[]).length,level.songs.length,path);assert.equal((html.match(/data-song-tutorial="/g)||[]).length,level.songs.length,path);for(const song of level.songs){const m=mediaForSong(song.id);assert.ok(html.includes(m.recording.url),song.title);assert.ok(html.includes(m.lessons[0].url),song.title)}assert.doesNotMatch(html,/<iframe/)}assert.doesNotMatch(html,/fingerstyle|ambient|preceding genre|three paths/i,path);
   if(path.endsWith('/chords')||path==='chordbook'){assert.match(html,/Learn these shapes/);assert.match(html,/chord-chart/)}if(path==='chordbook/0')assert.equal((html.match(/data-voicing=/g)||[]).length,40);if(path==='tools/practice'){assert.match(html,/Vocal pitch reference/);assert.match(html,/Metronome/)}
   if(path==='repertoire'){assert.match(html,/Something in the Way/);assert.match(html,/What Once Was/)}}
-  const activate=async dataset=>docListeners.click({target:{closest(){return {dataset}}}});
+  const activate=async dataset=>docListeners.click({target:{closest(){return {dataset,closest(){return element()}}}}});
   const view=path=>{location.hash='#'+path;listeners.hashchange();return nodes.get('#main').innerHTML};
   assert.match(view('tools/practice'),/Vocal pitch reference/);
+  assert.match(view('roadmap/1'),/Week 1 · Find an easy starting note/);
+  await activate({action:'pick-week',week:'7'});
+  assert.match(view('today'),/Week 8 · Keep two rhythms going/);
+  await activate({action:'week-timer'});
+  view('tools/practice');
+  await activate({action:'timer-next'});
+  assert.match(nodes.get('#timerCue').textContent,/60 BPM/);
+  await activate({action:'timer-reset'});
+  await activate({action:'timer-next'});
+  assert.match(nodes.get('#timerCue').textContent,/60 BPM/);
+  await activate({action:'pick-week',week:'0'});
   assert.match(view('guide'),/Stephen Fitzpatrick/);
   assert.match(view('roadmap/1/songs'),/Choose any 3 of 4/);
   await activate({action:'favorite',id:'sg-polly'});
