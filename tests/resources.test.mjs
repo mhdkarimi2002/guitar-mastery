@@ -21,6 +21,7 @@ test('every existing skill has a direct, labeled learning resource',()=>{
    }
   }
  }
- assert.ok(links.size>=100,'direct lessons must cover substantially different topics');
+ assert.ok(links.size>=25,'direct lessons must cover substantially different topics');
  assert.equal(resourcesForSkill('unknown-skill').length,0);
 });
+

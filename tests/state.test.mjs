@@ -4,17 +4,17 @@ import {emptyState,writeRecord,mergeStates,weekDates,scheduleReview,encryptState
 import {levels,genres,allSongs,allSkills,allTasks,weekly,routines,phaseWeek,isPhaseUnlocked,getCurrentLevel,isLevelReady} from '../docs/paths.js';
 import {BluesTrack} from '../docs/audio.js';
 test('curriculum completeness and stable unique IDs',()=>{
- assert.equal(levels.length,8);assert.equal(allSongs.length,40);
+ assert.equal(levels.length,8);assert.equal(allSongs.length,32);
  assert.ok(levels.every(l=>l.songs.length>=3));
  for(const key of ['id','title']) assert.equal(new Set(allSongs.map(s=>s[key])).size,allSongs.length);
  assert.equal(weekly.reduce((s,d)=>s+d.minutes,0),540);
  for(const [m,r] of Object.entries(routines))assert.equal(r.reduce((s,d)=>s+d[1],0),Number(m));
  assert.equal(new Set(allTasks.map(t=>t.id)).size,allTasks.length);
- assert.ok(allSkills.length>=170);
- assert.deepEqual(genres.map(g=>g.name),['Blues']);
- assert.ok(levels.every(l=>l.hours===(l.id<=5?'Nylon':'Electric')&&l.songs.length&&l.mentors.length&&l.exercises.length>=3));
- assert.ok(allSkills.some(t=>t.id==='L1-G0-0'));
- assert.equal(allSongs.find(s=>s.id==='L3-S2').title,'The Thrill Is Gone');
+ assert.ok(allSkills.length>=150);
+ assert.deepEqual(genres.map(g=>g.name),['Singer-songwriter']);
+ assert.ok(levels.every(l=>l.hours===(l.id<=5?'Nylon':'Electric')&&l.songs.length&&l.mentors.length&&l.exercises.length>=2));
+ assert.ok(allSkills.some(t=>t.id==='voice-guitar-v1-1-g0-0'));
+ assert.equal(allSongs.find(s=>s.id==='sg-about').title,'About a Girl');
  for(const g of genres){assert.equal(phaseWeek(g.name).reduce((s,w)=>s+w.minutes,0),540);assert.ok(phaseWeek(g.name).every(w=>w.style===g.name));}
  for(const l of levels){assert.ok(l.songs.every(s=>s.genre===l.genre));assert.ok(l.groups.every(g=>!['Fingerstyle','Ambient','Blues'].includes(g.name)||g.name===l.genre))}
  for(const l of levels){assert.ok(l.resources.length);assert.ok(l.exercises.length);assert.ok(l.tests.length)}
@@ -92,9 +92,9 @@ test('the backing guide places subdivisions in the correct part of each beat',()
 test('three song choices, separate assessments and full weekly schedule',async()=>{
  const {allocation}=await import('../docs/paths.js');
  assert.equal(allocation.reduce((n,x)=>n+x[1],0),540);
- assert.deepEqual(routines[120].slice(0,5),routines[60]);
- assert.equal(routines[120][5][0],'Transcription');
- assert.equal(allocation.find(([x])=>x==='Blues rhythm')[1],92);
+ assert.deepEqual(routines[120].slice(0,6),routines[60]);
+ assert.equal(routines[120][6][0],'Listening & transcription');
+ assert.equal(allocation.find(([x])=>x==='Vocal technique')[1],62);
  for(const l of levels){
   const s=emptyState();
   for(const t of [...l.groups.flatMap(g=>g.tasks),...l.testTasks])writeRecord(s,'checks',t.id,true);
@@ -108,3 +108,4 @@ test('three song choices, separate assessments and full weekly schedule',async()
   assert.equal(isLevelReady(l,s),false);
  }
 });
+

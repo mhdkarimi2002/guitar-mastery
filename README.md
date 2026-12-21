@@ -1,14 +1,16 @@
-# Stillnote — Blues Café
+# Stillnote — Voice & Guitar
 
 [Open the studio](https://mhdkarimi2002.github.io/guitar-mastery/) · [Roadmap](https://mhdkarimi2002.github.io/guitar-mastery/#roadmap) · [Practice tools](https://mhdkarimi2002.github.io/guitar-mastery/#tools/practice)
 
-The first five levels cover guitar fundamentals, blues foundations, rhythm, lead and acoustic performance on nylon. Level 6 introduces electric guitar after two years, followed by advanced musicianship and original performance. The timing is a guide. Listening studies focus on B.B. King, Albert King, T-Bone Walker and John Mayer.
+A beginner-first singer-guitar curriculum inspired by Kurt Cobain, Stephen Fitzpatrick (Her’s), and Mac DeMarco. Eight levels combine guitar, clean singing, ear training/theory, coordination, repertoire and songwriting. Levels 1–5 use nylon guitar; Level 6 introduces electric guitar when the learner has the equipment. Time estimates are flexible, not mastery guarantees.
 
-Choose three song parts per level from 40 recordings and tutorials. Stars prioritize songs for the daily timer. Any three mastered songs count. Complete the linked skills and tests and earn at least 40/50 with each self-rating at least 3. These are personal checkpoints with no exam credit.
+Choose three song sections from four per level (32 choices overall). Song assignments include simplified arrangements, comfortable keys and independent guitar, voice and combined practice. Confirm mastery with the eight performance criteria, practical tests and 40/50 assessment with no category below 3. New assessment, skill and song IDs intentionally keep previous blues progress separate. Existing journals, sync and backups are unchanged.
 
-Practice 45 minutes on Saturday, Sunday, Tuesday and Wednesday. Monday, Thursday and Friday have two 60-minute blocks. The backing track supports standard, quick-change and minor forms with straight, shuffle and triplet feels. All 49 chord shapes include diagrams and audio.
+The first eight weeks explain how to begin from zero. The 45-minute days are Saturday, Sunday, Tuesday and Wednesday; Monday, Thursday and Friday are 120-minute guitar/listening/writing-focused workshops with breaks and short vocal blocks. Stop singing when the voice becomes sore, hoarse or fatigued. Intense vocal effects are not required and should only be explored under qualified vocal instruction. See [NIDCD vocal health guidance](https://www.nidcd.nih.gov/health/taking-care-your-voice).
 
-GitHub Pages publishes /docs on main. The dashboard counts blues sessions. Journal history, prior progress and the existing sync format are retained. The eight levels have separate assessment keys. Favorites sync through the existing settings collection.
+Tools include a metronome, reference pitches, chord diagrams with audio, ear training, recording and journal. Song recordings are labeled search links to official recordings; available direct tutorials are linked, and other tutorials use labeled searches. External availability and lesson suitability can vary. The reference tool does not detect pitch automatically.
+
+GitHub Pages publishes /docs on main.
 
 ## Data model and GitHub sync
 
@@ -26,5 +28,6 @@ python3 -m http.server 8000 --directory docs
 node --test tests/*.test.mjs
 ```
 
-All core functionality works without external JS/CDNs. Audio synth tools require a user gesture and a compatible browser; microphone requires permission and HTTPS/localhost. Reference tuner produces a pitch, not automatic pitch detection. Backing is a synthesized chord/bass guide, not a recorded band.
+All core functionality works without external JS/CDNs. Audio synth tools require a user gesture and a compatible browser; microphone requires permission and HTTPS/localhost. Reference tuner produces a pitch, not automatic pitch detection. 
+
 

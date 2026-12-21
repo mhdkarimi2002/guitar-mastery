@@ -15,23 +15,23 @@ test('all pages and curriculum tabs render using a minimal DOM harness',async()=
  const err=console.error;const errors=[];console.error=(e)=>errors.push(e);
  try{
   await import('../docs/app.js');
-  assert.match(nodes.get('#main').innerHTML,/BLUES · NYLON · LEVEL 1/);
-  assert.match(nodes.get('#main').innerHTML,/Muddy Waters/);
+  assert.match(nodes.get('#main').innerHTML,/VOICE \+ GUITAR · NYLON · LEVEL 1/);
+  assert.match(nodes.get('#main').innerHTML,/Kurt Cobain/);
   const pages=['today','roadmap','chordbook','chordbook/0','repertoire','tools/practice','tools/ear','tools/fretboard','tools/record','tools/emotion','reviews','journal','guide','settings',...Array.from({length:levels.length},(_,i)=>['skills','chords','exercises','songs','expression','projects','assessment','resources'].map(t=>'roadmap/'+(i+1)+'/'+t)).flat()];
   for(const path of pages){location.hash='#'+path;listeners.hashchange();const html=nodes.get('#main').innerHTML;assert.match(html,/<h1>/,path);assert.ok(!errors.length,path+': '+errors.map(e=>e.message).join(','));if(/^roadmap\/\d+\/skills$/.test(path)){const level=levels[Number(path.split('/')[1])-1];assert.equal((html.match(/data-skill-resource="/g)||[]).length,level.groups.flatMap(g=>g.tasks).length,path);assert.match(html,/target="_blank" rel="noopener noreferrer"/);assert.match(html,/class="learn-label">Learn/)}if(/^roadmap\/\d+\/songs$/.test(path)){const level=levels[Number(path.split('/')[1])-1];assert.equal((html.match(/data-song-recording="/g)||[]).length,level.songs.length,path);assert.equal((html.match(/data-song-tutorial="/g)||[]).length,level.songs.length,path);for(const song of level.songs){const m=mediaForSong(song.id);assert.ok(html.includes(m.recording.url),song.title);assert.ok(html.includes(m.lessons[0].url),song.title)}assert.doesNotMatch(html,/<iframe/)}assert.doesNotMatch(html,/fingerstyle|ambient|preceding genre|three paths/i,path);
-  if(path.endsWith('/chords')||path==='chordbook'){assert.match(html,/Learn these shapes/);assert.match(html,/chord-chart/)}if(path==='chordbook/0')assert.equal((html.match(/data-voicing=/g)||[]).length,49);if(path==='tools/practice'){assert.match(html,/12-bar blues backing/);assert.match(html,/Quick change/)}
-  if(path==='repertoire'){assert.match(html,/Mannish Boy/);assert.match(html,/Boom Boom/)}}
+  if(path.endsWith('/chords')||path==='chordbook'){assert.match(html,/Learn these shapes/);assert.match(html,/chord-chart/)}if(path==='chordbook/0')assert.equal((html.match(/data-voicing=/g)||[]).length,40);if(path==='tools/practice'){assert.match(html,/Vocal pitch reference/);assert.match(html,/Metronome/)}
+  if(path==='repertoire'){assert.match(html,/Something in the Way/);assert.match(html,/What Once Was/)}}
   const activate=async dataset=>docListeners.click({target:{closest(){return {dataset}}}});
   const view=path=>{location.hash='#'+path;listeners.hashchange();return nodes.get('#main').innerHTML};
-  assert.match(view('tools/practice'),/Slow triplets/);
-  assert.match(view('guide'),/John Mayer/);
-  assert.match(view('roadmap/1/songs'),/Choose any 3 of 5/);
-  await activate({action:'favorite',id:'dim'});
-  assert.match(view('today'),/Dimples/);
-  await activate({action:'favorite',id:'dim'});
-  assert.doesNotMatch(view('today'),/Dimples/);
+  assert.match(view('tools/practice'),/Vocal pitch reference/);
+  assert.match(view('guide'),/Stephen Fitzpatrick/);
+  assert.match(view('roadmap/1/songs'),/Choose any 3 of 4/);
+  await activate({action:'favorite',id:'sg-polly'});
+  assert.match(view('today'),/Polly/);
+  await activate({action:'favorite',id:'sg-polly'});
+  assert.doesNotMatch(view('today'),/Polly/);
   assert.match(view('roadmap/6/assessment'),/Teacher feedback/);
-  assert.match(view('roadmap/8/songs'),/Covered in Rain/);
+  assert.match(view('roadmap/8/songs'),/Chamber of Reflection/);
   for(const song of allSongs){
    await activate({song:song.id});const dialog=nodes.get('#dialog').innerHTML;
    const m=mediaForSong(song.id);
@@ -41,7 +41,8 @@ test('all pages and curriculum tabs render using a minimal DOM harness',async()=
    assert.doesNotMatch(dialog,/<iframe/);
    assert.match(dialog,/id="songForm"/);
   }
-  await activate({action:'load-song-video',videoId:mediaForSong(allSongs[0].id).recording.id});
+  await activate({action:'load-song-video',videoId:mediaForSong(allSongs[0].id).lessons[0].id});
   assert.match(nodes.get('#song-video-player').innerHTML,/youtube-nocookie\.com\/embed\//);
  }finally{globalThis.setInterval=initial;console.error=err}
 });
+

@@ -123,6 +123,15 @@ video("trio","Who Did You Think I Was · riff and groove","JIGxecgvE7Y");
 video("rain","Covered in Rain · live dynamics","S98vyWCvRr8");
 video("cross","Crosscut Saw · rhythmic accents","lZonjOU5pH8");
 add("walker","Guitar World","T-Bone Walker · swing and chords","https://www.guitarworld.com/lessons/t-bone-walker-blues-guitar");
+add("voicehealth","NIDCD","Taking care of your voice","https://www.nidcd.nih.gov/health/taking-care-your-voice");
+add("vocal","Berklee Online","Voice resources and lessons","https://online.berklee.edu/takenote/category/voice/");
+add("pitch","musictheory.net","Note ear training","https://www.musictheory.net/exercises/ear-note");
+add("songplay","JustinGuitar","Beginner guitar course","https://www.justinguitar.com/classes/beginner-guitar-course-grade-one");
+add("grunge","Fender","Nirvana guitar songs and riffs","https://www.fender.com/articles/songs/learn-nirvana-songs-on-guitar");
+video("indie","What Once Was guitar lesson","vW7VKXyGce0");
+video("mac","Freaking Out the Neighborhood guitar lesson","vY3IPiZlZCM");
+video("about","About a Girl guitar lesson","Vc8PkSiA9Ds");
+video("polly","Polly guitar lesson","DNHiXj3g_aE");
 const assignments=new Map();
 export function attachLesson(id,key){
  if(!catalog[key])throw Error("Unknown lesson "+key);
@@ -131,3 +140,4 @@ export function attachLesson(id,key){
 export const resourceForSkill=id=>assignments.get(id)||null;
 export const resourcesForSkill=id=>assignments.has(id)?[assignments.get(id)]:[];
 export const chordLesson=key=>catalog[key];
+
