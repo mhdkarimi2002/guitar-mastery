@@ -1,15 +1,15 @@
-import { icon } from './icons.js?v=bass8';
-import { exercises, lessonKey, openReferenceStrings, patterns, pitchName, pitchNames, routine, tuning } from './bass.js?v=bass8';
-import { playerPhotos, songCover, previewUrl } from './media.js?v=bass8';
-import { songSets } from './songs.js?v=bass8';
-import { firstSessionSteps } from './start.js?v=bass8';
-import { stages, studyLessons, studyRoutine, studyTracks } from './study.js?v=bass8';
-import { readingBars, readingTimeline, staff, writtenNotes } from './reading.js?v=bass8';
-import { audioContext, midiFreq, note, toneAt, Metronome, GroovePlayer, micRecorder } from './audio.js?v=bass8';
+import { icon } from './icons.js?v=bass9';
+import { exercises, lessonKey, openReferenceStrings, patterns, pitchName, pitchNames, routine, tuning } from './bass.js?v=bass9';
+import { playerPhotos, songCover, previewUrl } from './media.js?v=bass9';
+import { songSets } from './songs.js?v=bass9';
+import { firstSessionSteps } from './start.js?v=bass9';
+import { stages, studyLessons, studyRoutine, studyTracks } from './study.js?v=bass9';
+import { readingBars, readingTimeline, staff, writtenNotes } from './reading.js?v=bass9';
+import { prepareAudio, clickAt, note, stringAt, Metronome, GroovePlayer, micRecorder } from './audio.js?v=bass9';
 import {
   STORAGE_KEY, emptyState, validateState, mergeStates, writeRecord, getRecord, localDate,
   scheduleReview, encryptState, decryptState, syncWithGitHub
-} from './state.js?v=bass8';
+} from './state.js?v=bass9';
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
@@ -758,6 +758,7 @@ function renderGrooveCard(showLessonLink = true) {
     <label class="field tempo-field">Tempo <output id="grooveTempoValue">${grooveBpm} BPM</output>
       <input id="grooveTempo" type="range" min="40" max="120" value="${grooveBpm}"></label>
     <div class="row groove-actions">${button(groovePlaying === 'demo' ? 'Stop demo' : 'Hear bass & drums', 'groove-demo', 'id="grooveDemo"', 'primary', groovePlaying === 'demo' ? 'stop' : 'play')}
+      ${mode() === 'nylon' ? button(groovePlaying === 'nylon' ? 'Stop nylon demo' : 'Hear nylon & drums', 'groove-nylon', '', 'secondary', groovePlaying === 'nylon' ? 'stop' : 'play') : ''}
       ${button(groovePlaying === 'drums' ? 'Stop drums' : 'Drums only', 'groove-drums', 'id="grooveDrums"', 'secondary', groovePlaying === 'drums' ? 'stop' : 'play')}${button(revealGrid ? 'Hide note grid' : 'Reveal note grid', 'toggle-grid', 'id="grooveGridToggle" aria-expanded="' + revealGrid + '"', 'text')}</div>
     ${barGrid}</section>`;
 }
@@ -1308,13 +1309,15 @@ function applyTheme(theme) {
 }
 
 async function playEarSound(root, shape) {
-  const context = await audioContext();
+  const instrument = mode();
+  const audio = await prepareAudio(instrument);
+  const context = audio.c;
   const start = context.currentTime + .025;
   if (Array.isArray(shape)) {
-    for (const interval of shape) toneAt(context, midiFreq(root + interval), start, .83, .052, 'triangle');
+    for (const interval of shape) stringAt(audio, instrument, root + interval, start, .83, .22);
   } else {
-    toneAt(context, midiFreq(root), start, .48, .075, 'triangle');
-    toneAt(context, midiFreq(root + shape), start + .57, .55, .075, 'triangle');
+    stringAt(audio, instrument, root, start, .48);
+    stringAt(audio, instrument, root + shape, start + .57, .55);
   }
 }
 
@@ -1327,16 +1330,18 @@ function stopReading() {
 async function playReadingBar() {
   stopReading();
   const playback = readingPlayback;
-  const context = await audioContext();
+  const instrument = mode();
+  const audio = await prepareAudio(instrument, 'kit');
+  const context = audio.c;
   if (playback !== readingPlayback) return;
   const output = context.createGain();
   output.connect(context.destination);
   readingOutput = output;
   const start = context.currentTime + .06;
-  const octave = mode() === 'bass' ? 12 : 0;
-  for (let beat = 0; beat < 4; beat++) toneAt(context, beat === 0 ? 1400 : 920, start + beat, .06, .04, 'sine', output);
+  const octave = instrument === 'bass' ? 12 : 0;
+  for (let beat = 0; beat < 4; beat++) clickAt(audio, start + beat, beat, false, output);
   for (const attack of readingTimeline(readingBars[readingBar].events)) {
-    toneAt(context, midiFreq(attack.midi - octave), start + attack.beat, attack.length * .91, .095, 'triangle', output);
+    stringAt(audio, instrument, attack.midi - octave, start + attack.beat, attack.length * .91, .4, output);
   }
   setTimeout(() => { if (playback === readingPlayback) stopReading(); }, 4200);
 }
@@ -1431,8 +1436,9 @@ const actions = {
     render();
   },
   'groove-demo': () => playGroove('demo'),
+  'groove-nylon': () => playGroove('nylon'),
   'groove-drums': () => playGroove('drums'),
-  tone: ({ midi }) => note(Number(midi), 1.15),
+  tone: ({ midi }) => note(Number(midi), 2, mode()),
   'ear-mode': ({ mode }) => {
     earMode = mode;
     earQuestion = newEarQuestion();
@@ -1521,7 +1527,8 @@ async function playGroove(part) {
   if (previous !== part) {
     groovePlaying = part;
     try {
-      await groove.start(activeGroove, grooveBpm, strings(), part === 'demo');
+      const instrument = part === 'demo' ? 'bass' : part === 'nylon' ? 'nylon' : null;
+      await groove.start(activeGroove, grooveBpm, tuning[instrument]?.strings, instrument);
     } catch (error) {
       stopGroove();
       render();

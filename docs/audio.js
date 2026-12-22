@@ -5,8 +5,76 @@ export async function audioContext(){
  return context;
 }
 export const midiFreq=n=>440*2**((n-69)/12);
-export async function note(midi,duration=.7,delay=0,volume=.075,type='triangle'){
- const c=await audioContext();toneAt(c,midiFreq(midi),c.currentTime+delay,duration,volume,type);
+// FluidR3 GM (see sounds/LICENSE.txt). Decode only the instruments in use.
+// Each melodic bank stores a pluck every three semitones in six-second slots.
+const banks = new Map();
+const firstPitch = { nylon: 40, bass: 28 };
+const kit = { kick: 0, snare: 1, softSnare: 2, hat: 3, softHat: 4, high: 5, low: 6, stick: 7 };
+
+function loadBank(c, name) {
+ if (!banks.has(name)) {
+  const request = fetch(new URL('./sounds/' + name + '.mp3', import.meta.url))
+   .then(response => {
+    if (!response.ok) throw Error('Sample unavailable');
+    return response.arrayBuffer();
+   })
+   .then(bytes => c.decodeAudioData(bytes))
+   .catch(() => {
+    // Keep practice usable offline and retry on the next play.
+    banks.delete(name);
+    return null;
+   });
+  banks.set(name, request);
+ }
+ return banks.get(name);
+}
+
+export async function prepareAudio(...names) {
+ const c = await audioContext();
+ const buffers = await Promise.all(names.map(name => loadBank(c, name)));
+ return { c, samples: Object.fromEntries(names.map((name, i) => [name, buffers[i]])) };
+}
+
+function sampleAt(c, buffer, offset, rate, start, duration, level, output) {
+ const voice = c.createBufferSource();
+ voice.buffer = buffer;
+ voice.playbackRate.value = rate;
+ const envelope = c.createGain();
+ const end = start + duration;
+ envelope.gain.setValueAtTime(level, start);
+ envelope.gain.setValueAtTime(level, end - Math.min(.055, duration / 3));
+ envelope.gain.linearRampToValueAtTime(0, end);
+ voice.connect(envelope);
+ envelope.connect(output);
+ voice.start(start, offset);
+ voice.stop(end);
+}
+
+export function stringAt({ c, samples }, instrument, midi, start, duration, level = .35, output = c.destination) {
+ const buffer = samples[instrument];
+ if (!buffer) return toneAt(c, midiFreq(midi), start, duration, level * .24, 'triangle', output);
+ const distance = midi - firstPitch[instrument];
+ const slot = Math.round(distance / 3);
+ const rate = 2 ** ((distance - slot * 3) / 12);
+ sampleAt(c, buffer, slot * 6, rate, start, Math.min(duration, 5.85 / rate), level, output);
+}
+
+function drumAt({ c, samples }, drum, start, level, output) {
+ if (!samples.kit) {
+  const pitch = { kick: 60, snare: 185, softSnare: 185, high: 1350, low: 880, stick: 520 };
+  return toneAt(c, pitch[drum] || 2500, start, drum === 'kick' ? .12 : .055, level * .4, 'sine', output);
+ }
+ sampleAt(c, samples.kit, kit[drum], 1, start, .9, level, output);
+}
+
+export function clickAt(audio, start, beat, subdivision, output) {
+ if (subdivision) drumAt(audio, 'stick', start, .11, output);
+ else drumAt(audio, beat === 0 ? 'high' : 'low', start, beat === 0 ? .29 : .21, output);
+}
+
+export async function note(midi, duration = .7, instrument = 'nylon') {
+ const audio = await prepareAudio(instrument);
+ stringAt(audio, instrument, midi, audio.c.currentTime, duration);
 }
 export function toneAt(c,freq,start,duration=.1,volume=.1,type='sine',output=c.destination){
  const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=freq;
@@ -26,9 +94,12 @@ export class Metronome{
  }
  async start(){
   if(this.running)return;const gen=++this.generation;this.running=true;
-  let c;
-  try{c=await audioContext()}catch(e){if(gen===this.generation)this.stop();throw e}
+  let audio;
+  try{audio=await prepareAudio('kit')}catch(e){if(gen===this.generation)this.stop();throw e}
   if(!this.running||gen!==this.generation)return;
+  const { c } = audio;
+  const output = this.output = c.createGain();
+  output.connect(c.destination);
   this.next=c.currentTime+.06;this.beat=0;
   this.timer=setInterval(()=>{
    if(this.next<c.currentTime)this.next=c.currentTime+.02;
@@ -38,7 +109,7 @@ export class Metronome{
     const bar = Math.floor(n / (this.beats * this.sub));
     const beat = Math.floor(n / this.sub) % this.beats;
     const silent = this.gapBars > 0 && Math.floor(bar / this.gapBars) % 2 === 1;
-    if (!silent) toneAt(c, n % this.sub ? 520 : beat === 0 ? 1350 : 880, t, .065, .085);
+    if (!silent) clickAt(audio, t, beat, n % this.sub, output);
     if (n % this.sub === 0) setTimeout(() => {
      if (this.running && gen === this.generation) this.onBeat(silent ? -1 : beat, silent);
     }, Math.max(0, (t - c.currentTime) * 1000));
@@ -46,7 +117,7 @@ export class Metronome{
    }
   },25);
  }
- stop(){this.running=false;this.generation++;clearInterval(this.timer);this.onBeat(-1)}
+ stop(){this.running=false;this.generation++;this.output?.disconnect();clearInterval(this.timer);this.onBeat(-1)}
 }
 export class GroovePlayer {
  constructor(onStep) {
@@ -54,11 +125,12 @@ export class GroovePlayer {
   this.running = false;
  }
 
- async start(lesson, bpm, strings, withBass) {
+ async start(lesson, bpm, strings, instrument) {
   this.stop();
   const playback = {};
   this.playback = playback;
-  const c = await audioContext();
+  const audio = instrument ? await prepareAudio('kit', instrument) : await prepareAudio('kit');
+  const { c } = audio;
   if (this.playback !== playback) return;
   const output = c.createGain();
   output.connect(c.destination);
@@ -73,17 +145,16 @@ export class GroovePlayer {
    while (next < c.currentTime + .12) {
     const bar = Math.floor(tick / 8) % lesson.bars.length;
     const slot = tick % 8;
-    toneAt(c, slot % 2 ? 2700 : 2250, next, .026, .016, 'triangle', output);
-    if (slot === 0 || slot === 4) toneAt(c, 60, next, .12, .17, 'sine', output);
-    if (slot === 2 || slot === 6) toneAt(c, 185, next, .065, .075, 'triangle', output);
+    drumAt(audio, slot % 2 ? 'softHat' : 'hat', next, slot % 2 ? .085 : .14, output);
+    if (slot === 0 || slot === 4) drumAt(audio, 'kick', next, slot === 0 ? .46 : .39, output);
+    if (slot === 2 || slot === 6) drumAt(audio, slot === 2 ? 'softSnare' : 'snare', next, .31, output);
 
     const hit = lesson.bars[bar].hits.find(([at]) => at * 2 === slot);
-    if (hit && withBass) {
+    if (hit && instrument) {
      const [, string, fret, length = 1] = hit;
      const pitch = strings[string] + fret;
      const duration = beat * length * .92;
-     toneAt(c, midiFreq(pitch), next, duration, .12, 'triangle', output);
-     toneAt(c, midiFreq(pitch + 12), next, duration, .025, 'sine', output);
+     stringAt(audio, instrument, pitch, next, duration, .45, output);
     }
 
     setTimeout(() => {
