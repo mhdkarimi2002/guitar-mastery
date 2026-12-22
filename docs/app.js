@@ -1,16 +1,16 @@
-import { icon } from './icons.js?v=bass10';
-import { exercises, lessonKey, openReferenceStrings, patterns, pitchName, pitchNames, routine, tuning } from './bass.js?v=bass10';
-import { playerPhotos, songCover, previewUrl } from './media.js?v=bass10';
-import { songSets } from './songs.js?v=bass10';
-import { firstSessionSteps } from './start.js?v=bass10';
-import { resources, starterResources, levelResources, nylonPreviewResources, studyResources } from './resources.js?v=bass10';
-import { stages, studyLessons, studyRoutine, studyTracks } from './study.js?v=bass10';
-import { readingBars, readingTimeline, staff, writtenNotes } from './reading.js?v=bass10';
-import { prepareAudio, clickAt, note, stringAt, Metronome, GroovePlayer, micRecorder } from './audio.js?v=bass10';
+import { icon } from './icons.js?v=bass11';
+import { exercises, lessonKey, openReferenceStrings, patterns, pitchName, pitchNames, routine, tuning } from './bass.js?v=bass11';
+import { playerPhotos, songCover, previewUrl } from './media.js?v=bass11';
+import { songSets } from './songs.js?v=bass11';
+import { firstSessionSteps } from './start.js?v=bass11';
+import { resources, starterResources, levelResources, nylonPreviewResources, studyResources } from './resources.js?v=bass11';
+import { stages, studyLessons, studyRoutine, studyTracks } from './study.js?v=bass11';
+import { readingBars, readingTimeline, staff, writtenNotes } from './reading.js?v=bass11';
+import { prepareAudio, clickAt, note, stringAt, Metronome, GroovePlayer, micRecorder } from './audio.js?v=bass11';
 import {
   STORAGE_KEY, emptyState, validateState, mergeStates, writeRecord, getRecord, localDate,
   scheduleReview, encryptState, decryptState, syncWithGitHub
-} from './state.js?v=bass10';
+} from './state.js?v=bass11';
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
@@ -719,14 +719,15 @@ function openSongPreview(id, trigger) {
   const label = track.name || track.title;
   if (currentPreview !== id) {
     const frame = document.createElement('iframe');
-    frame.title = label + ' · Apple Music preview';
-    frame.allow = 'autoplay; encrypted-media';
+    frame.title = label + ' · Spotify';
+    frame.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+    frame.allowFullscreen = true;
     const loading = document.createElement('p');
     loading.className = 'preview-loading';
     loading.setAttribute('role', 'status');
-    loading.textContent = 'Loading preview…';
+    loading.textContent = 'Loading Spotify…';
     frame.addEventListener('load', () => loading.remove(), { once: true });
-    frame.src = previewUrl(track.recording || track.url);
+    frame.src = previewUrl(track.recording);
     $('#songPlayerEmbed').replaceChildren(frame, loading);
     $('#songPlayerTitle').textContent = label;
     currentPreview = id;

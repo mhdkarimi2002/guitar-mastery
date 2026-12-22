@@ -4,11 +4,10 @@ export function songCover(id) {
 
 export function previewUrl(recording) {
   const url = new URL(recording);
-  if (url.protocol !== 'https:' || url.hostname !== 'music.apple.com') {
-    throw Error('This track does not have a supported preview.');
+  if (url.origin !== 'https://open.spotify.com' || !/^\/track\/[A-Za-z0-9]{22}$/.test(url.pathname)) {
+    throw Error('This track does not have a supported Spotify embed.');
   }
-  url.hostname = 'embed.music.apple.com';
-  return url.href;
+  return url.origin + '/embed' + url.pathname;
 }
 
 export const playerPhotos = {

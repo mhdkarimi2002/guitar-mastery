@@ -71,9 +71,11 @@ test('each roadmap level has three songs and a player study tied to a recording'
     assert.equal(set.songs.length, 3);
     assert.ok(set.songs.some(song => song.id === set.player.feature));
     assert.ok(set.player.listen && set.player.copy && URL.canParse(set.player.credit));
+    const recordings = set.player.extra ? [...set.songs, set.player.extra] : set.songs;
+    for (const item of recordings) {
+      assert.match(previewUrl(item.recording), /^https:\/\/open\.spotify\.com\/embed\/track\/[A-Za-z0-9]{22}$/);
+    }
     for (const song of set.songs) {
-      assert.equal(new URL(song.recording).hostname, 'music.apple.com');
-      assert.equal(new URL(previewUrl(song.recording)).hostname, 'embed.music.apple.com');
       assert.ok(existsSync(new URL('../docs/' + songCover(song.id), import.meta.url)), song.id);
       assert.ok(song.section && song.listen && song.play && song.check);
     }

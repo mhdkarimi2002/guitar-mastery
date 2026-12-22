@@ -410,10 +410,10 @@ dialog > * + * { margin-top: 12px; }
 .song-preview-heading h2:focus { outline-offset: 3px; }
 .song-preview-heading .eyebrow { color: var(--accent); font-size: .69rem; }
 .song-preview-heading .icon-btn { flex: 0 0 36px; font-size: 1.35rem; line-height: 1; }
-#songPlayerEmbed { position: relative; min-height: 175px; border-radius: 9px; overflow: hidden; background: var(--soft); }
-#songPlayerEmbed iframe { display: block; border: 0; width: 100%; height: 175px; }
+#songPlayerEmbed { position: relative; min-height: 152px; border-radius: 9px; overflow: hidden; background: var(--soft); }
+#songPlayerEmbed iframe { display: block; border: 0; width: 100%; height: 152px; }
 .preview-loading { display: grid; position: absolute; inset: 0; place-items: center; padding: 8px; background: var(--soft); font-size: .84rem; }
-body:has(#songPlayer:not([hidden])) main { padding-bottom: 245px; }
+body:has(#songPlayer:not([hidden])) main { padding-bottom: 222px; }
 
 @media (max-width: 1030px) {
   .song-level-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

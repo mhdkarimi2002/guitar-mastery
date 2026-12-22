@@ -10,7 +10,7 @@ Pick your practice instrument in the sidebar. Each lesson has a 15-minute routin
 
 ## Songs and bassist studies
 
-Each roadmap level links to three song assignments and one bassist study. The collection centers on Audun Laading, Her’s and Mac DeMarco, with adjacent indie, jangle pop, dream pop and psychedelic grooves. Assignments define the recording, section, listening cue, playable exercise and checkpoint. The first level starts with rhythm-only versions and later levels move into roots, transcription and arrangement. Each song has original cover-style art and an Apple Music preview that loads on demand in the page. The bassist studies credit their Wikimedia Commons photos and link the image licenses. Section progress is stored alongside practice progress.
+Each roadmap level links to three song assignments and one bassist study. The collection centers on Audun Laading, Her’s and Mac DeMarco, with adjacent indie, jangle pop, dream pop and psychedelic grooves. Assignments define the recording, section, listening cue, playable exercise and checkpoint. The first level starts with rhythm-only versions and later levels move into roots, transcription and arrangement. Each song has original cover-style art and an embedded Spotify player that loads on demand in the page. The bassist studies credit their Wikimedia Commons photos and link the image licenses. Section progress is stored alongside practice progress.
 
 ## Study on nylon
 
