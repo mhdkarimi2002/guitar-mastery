@@ -140,6 +140,13 @@ test('studio renders its routes, switches bass mode and keeps legacy journal ent
     assert.match(view('tools/fretboard'), /Nylon guitar/);
     assert.match(view('chordbook'), /Fretboard explorer/);
     assert.match(view('journal'), /Previous guitar practice/);
+    const roadmap = view('roadmap');
+    assert.match(roadmap, /0 of 8 passed/);
+    assert.equal((roadmap.match(/class="roadmap-level-card"/g) || []).length, 8);
+    assert.match(roadmap, /Start from zero|Continue first session|Explore|Continue/);
+    for (const lesson of exercises) {
+      assert.ok(existsSync(new URL('../docs/media/roadmap/' + lesson.id + '.webp', import.meta.url)));
+    }
     assert.match(view('roadmap/1'), /Find the pulse/);
     assert.match(view('roadmap/switch'), /Nylon preview/);
     assert.doesNotMatch(view('roadmap/switch'), /data-lesson-check/);

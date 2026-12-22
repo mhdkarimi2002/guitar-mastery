@@ -1,15 +1,15 @@
-import { icon } from './icons.js?v=bass5';
-import { exercises, lessonKey, openReferenceStrings, patterns, pitchName, pitchNames, routine, tuning } from './bass.js?v=bass5';
-import { playerPhotos, songCover, previewUrl } from './media.js?v=bass5';
-import { songSets } from './songs.js?v=bass5';
-import { firstSessionSteps } from './start.js?v=bass5';
-import { stages, studyLessons, studyRoutine, studyTracks } from './study.js?v=bass5';
-import { readingBars, readingTimeline, staff, writtenNotes } from './reading.js?v=bass5';
-import { audioContext, midiFreq, note, toneAt, Metronome, GroovePlayer, micRecorder } from './audio.js?v=bass5';
+import { icon } from './icons.js?v=bass6';
+import { exercises, lessonKey, openReferenceStrings, patterns, pitchName, pitchNames, routine, tuning } from './bass.js?v=bass6';
+import { playerPhotos, songCover, previewUrl } from './media.js?v=bass6';
+import { songSets } from './songs.js?v=bass6';
+import { firstSessionSteps } from './start.js?v=bass6';
+import { stages, studyLessons, studyRoutine, studyTracks } from './study.js?v=bass6';
+import { readingBars, readingTimeline, staff, writtenNotes } from './reading.js?v=bass6';
+import { audioContext, midiFreq, note, toneAt, Metronome, GroovePlayer, micRecorder } from './audio.js?v=bass6';
 import {
   STORAGE_KEY, emptyState, validateState, mergeStates, writeRecord, getRecord, localDate,
   scheduleReview, encryptState, decryptState, syncWithGitHub
-} from './state.js?v=bass5';
+} from './state.js?v=bass6';
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
@@ -346,51 +346,123 @@ function renderStarterBeat(playing) {
   </div>`;
 }
 
-function renderRoadmap() {
-  if (selectedLesson) return renderLesson(selectedLesson);
-  return pageHead('Bass roadmap', 'Build the fundamentals with the instrument you have. Switch to bass whenever you’re ready.',
-    needsFirstSession() ? link(firstSessionLabel(), 'start', 'primary', 'start') : '') +
-    `<section class="section"><div class="section-title"><div><h2>Core bass skills</h2><p>Practice on nylon guitar or four-string bass</p></div></div><div class="lesson-grid">${exercises.filter(lesson => !lesson.bassOnly).map(lessonCard).join('')}</div></section>
-    <section class="section"><div class="section-title"><div><h2>Make the switch</h2><p>Practice amplified tone and technique on a real bass</p></div></div><div class="lesson-grid">${exercises.filter(lesson => lesson.bassOnly).map(lessonCard).join('')}</div></section>`;
+function roadmapImage(lesson, eager = false) {
+  return `<img class="roadmap-art" src="media/roadmap/${lesson.id}.webp" width="438" height="438" alt=""
+    ${eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`;
 }
 
-function lessonCard(lesson) {
-  return `<a class="card lesson-card" href="#roadmap/${lesson.id}" ${current() === lesson && !done(lesson) ? 'data-current' : ''}>
-    <div class="row spread"><span class="step-icon">${icon(lesson.icon)}</span><span class="lesson-status">${done(lesson) ? 'Passed' : current() === lesson ? 'Up next' : lesson.bassOnly && mode() === 'nylon' ? 'Preview' : 'Lesson ' + (exercises.indexOf(lesson) + 1)}</span></div>
-    <h3>${lesson.title}</h3><p>${lesson.summary}</p><div class="row spread"><span class="lesson-focus">${lesson.focus}</span>${icon('arrow')}</div>
+function renderRoadmap() {
+  if (selectedLesson) return renderLesson(selectedLesson);
+  const next = exercises.find(lesson => available(lesson) && !done(lesson));
+  const starter = needsFirstSession();
+  const passed = exercises.filter(done).length;
+  return `<section class="roadmap-hero roadmap-overview-hero">
+      ${roadmapImage(next || exercises.at(-1), true)}
+      <div class="roadmap-hero-copy">
+        <h1>Bass roadmap</h1>
+        <p>Build your timing, touch and fretboard skills on nylon. Take them into songs as you move toward electric bass.</p>
+        <div class="row roadmap-actions">
+          ${starter ? link(firstSessionLabel(), 'start', 'primary', 'play')
+            : next ? link('Continue · ' + next.title, 'roadmap/' + next.id, 'primary', 'arrow')
+              : link('Continue with study tracks', 'study', 'primary', 'arrow')}
+          ${starter ? `<a class="roadmap-hero-link" href="#roadmap/pulse">Explore Level 1 ${icon('arrow')}</a>`
+            : !next && mode() === 'nylon' && !done(exercises[6]) ? `<a class="roadmap-hero-link" href="#roadmap/switch">Preview Level 7 ${icon('arrow')}</a>` : ''}
+        </div>
+      </div>
+      <div class="roadmap-total">
+        <div class="row spread"><strong>Roadmap progress</strong><span>${passed} of ${exercises.length} passed</span></div>
+        <div class="roadmap-meter" role="progressbar" aria-label="Roadmap lessons passed" aria-valuenow="${passed}" aria-valuemax="${exercises.length}">
+          ${exercises.map(lesson => `<span ${done(lesson) ? 'data-passed' : ''}></span>`).join('')}
+        </div>
+      </div>
+    </section>
+    <section class="roadmap-phase"><div class="section-title"><div><h2>Core bass skills</h2><p>Practice on nylon guitar or four-string bass</p></div></div>
+      <div class="roadmap-level-grid">${exercises.filter(lesson => !lesson.bassOnly).map(lesson => roadmapLevelCard(lesson, next)).join('')}</div>
+    </section>
+    <section class="roadmap-phase"><div class="section-title"><div><h2>Make the switch</h2><p>Preview on nylon, then check your sound and technique on electric bass.</p></div></div>
+      <div class="roadmap-level-grid switch-grid">${exercises.filter(lesson => lesson.bassOnly).map(lesson => roadmapLevelCard(lesson, next)).join('')}</div>
+    </section>`;
+}
+
+function roadmapLevelCard(lesson, next) {
+  const index = exercises.indexOf(lesson);
+  const status = done(lesson) ? 'Passed' : lesson === next ? 'Up next' : !available(lesson) ? 'Nylon preview' : '';
+  return `<a class="roadmap-level-card" href="#roadmap/${lesson.id}" ${lesson === next ? 'data-current' : ''}>
+    <div class="roadmap-level-visual">${roadmapImage(lesson)}
+      <span class="roadmap-level-number">Level ${index + 1}</span>
+      ${status ? `<span class="roadmap-level-status">${status === 'Passed' ? icon('check') : ''}${status}</span>` : ''}
+    </div>
+    <div class="roadmap-level-body"><h3>${lesson.title}</h3><p>${lesson.summary}</p>
+      <div class="row spread roadmap-level-footer"><span>${lesson.focus}</span>${icon('arrow')}</div></div>
   </a>`;
 }
 
 function renderLesson(lesson) {
+  const index = exercises.indexOf(lesson);
   const ready = available(lesson);
   const review = value('reviews', lessonKey(lesson), null);
   const songSet = songSetsByLevel.get(lesson.id);
-  return `<a class="back-link" href="#roadmap">← Bass roadmap</a>${pageHead(lesson.title, lesson.summary,
-    button(ready ? 'Start session' : 'Practice the preview', 'start-session', 'data-id="' + lesson.id + '"', 'primary', 'play'))}
-    ${lesson.id === exercises[0].id && needsFirstSession() ? `<p class="starter-reminder"><a href="#start">New to playing? Start here</a> for setup, tuning, and your first counted notes.</p>` : ''}
-    <div class="grid wide">
-      ${card(ready ? 'Practice steps' : 'Nylon preview', `<ol class="session-list">${routine.map((step, i) =>
-        `<li class="session-row"><span class="step-icon">${icon(step.icon)}</span><div><h3>${step.title}</h3><p>${stepText(lesson)[i]}</p></div><span class="duration">${step.minutes} min</span></li>`
-      ).join('')}</ol><div class="card-foot"><a href="#repertoire/${lesson.id}">Open ${lesson.groove} ${icon('arrow')}</a></div>`)}
-      <div class="stack">
-        ${card('Why it works', `<p>${lesson.theory}</p>`)}
-        ${card('Instrument transfer', `<h3>${mode() === 'bass' ? 'On bass' : 'On nylon'}</h3><p>${mode() === 'bass' ? lesson.bass : lesson.nylon || lesson.preview}</p>
-          ${mode() === 'nylon' ? `<h3>When you get a bass</h3><p>${lesson.bass}</p>` : ''}`)}
+  const steps = stepText(lesson);
+  const duration = routine.reduce((sum, step) => sum + step.minutes, 0);
+  return `<div class="roadmap-lesson-nav">
+      <a class="back-link" href="#roadmap">← Bass roadmap</a>
+      <nav class="roadmap-level-tabs" aria-label="Roadmap levels">${exercises.map((item, i) =>
+        `<a href="#roadmap/${item.id}" aria-label="Level ${i + 1} · ${item.title}" ${lesson === item ? 'aria-current="page"' : ''}>${i + 1}</a>`
+      ).join('')}</nav>
+    </div>
+    <section class="roadmap-hero roadmap-lesson-hero">
+      ${roadmapImage(lesson, true)}
+      <div class="roadmap-hero-copy">
+        <div class="roadmap-lesson-meta"><span>Level ${index + 1}</span><span>${duration} min</span><span>${lesson.bpm} BPM</span>
+        ${done(lesson) ? '<span>Passed</span>' : !ready ? '<span>Nylon preview</span>' : ''}</div>
+        <h1>${lesson.title}</h1><p>${lesson.summary}</p>
+        <div class="row roadmap-actions">
+          ${button(ready ? 'Start session' : 'Practice the preview', 'start-session', 'data-id="' + lesson.id + '"', 'primary', 'play')}
+          <a class="roadmap-hero-link" href="#repertoire/${lesson.id}">Play the groove ${icon('arrow')}</a>
+        </div>
       </div>
+    </section>
+    ${index === 0 && needsFirstSession() ? `<p class="roadmap-first-link"><a href="#start">New to playing? Start here</a> for setup, tuning, and your first counted notes.</p>` : ''}
+    <div class="roadmap-lesson-layout">
+      <div class="stack">
+        <section class="card roadmap-session">
+          <div class="section-title"><h2>${ready ? 'Practice steps' : 'Nylon preview'}</h2><span class="pill">${icon('time')}${duration} min</span></div>
+          <ol class="roadmap-session-list">${routine.map((step, i) => `<li>
+            <span class="roadmap-step-marker" aria-hidden="true">${icon(step.icon)}</span>
+            <div><h3>${step.title}</h3><p>${steps[i]}</p></div><span class="duration">${step.minutes} min</span>
+          </li>`).join('')}</ol>
+          <div class="card-foot"><a href="#repertoire/${lesson.id}">Open ${lesson.groove} ${icon('arrow')}</a></div>
+        </section>
+        <section class="card roadmap-checkpoint">
+          <div class="section-title"><h2>Performance checkpoint</h2><span class="step-icon">${icon('check')}</span></div>
+          <p>${lesson.checkpoint}</p>
+          ${ready ? `<label class="checkpoint"><input type="checkbox" data-lesson-check="${lesson.id}" ${done(lesson) ? 'checked' : ''}> I can do this consistently</label>`
+            : '<p class="hint">Complete this checkpoint with a four-string bass. Switch the practice instrument when you have one.</p>'}
+          ${review ? `<a href="#reviews/all">Review scheduled for ${esc(dateLabel(review.due))}</a>` : ''}
+        </section>
+        ${card('Recall from memory', `<p>${lesson.recall}</p><details><summary>Show answer</summary><p>${lesson.answer}</p></details>
+          ${button('Add to review queue', 'add-review', 'data-id="' + lesson.id + '"', 'secondary', 'reviews')}`)}
+      </div>
+      <aside class="stack">
+        <section class="card roadmap-songs">
+          <h2>Songs for this level</h2>
+          <ul>${songSet.songs.map(song => `<li>${coverImage(song, 39)}<div><strong>${esc(song.title)}</strong><small>${esc(song.artist)}</small></div></li>`).join('')}</ul>
+          <p>Study ${esc(songSet.player.name)}</p>
+          ${link('Open songs & bassist study', 'songs/' + lesson.id, 'secondary', 'songs')}
+        </section>
+        <section class="card roadmap-notes">
+          <h2>Why it works</h2><p>${lesson.theory}</p>
+          <h3>Instrument transfer</h3>
+          <p><strong>${mode() === 'bass' ? 'On bass' : 'On nylon'}</strong> · ${mode() === 'bass' ? lesson.bass : lesson.nylon || lesson.preview}</p>
+          ${mode() === 'nylon' ? `<p><strong>When you get a bass</strong> · ${lesson.bass}</p>` : ''}
+        </section>
+      </aside>
     </div>
-    <div class="grid two section">
-      ${card('Performance checkpoint', `<p>${lesson.checkpoint}</p>
-        ${ready ? `<label class="checkpoint"><input type="checkbox" data-lesson-check="${lesson.id}" ${done(lesson) ? 'checked' : ''}> I can do this consistently</label>`
-          : '<p class="hint">Complete this checkpoint with a four-string bass. Switch the practice instrument when you have one.</p>'}
-        ${review ? `<a href="#reviews/all">Review scheduled for ${esc(dateLabel(review.due))}</a>` : ''}`)}
-      ${card('Recall from memory', `<p>${lesson.recall}</p><details><summary>Show answer</summary><p>${lesson.answer}</p></details>
-        ${button('Add to review queue', 'add-review', 'data-id="' + lesson.id + '"', 'secondary', 'reviews')}`)}
-    </div>
-    <section class="card section song-lesson-callout">
-      <div><h2>Songs for this level</h2><p>${songSet.songs.map(song => esc(song.title)).join(' · ')}</p>
-      <p>Study ${esc(songSet.player.name)} alongside the three assignments.</p></div>
-      ${link('Open songs & bassist study', 'songs/' + lesson.id, 'secondary', 'songs')}
-    </section>`;
+    <nav class="roadmap-lesson-footer" aria-label="Continue the roadmap">
+      ${index ? link('Previous level', 'roadmap/' + exercises[index - 1].id) : link('All levels', 'roadmap')}
+      ${index + 1 < exercises.length ? link('Next · ' + exercises[index + 1].title, 'roadmap/' + exercises[index + 1].id, 'secondary', 'arrow')
+        : link('Continue with study tracks', 'study', 'secondary', 'arrow')}
+    </nav>`;
 }
 
 function renderStudy() {
