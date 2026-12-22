@@ -121,7 +121,7 @@ test('studio renders its routes, switches bass mode and keeps legacy journal ent
       return elements.get('#main').innerHTML;
     };
     assert.match(view('today'), /Play bass before<br>you own one/);
-    assert.match(view('today'), /0\/8 lessons/);
+    assert.match(view('today'), /0\/9 levels/);
     assert.match(view('today'), /Start from zero/);
     assert.match(view('start'), /Hold the instrument/);
     assert.match(view('start/strings'), /Hear open A, string 5/);
@@ -141,7 +141,7 @@ test('studio renders its routes, switches bass mode and keeps legacy journal ent
     assert.match(view('chordbook'), /Fretboard explorer/);
     assert.match(view('journal'), /Previous guitar practice/);
     const roadmap = view('roadmap');
-    assert.match(roadmap, /0 of 8 passed/);
+    assert.match(roadmap, /1 of 9 passed/);
     assert.equal((roadmap.match(/class="roadmap-level-card"/g) || []).length, 8);
     assert.match(roadmap, /Start from zero|Continue first session|Explore|Continue/);
     for (const lesson of exercises) {
@@ -191,7 +191,7 @@ test('studio renders its routes, switches bass mode and keeps legacy journal ent
     assert.match(view('tools/fretboard'), /4-string bass/);
     await events.change({ target: { id: '', checked: true, dataset: { lessonCheck: 'pulse' } } });
     assert.match(view('today'), /Clean action & muting/);
-    assert.match(view('today'), /1\/8 lessons/);
+    assert.match(view('today'), /2\/9 levels/);
     assert.equal(JSON.parse(stored).sessions.previous.value.minutes, 45);
     assert.ok(JSON.parse(stored).reviews['bass-pulse'].value.due);
 

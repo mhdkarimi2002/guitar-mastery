@@ -455,7 +455,7 @@ body:has(#songPlayer:not([hidden])) main { padding-bottom: 245px; }
 .roadmap-overview-hero { min-height: 340px; align-content: end; }
 .roadmap-total { width: min(390px, 100%); margin: 0 0 28px; padding: 0 clamp(22px, 4vw, 52px); font-size: .76rem; }
 .roadmap-total .row { color: #f5dfd3; }
-.roadmap-meter { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; margin-top: 6px; }
+.roadmap-meter { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px; margin-top: 6px; }
 .roadmap-meter span { height: 4px; background: #fff4e64a; border-radius: 9px; }
 .roadmap-meter [data-passed] { background: #ff9a61; }
 .roadmap-phase { margin-top: 23px; }
@@ -547,3 +547,8 @@ body:has(#songPlayer:not([hidden])) main { padding-bottom: 245px; }
 }
 .practice-panel .card { min-width: 0; }
 .practice-panel .duration { white-space: normal; }
+
+.level-zero-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.level-zero-card > * + * { margin-top: 0; }
+.level-zero-card .eyebrow { color: var(--accent); margin-bottom: 4px; }
+.level-zero-card h2 + p { margin-top: 4px; }

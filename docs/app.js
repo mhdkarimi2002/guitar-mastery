@@ -1,15 +1,15 @@
-import { icon } from './icons.js?v=bass7';
-import { exercises, lessonKey, openReferenceStrings, patterns, pitchName, pitchNames, routine, tuning } from './bass.js?v=bass7';
-import { playerPhotos, songCover, previewUrl } from './media.js?v=bass7';
-import { songSets } from './songs.js?v=bass7';
-import { firstSessionSteps } from './start.js?v=bass7';
-import { stages, studyLessons, studyRoutine, studyTracks } from './study.js?v=bass7';
-import { readingBars, readingTimeline, staff, writtenNotes } from './reading.js?v=bass7';
-import { audioContext, midiFreq, note, toneAt, Metronome, GroovePlayer, micRecorder } from './audio.js?v=bass7';
+import { icon } from './icons.js?v=bass8';
+import { exercises, lessonKey, openReferenceStrings, patterns, pitchName, pitchNames, routine, tuning } from './bass.js?v=bass8';
+import { playerPhotos, songCover, previewUrl } from './media.js?v=bass8';
+import { songSets } from './songs.js?v=bass8';
+import { firstSessionSteps } from './start.js?v=bass8';
+import { stages, studyLessons, studyRoutine, studyTracks } from './study.js?v=bass8';
+import { readingBars, readingTimeline, staff, writtenNotes } from './reading.js?v=bass8';
+import { audioContext, midiFreq, note, toneAt, Metronome, GroovePlayer, micRecorder } from './audio.js?v=bass8';
 import {
   STORAGE_KEY, emptyState, validateState, mergeStates, writeRecord, getRecord, localDate,
   scheduleReview, encryptState, decryptState, syncWithGitHub
-} from './state.js?v=bass7';
+} from './state.js?v=bass8';
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
@@ -32,7 +32,7 @@ try {
 }
 
 const routes = {
-  today: 'Today', start: 'Start here', roadmap: 'Roadmap', songs: 'Songs & bassists', repertoire: 'Groove library', tools: 'Practice tools',
+  today: 'Today', roadmap: 'Roadmap', songs: 'Songs & bassists', repertoire: 'Groove library', tools: 'Practice tools',
   study: 'Study tracks', guide: 'Bass essentials', reviews: 'Review queue', journal: 'Practice journal', settings: 'Settings'
 };
 const toolTabs = { practice: 'Timer & metronome', fretboard: 'Fretboard', ear: 'Ear trainer', reading: 'Reading lab', record: 'Tuning & recording' };
@@ -70,6 +70,8 @@ const stepText = lesson => lesson.bassOnly && !available(lesson)
   : lesson.steps;
 
 let page = 'today';
+const LEVEL_ZERO_PATH = 'roadmap/0';
+let inLevelZero = false;
 let startRoute;
 let selectedLesson = null;
 let selectedSongSet = null;
@@ -192,7 +194,7 @@ function progressBar(count, total) {
 
 function navigation() {
   const groups = [
-    ['Practice', ['today', 'start', 'roadmap', 'songs', 'repertoire', 'tools']],
+    ['Practice', ['today', 'roadmap', 'songs', 'repertoire', 'tools']],
     ['Learn', ['study', 'guide', 'reviews', 'journal', 'settings']]
   ];
   $('#nav').innerHTML = groups.map(([label, items]) =>
@@ -216,7 +218,7 @@ function renderToday() {
   const study = nextStudyLesson();
   const lesson = study || courseLesson;
   const index = exercises.indexOf(courseLesson);
-  const completed = exercises.filter(done).length;
+  const completed = exercises.filter(done).length + Number(firstSessionComplete());
   const isFirstNylonSession = index === 0 && !basicsComplete && mode() === 'nylon';
   const studyTrack = study && studyTracks.find(track => track.id === study.track);
   const practiced = sessions().filter(entry => entry.style === 'Bass' && entry.date === today())
@@ -240,7 +242,7 @@ function renderToday() {
       <div class="hero-label"><span></span>${showStarter ? 'FIRST SESSION' : study ? esc(studyTrack.title.toUpperCase()) : basicsComplete ? 'REVIEW' : 'LESSON ' + (index + 1)} <b>·</b> ${tuning[mode()].label.toUpperCase()}</div>
       <h2>${isFirstNylonSession ? 'Play bass before<br>you own one.' : lesson.title}</h2>
       <p>${showStarter ? 'Learn to hold your instrument, tune one string and play your first notes in time.' : studyTrack?.summary || lesson.summary}</p>
-      <div class="row">${showStarter ? link(firstSessionLabel(), 'start', 'primary', 'play') :
+      <div class="row">${showStarter ? link(firstSessionLabel(), LEVEL_ZERO_PATH, 'primary', 'play') :
         study ? button('Start 15-min session', 'start-study', 'data-key="' + lesson.key + '"', 'primary', 'play') :
         button('Start 15-min session', 'start-session', 'data-id="' + lesson.id + '"', 'primary', 'play')}
       <a class="hero-link" href="#${lessonPath(lesson)}">${showStarter ? 'View Lesson 1' : 'View lesson'} ${icon('arrow')}</a></div>
@@ -250,7 +252,7 @@ function renderToday() {
     <section class="card session-card">
       <div class="section-title"><div><h2>Today’s session</h2><p>${showStarter ? 'Your first notes' : lesson.title}</p></div><span class="pill">${icon('time')}${showStarter ? '10–15 min' : '15 min'}</span></div>
       <ol class="session-list">${sessionRows}</ol>
-      <div class="card-foot row spread">${showStarter ? link(firstSessionLabel(), 'start') :
+      <div class="card-foot row spread">${showStarter ? link(firstSessionLabel(), LEVEL_ZERO_PATH) :
         study ? practiceButton(study.toolLabel, study.tool.startsWith('repertoire/') ? 'practice-groove' :
           study.tool === 'tools/practice' ? 'practice-timer' : 'practice-tool') : playLessonGrooveButton('Play the practice groove')}
         ${showStarter ? '' : practiceButton('Songs for this level', 'practice-songs', 'secondary', 'songs')}</div>
@@ -263,8 +265,8 @@ function renderToday() {
         <p>${mode() === 'nylon' ? 'Same notes and frets on the four low strings. A bass sounds one octave lower.' : courseLesson.bass}</p>
         ${practiceButton('Explore the fretboard', study?.tool === 'tools/fretboard' ? 'practice-tool' : 'practice-fretboard', 'secondary', 'fretboard')}
       </section>
-      <section class="card progress-card"><div class="section-title"><h2>Your progress</h2><span>${completed}/${exercises.length} lessons</span></div>
-        ${progressBar(completed, exercises.length)}
+      <section class="card progress-card"><div class="section-title"><h2>Your progress</h2><span>${completed}/${exercises.length + 1} levels</span></div>
+        ${progressBar(completed, exercises.length + 1)}
         <div class="small-stats"><span>${icon('time')}${minutes(practiced)} today</span><a href="#reviews">${icon('reviews')}${dueReviews().length} due</a></div>
       </section>
     </div>
@@ -283,7 +285,7 @@ function renderToday() {
 }
 
 function renderFirstSession() {
-  const title = pageHead('Start here', 'Your first 10–15 minutes, from holding the instrument to playing one note in time.', `
+  const title = roadmapLessonNav() + pageHead('Level 0 · Start here', 'Your first 10–15 minutes, from holding the instrument to playing one note in time.', `
     <label class="field starter-instrument">Practice instrument
       <select id="starterInstrument">${Object.entries(tuning).map(([id, instrument]) => `<option value="${id}" ${mode() === id ? 'selected' : ''}>${instrument.label}</option>`).join('')}</select>
     </label>`);
@@ -292,7 +294,7 @@ function renderFirstSession() {
       <span class="step-icon">${icon('check')}</span>
       <h2>First session complete</h2>
       <p>Keep using open A. In Lesson 1, you’ll take the same steady count into a short bass groove and practice deciding exactly when each note stops.</p>
-      <div class="row">${link('Continue to Lesson 1', 'roadmap/pulse', 'primary', 'arrow')}${link('Repeat the first session', 'start/hold')}</div>
+      <div class="row">${link('Continue to Lesson 1', 'roadmap/pulse', 'primary', 'arrow')}${link('Repeat the first session', LEVEL_ZERO_PATH + '/hold')}</div>
     </section>`;
   }
 
@@ -315,14 +317,14 @@ function renderFirstSession() {
       <ol class="starter-instructions">${step.tasks.map(task => `<li>${task}</li>`).join('')}</ol>
       <div class="starter-check"><span class="step-icon">${icon('check')}</span><div><h3>Try it yourself</h3><p>${step.check}</p></div></div>
       <div class="row spread starter-actions">
-        ${previous ? link('Back', 'start/' + previous.id) : link('Back to Today', 'today')}
-        ${next ? link('Next · ' + next.label, 'start/' + next.id, 'primary', 'arrow')
+        ${previous ? link('Back', LEVEL_ZERO_PATH + '/' + previous.id) : link('Back to roadmap', 'roadmap')}
+        ${next ? link('Next · ' + next.label, LEVEL_ZERO_PATH + '/' + next.id, 'primary', 'arrow')
           : button('Finish first session', 'finish-first-session', '', 'primary', 'check')}
       </div>
     </section>
     <nav class="card starter-nav" aria-label="First session steps">
       <h2>First session</h2>
-      <ol>${firstSessionSteps.map((item, i) => `<li><a href="#start/${item.id}" ${item === step ? 'aria-current="step"' : ''}>
+      <ol>${firstSessionSteps.map((item, i) => `<li><a href="#${LEVEL_ZERO_PATH}/${item.id}" ${item === step ? 'aria-current="step"' : ''}>
         <span class="starter-number">${i + 1}</span>${item.label}</a></li>`).join('')}</ol>
     </nav>
   </div>`;
@@ -365,17 +367,18 @@ function roadmapImage(lesson, eager = false) {
 }
 
 function renderRoadmap() {
+  if (inLevelZero) return renderFirstSession();
   if (selectedLesson) return renderLesson(selectedLesson);
   const next = exercises.find(lesson => available(lesson) && !done(lesson));
   const starter = needsFirstSession();
-  const passed = exercises.filter(done).length;
+  const passed = exercises.filter(done).length + Number(firstSessionComplete());
   return `<section class="roadmap-hero roadmap-overview-hero">
       ${roadmapImage(next || exercises.at(-1), true)}
       <div class="roadmap-hero-copy">
         <h1>Bass roadmap</h1>
         <p>Build your timing, touch and fretboard skills on nylon. Take them into songs as you move toward electric bass.</p>
         <div class="row roadmap-actions">
-          ${starter ? link(firstSessionLabel(), 'start', 'primary', 'play')
+          ${starter ? link(firstSessionLabel(), LEVEL_ZERO_PATH, 'primary', 'play')
             : next ? link('Continue · ' + next.title, 'roadmap/' + next.id, 'primary', 'arrow')
               : link('Continue with study tracks', 'study', 'primary', 'arrow')}
           ${starter ? `<a class="roadmap-hero-link" href="#roadmap/pulse">Explore Level 1 ${icon('arrow')}</a>`
@@ -383,12 +386,18 @@ function renderRoadmap() {
         </div>
       </div>
       <div class="roadmap-total">
-        <div class="row spread"><strong>Roadmap progress</strong><span>${passed} of ${exercises.length} passed</span></div>
-        <div class="roadmap-meter" role="progressbar" aria-label="Roadmap lessons passed" aria-valuenow="${passed}" aria-valuemax="${exercises.length}">
+        <div class="row spread"><strong>Roadmap progress</strong><span>${passed} of ${exercises.length + 1} passed</span></div>
+        <div class="roadmap-meter" role="progressbar" aria-label="Roadmap lessons passed" aria-valuenow="${passed}" aria-valuemax="${exercises.length + 1}">
+          <span ${firstSessionComplete() ? 'data-passed' : ''}></span>
           ${exercises.map(lesson => `<span ${done(lesson) ? 'data-passed' : ''}></span>`).join('')}
         </div>
       </div>
     </section>
+    <article class="card section level-zero-card">
+      <div><p class="eyebrow">Level 0 ${firstSessionComplete() ? '· Passed' : starter ? '· Up next' : ''}</p>
+      <h2>Start here</h2><p>Get comfortable, find and tune open A, then play your first notes in time.</p></div>
+      ${link(firstSessionComplete() ? 'Review Level 0' : firstSessionLabel(), LEVEL_ZERO_PATH, starter ? 'primary' : 'secondary', 'arrow')}
+    </article>
     <section class="roadmap-phase"><div class="section-title"><div><h2>Core bass skills</h2><p>Practice on nylon guitar or four-string bass</p></div></div>
       <div class="roadmap-level-grid">${exercises.filter(lesson => !lesson.bassOnly).map(lesson => roadmapLevelCard(lesson, next)).join('')}</div>
     </section>
@@ -410,6 +419,18 @@ function roadmapLevelCard(lesson, next) {
   </a>`;
 }
 
+function roadmapLessonNav(lesson) {
+  return `<div class="roadmap-lesson-nav">
+    <a class="back-link" href="#roadmap">← Bass roadmap</a>
+    <nav class="roadmap-level-tabs" aria-label="Roadmap levels">
+      <a href="#${LEVEL_ZERO_PATH}" aria-label="Level 0 · Start here" ${inLevelZero ? 'aria-current="page"' : ''}>0</a>
+      ${exercises.map((item, i) =>
+        `<a href="#roadmap/${item.id}" aria-label="Level ${i + 1} · ${item.title}" ${lesson === item ? 'aria-current="page"' : ''}>${i + 1}</a>`
+      ).join('')}
+    </nav>
+  </div>`;
+}
+
 function renderLesson(lesson) {
   const index = exercises.indexOf(lesson);
   const ready = available(lesson);
@@ -417,13 +438,7 @@ function renderLesson(lesson) {
   const songSet = songSetsByLevel.get(lesson.id);
   const steps = stepText(lesson);
   const duration = routine.reduce((sum, step) => sum + step.minutes, 0);
-  return `<div class="roadmap-lesson-nav">
-      <a class="back-link" href="#roadmap">← Bass roadmap</a>
-      <nav class="roadmap-level-tabs" aria-label="Roadmap levels">${exercises.map((item, i) =>
-        `<a href="#roadmap/${item.id}" aria-label="Level ${i + 1} · ${item.title}" ${lesson === item ? 'aria-current="page"' : ''}>${i + 1}</a>`
-      ).join('')}</nav>
-    </div>
-    <section class="roadmap-hero roadmap-lesson-hero">
+  return roadmapLessonNav(lesson) + `    <section class="roadmap-hero roadmap-lesson-hero">
       ${roadmapImage(lesson, true)}
       <div class="roadmap-hero-copy">
         <div class="roadmap-lesson-meta"><span>Level ${index + 1}</span><span>${duration} min</span><span>${lesson.bpm} BPM</span>
@@ -435,7 +450,7 @@ function renderLesson(lesson) {
         </div>
       </div>
     </section>
-    ${index === 0 && needsFirstSession() ? `<p class="roadmap-first-link"><a href="#start">New to playing? Start here</a> for setup, tuning, and your first counted notes.</p>` : ''}
+    ${index === 0 && needsFirstSession() ? `<p class="roadmap-first-link"><a href="#roadmap/0">New to playing? Start here</a> for setup, tuning, and your first counted notes.</p>` : ''}
     <div class="roadmap-lesson-layout">
       <div class="stack">
         <section class="card roadmap-session">
@@ -474,7 +489,7 @@ function renderLesson(lesson) {
     </div>
     <div class="section">${lessonSongPanel(songSet)}</div>
     <nav class="roadmap-lesson-footer" aria-label="Continue the roadmap">
-      ${index ? link('Previous level', 'roadmap/' + exercises[index - 1].id) : link('All levels', 'roadmap')}
+      ${index ? link('Previous level', 'roadmap/' + exercises[index - 1].id) : link('Previous · Start here', LEVEL_ZERO_PATH)}
       ${index + 1 < exercises.length ? link('Next · ' + exercises[index + 1].title, 'roadmap/' + exercises[index + 1].id, 'secondary', 'arrow')
         : link('Continue with study tracks', 'study', 'secondary', 'arrow')}
     </nav>`;
@@ -1146,7 +1161,6 @@ function download(data, filename) {
 
 const views = {
   today: renderToday,
-  start: renderFirstSession,
   roadmap: renderRoadmap,
   study: renderStudy,
   songs: renderSongs,
@@ -1244,25 +1258,32 @@ function closeMenu() {
 }
 
 function route() {
-  const [destination, sub, unit] = location.hash.slice(1).split('/');
+  let [destination, sub, unit] = location.hash.slice(1).split('/');
+  if (destination === 'start') {
+    unit = sub;
+    destination = 'roadmap';
+    sub = '0';
+    window.history?.replaceState(null, '', '#' + LEVEL_ZERO_PATH + (unit ? '/' + unit : ''));
+  }
   if (destination === 'main') {
     $('#main').focus();
     return;
   }
   page = destination === 'chordbook' ? 'tools' : Object.hasOwn(routes, destination) ? destination : 'today';
   const lesson = exercises.find(item => item.id === sub) || exercises[Number(sub) - 1];
-  selectedLesson = page === 'roadmap' ? lesson : null;
+  inLevelZero = page === 'roadmap' && sub === '0';
+  selectedLesson = page === 'roadmap' && !inLevelZero ? lesson : null;
   selectedSongSet = page === 'songs' ? songSetsByLevel.get(sub) || songSets[Number(sub) - 1] : null;
   selectedTrack = page === 'study' ? studyTracks.find(track => track.id === sub) : null;
   selectedStudy = selectedTrack?.lessons.find(item => item.id === unit);
   if (page === 'reviews') reviewAll = sub === 'all';
-  if (page === 'start') {
-    startRoute = sub;
-    if (firstSessionSteps.some(step => step.id === sub) && value('settings', FIRST_STEP_KEY, null) !== sub) {
-      save('settings', FIRST_STEP_KEY, sub);
+  if (inLevelZero) {
+    startRoute = unit;
+    if (firstSessionSteps.some(step => step.id === unit) && value('settings', FIRST_STEP_KEY, null) !== unit) {
+      save('settings', FIRST_STEP_KEY, unit);
     }
   }
-  if (page !== 'start' || firstSessionReady() || !['count', 'play'].includes(firstSessionStep().id)) firstSessionMetro.stop();
+  if (!inLevelZero || firstSessionReady() || !['count', 'play'].includes(firstSessionStep().id)) firstSessionMetro.stop();
   toolTab = destination === 'chordbook' ? 'fretboard' : Object.hasOwn(toolTabs, sub) ? sub : 'practice';
   metro.stop();
   stopReading();
@@ -1338,14 +1359,14 @@ const actions = {
   'first-session-click': async () => {
     if (firstSessionMetro.running) firstSessionMetro.stop();
     else await firstSessionMetro.start();
-    if (page === 'start') {
+    if (inLevelZero) {
       render();
       $('#starterClick')?.focus({ preventScroll: true });
     }
   },
   'finish-first-session': () => {
     if (!firstSessionComplete()) save('checks', FIRST_SESSION_KEY, true);
-    go('start/ready');
+    go(LEVEL_ZERO_PATH + '/ready');
   },
   log: () => logDialog(),
   'log-edit': ({ id }) => {
