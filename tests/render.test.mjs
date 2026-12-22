@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { exercises, lessonKey, pitchName, routine, tuning } from '../docs/bass.js';
+import { exercises, lessonKey, openReferenceStrings, pitchName, routine, tuning } from '../docs/bass.js';
 import { emptyState, writeRecord } from '../docs/state.js';
 import { stages, studyLessons, studyRoutine, studyTracks } from '../docs/study.js';
 import { readingBars, readingTimeline, staff } from '../docs/reading.js';
@@ -97,6 +97,21 @@ test('studio renders its routes, switches bass mode and keeps legacy journal ent
     };
     assert.match(view('today'), /Play bass before<br>you own one/);
     assert.match(view('today'), /0\/8 lessons/);
+    assert.match(view('today'), /Start from zero/);
+    assert.match(view('start'), /Hold the instrument/);
+    assert.match(view('start/strings'), /Hear open A, string 5/);
+    assert.match(view('start/tune'), /Look for A2/);
+    assert.match(view('today'), /Continue first session/);
+    assert.match(view('start'), /Match the pitch/);
+    assert.match(view('start/count'), /Start clicks/);
+    assert.match(view('start/play'), /Finish first session/);
+    assert.deepEqual(openReferenceStrings('nylon').map(note => note.label), ['E2', 'A2', 'D3', 'G3', 'B3', 'E4']);
+    assert.deepEqual(openReferenceStrings('bass').map(note => note.label), ['E1', 'A1', 'D2', 'G2']);
+    await events.click({ target: { closest: () => ({ dataset: { action: 'finish-first-session' } }) } });
+    assert.match(view('start'), /Continue to Lesson 1/);
+    assert.match(view('today'), /Start 15-min session/);
+    assert.equal(JSON.parse(stored).checks['bass-first-session'].value, true);
+    assert.ok(!JSON.parse(stored).checks['bass-pulse']);
     assert.match(view('tools/fretboard'), /Nylon guitar/);
     assert.match(view('chordbook'), /Fretboard explorer/);
     assert.match(view('journal'), /Previous guitar practice/);
@@ -121,6 +136,7 @@ test('studio renders its routes, switches bass mode and keeps legacy journal ent
     }
     await events.change({ target: { id: 'instrument', value: 'bass', dataset: {} } });
     assert.match(view('roadmap/switch'), /data-lesson-check="switch"/);
+    assert.match(view('start/tune'), /Look for A1/);
     assert.match(view('tools/fretboard'), /4-string bass/);
     await events.change({ target: { id: '', checked: true, dataset: { lessonCheck: 'pulse' } } });
     assert.match(view('today'), /Clean action & muting/);

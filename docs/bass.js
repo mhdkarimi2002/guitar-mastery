@@ -9,6 +9,18 @@ export function pitchName(midi) {
   return pitchNames[midi % 12];
 }
 
+export function openReferenceStrings(mode) {
+  const nylon = mode === 'nylon';
+  const lowStrings = tuning[mode].strings;
+  const notes = nylon ? [...lowStrings, 59, 64] : lowStrings;
+  return notes.map((midi, i) => ({
+    midi,
+    number: notes.length - i,
+    name: pitchName(midi),
+    label: pitchName(midi) + (Math.floor(midi / 12) - 1)
+  }));
+}
+
 export const exercises = [
   {
     id: 'pulse', title: 'Find the pulse', focus: 'Timing & clean notes', icon: 'tools', bpm: 60,

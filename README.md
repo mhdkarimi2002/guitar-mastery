@@ -1,6 +1,8 @@
 # Stillnote — Bass practice studio
 
-[Today](https://mhdkarimi2002.github.io/guitar-mastery/#today) · [Roadmap](https://mhdkarimi2002.github.io/guitar-mastery/#roadmap) · [Study tracks](https://mhdkarimi2002.github.io/guitar-mastery/#study) · [Grooves](https://mhdkarimi2002.github.io/guitar-mastery/#repertoire) · [Practice tools](https://mhdkarimi2002.github.io/guitar-mastery/#tools/practice)
+[Today](https://mhdkarimi2002.github.io/guitar-mastery/#today) · [Start here](https://mhdkarimi2002.github.io/guitar-mastery/#start) · [Roadmap](https://mhdkarimi2002.github.io/guitar-mastery/#roadmap) · [Study tracks](https://mhdkarimi2002.github.io/guitar-mastery/#study) · [Grooves](https://mhdkarimi2002.github.io/guitar-mastery/#repertoire) · [Practice tools](https://mhdkarimi2002.github.io/guitar-mastery/#tools/practice)
+
+Start here walks a first-time player through holding the instrument, finding open A, tuning with a reference, counting four beats and playing one note in time. Its completion and resume point are saved separately from the roadmap.
 
 The first six lessons teach bass timing, plucking and muting, fretboard navigation, roots and intervals, transcription, and line writing. They work with a nylon-string classical guitar or a standard four-string bass. On guitar, use strings 6 through 3 in standard tuning. On bass those same four note names sound an octave lower. The last two lessons preview setup and playing in a band, with performance checkpoints for electric bass.
 
