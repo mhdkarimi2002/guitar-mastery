@@ -111,7 +111,7 @@ export const songSets = [
       listen: 'Listen to where his bass attacks meet the drums in “Alrighty Aphrodite”. Pick one bar and separate the bass rhythm from the lead guitar.',
       copy: 'Clap one bar, then play it on a single note. Listen again for which attacks line up with the kick and keep the same spacing when you move to the real pitches.',
       credit: 'https://en.wikipedia.org/wiki/Peach_Pit_(band)',
-      extra: { title: 'Hear Peach Pit cover “What Once Was” live', url: 'https://music.apple.com/us/album/what-once-was-live/1891200079?i=1891200092' }
+      extra: { id: 'peach-pit-cover', title: 'Hear the live Her’s cover', name: 'What Once Was (Live) · Peach Pit', url: 'https://music.apple.com/us/album/what-once-was-live/1891200079?i=1891200092' }
     },
     songs: [
       {

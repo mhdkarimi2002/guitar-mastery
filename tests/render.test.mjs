@@ -1,10 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { exercises, lessonKey, openReferenceStrings, pitchName, routine, tuning } from '../docs/bass.js';
 import { emptyState, writeRecord } from '../docs/state.js';
 import { stages, studyLessons, studyRoutine, studyTracks } from '../docs/study.js';
 import { readingBars, readingTimeline, staff } from '../docs/reading.js';
 import { songSets } from '../docs/songs.js';
+import { playerPhotos, previewUrl, songCover } from '../docs/media.js';
 
 test('course content fits the playable four-string groove grid', () => {
   assert.equal(exercises.length, 8);
@@ -62,11 +64,16 @@ test('each roadmap level has three songs and a player study tied to a recording'
   assert.equal(new Set(songSets.map(set => set.player.name)).size, 8);
   assert.equal(songSets[0].player.name, 'Audun Laading');
   for (const set of songSets) {
+    const photo = playerPhotos[set.level];
+    assert.ok(photo.alt && photo.by && URL.canParse(photo.source) && URL.canParse(photo.licenseUrl));
+    assert.ok(existsSync(new URL('../docs/' + photo.image, import.meta.url)), photo.image);
     assert.equal(set.songs.length, 3);
     assert.ok(set.songs.some(song => song.id === set.player.feature));
     assert.ok(set.player.listen && set.player.copy && URL.canParse(set.player.credit));
     for (const song of set.songs) {
       assert.equal(new URL(song.recording).hostname, 'music.apple.com');
+      assert.equal(new URL(previewUrl(song.recording)).hostname, 'embed.music.apple.com');
+      assert.ok(existsSync(new URL('../docs/' + songCover(song.id), import.meta.url)), song.id);
       assert.ok(song.section && song.listen && song.play && song.check);
     }
   }
@@ -140,10 +147,13 @@ test('studio renders its routes, switches bass mode and keeps legacy journal ent
       assert.ok(view('roadmap/' + lesson.id).includes(lesson.title));
       assert.ok(view('repertoire/' + lesson.id).includes(lesson.groove));
     }
-    assert.match(view('songs'), /Study Audun Laading/);
+    assert.match(view('songs'), /Audun<br>Laading/);
+    assert.match(view('songs'), /media\/players\/audun.webp/);
     for (const [index, set] of songSets.entries()) {
       const html = view('songs/' + (index + 1));
       assert.equal((html.match(/data-song-status=/g) || []).length, 3);
+      assert.equal((html.match(/class="song-cover"/g) || []).length, 3);
+      assert.doesNotMatch(html, /href="[^"]*(?:youtube|spotify)/i);
       assert.ok(html.includes(set.player.name));
       assert.ok(view('roadmap/' + set.level).includes('#songs/' + set.level));
     }
