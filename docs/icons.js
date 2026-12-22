@@ -1,5 +1,6 @@
 // Line icons share the same stroke width at sidebar and dashboard sizes.
 const paths={
+ songs:'M4 20a3 2 0 1 1 6 0 3 2 0 1 1-6 0ZM10 20V5l10-2v5l-10 2',
  start:'M4 20V4m1 1c5-4 9 4 15 0v9c-6 4-10-4-15 0',
  study:'M2 9l10-6 10 6-10 6-10-6Zm4 3v5c3 3 9 3 12 0v-5m4-3v7',
  theory:'M3 19V9m6 10V4m6 15v-7m6 7V6M2 20h20',

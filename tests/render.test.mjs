@@ -4,6 +4,7 @@ import { exercises, lessonKey, openReferenceStrings, pitchName, routine, tuning 
 import { emptyState, writeRecord } from '../docs/state.js';
 import { stages, studyLessons, studyRoutine, studyTracks } from '../docs/study.js';
 import { readingBars, readingTimeline, staff } from '../docs/reading.js';
+import { songSets } from '../docs/songs.js';
 
 test('course content fits the playable four-string groove grid', () => {
   assert.equal(exercises.length, 8);
@@ -52,6 +53,23 @@ test('reading examples fill the meter and ties play as one attack', () => {
     { beat: 3, midi: 50, length: 1 }
   ]);
   assert.doesNotMatch(staff([{ note: 'E2', length: 1 }], { quiz: true }), /E2/);
+});
+
+test('each roadmap level has three songs and a player study tied to a recording', () => {
+  assert.deepEqual(songSets.map(set => set.level), exercises.map(lesson => lesson.id));
+  const allSongs = songSets.flatMap(set => set.songs);
+  assert.equal(new Set(allSongs.map(song => song.id)).size, 24);
+  assert.equal(new Set(songSets.map(set => set.player.name)).size, 8);
+  assert.equal(songSets[0].player.name, 'Audun Laading');
+  for (const set of songSets) {
+    assert.equal(set.songs.length, 3);
+    assert.ok(set.songs.some(song => song.id === set.player.feature));
+    assert.ok(set.player.listen && set.player.copy && URL.canParse(set.player.credit));
+    for (const song of set.songs) {
+      assert.equal(new URL(song.recording).hostname, 'music.apple.com');
+      assert.ok(song.section && song.listen && song.play && song.check);
+    }
+  }
 });
 
 test('studio renders its routes, switches bass mode and keeps legacy journal entries', async () => {
@@ -122,6 +140,16 @@ test('studio renders its routes, switches bass mode and keeps legacy journal ent
       assert.ok(view('roadmap/' + lesson.id).includes(lesson.title));
       assert.ok(view('repertoire/' + lesson.id).includes(lesson.groove));
     }
+    assert.match(view('songs'), /Study Audun Laading/);
+    for (const [index, set] of songSets.entries()) {
+      const html = view('songs/' + (index + 1));
+      assert.equal((html.match(/data-song-status=/g) || []).length, 3);
+      assert.ok(html.includes(set.player.name));
+      assert.ok(view('roadmap/' + set.level).includes('#songs/' + set.level));
+    }
+    await events.change({ target: { id: '', value: 'learned', dataset: { songStatus: 'what-once-was' } } });
+    assert.match(view('songs/pulse'), /1\/3 sections learned/);
+    assert.equal(JSON.parse(stored).songs['bass-song-what-once-was'].value, 'learned');
     for (const track of studyTracks) {
       assert.ok(view('study').includes(track.title));
       assert.ok(view('study/' + track.id).includes(track.title));

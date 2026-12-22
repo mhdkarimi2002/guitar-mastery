@@ -1,13 +1,14 @@
-import { icon } from './icons.js?v=bass3';
-import { exercises, lessonKey, openReferenceStrings, patterns, pitchName, pitchNames, routine, tuning } from './bass.js?v=bass3';
-import { firstSessionSteps } from './start.js?v=bass3';
-import { stages, studyLessons, studyRoutine, studyTracks } from './study.js?v=bass3';
-import { readingBars, readingTimeline, staff, writtenNotes } from './reading.js?v=bass3';
-import { audioContext, midiFreq, note, toneAt, Metronome, GroovePlayer, micRecorder } from './audio.js?v=bass3';
+import { icon } from './icons.js?v=bass4';
+import { exercises, lessonKey, openReferenceStrings, patterns, pitchName, pitchNames, routine, tuning } from './bass.js?v=bass4';
+import { songSets } from './songs.js?v=bass4';
+import { firstSessionSteps } from './start.js?v=bass4';
+import { stages, studyLessons, studyRoutine, studyTracks } from './study.js?v=bass4';
+import { readingBars, readingTimeline, staff, writtenNotes } from './reading.js?v=bass4';
+import { audioContext, midiFreq, note, toneAt, Metronome, GroovePlayer, micRecorder } from './audio.js?v=bass4';
 import {
   STORAGE_KEY, emptyState, validateState, mergeStates, writeRecord, getRecord, localDate,
   scheduleReview, encryptState, decryptState, syncWithGitHub
-} from './state.js?v=bass3';
+} from './state.js?v=bass4';
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
@@ -30,13 +31,21 @@ try {
 }
 
 const routes = {
-  today: 'Today', start: 'Start here', roadmap: 'Roadmap', repertoire: 'Groove library', tools: 'Practice tools',
+  today: 'Today', start: 'Start here', roadmap: 'Roadmap', songs: 'Songs & bassists', repertoire: 'Groove library', tools: 'Practice tools',
   study: 'Study tracks', guide: 'Bass essentials', reviews: 'Review queue', journal: 'Practice journal', settings: 'Settings'
 };
 const toolTabs = { practice: 'Timer & metronome', fretboard: 'Fretboard', ear: 'Ear trainer', reading: 'Reading lab', record: 'Tuning & recording' };
 const recordKey = lesson => lesson.key ?? lessonKey(lesson);
 const lessonPath = lesson => lesson.path ?? 'roadmap/' + lesson.id;
 const lessonByKey = new Map([...exercises, ...studyLessons].map(lesson => [recordKey(lesson), lesson]));
+const songSetsByLevel = new Map(songSets.map(set => [set.level, set]));
+const songsById = new Map(songSets.flatMap(set => set.songs.map(song => [song.id, song])));
+const songStates = {
+  'not-started': 'Not started', practicing: 'Practicing', learned: 'Section learned', 'full-song': 'Full song learned'
+};
+const songKey = id => 'bass-song-' + id;
+const songStatus = song => value('songs', songKey(song.id), 'not-started');
+const songSectionLearned = song => ['learned', 'full-song'].includes(songStatus(song));
 const value = (collection, key, fallback) => getRecord(state, collection, key, fallback);
 const mode = () => value('settings', 'bass-instrument', 'nylon') === 'bass' ? 'bass' : 'nylon';
 const strings = () => tuning[mode()].strings;
@@ -58,6 +67,7 @@ const stepText = lesson => lesson.bassOnly && !available(lesson)
 let page = 'today';
 let startRoute;
 let selectedLesson = null;
+let selectedSongSet = null;
 let selectedTrack = null;
 let selectedStudy = null;
 let toolTab = 'practice';
@@ -175,7 +185,7 @@ function progressBar(count, total) {
 
 function navigation() {
   const groups = [
-    ['Practice', ['today', 'start', 'roadmap', 'repertoire', 'tools']],
+    ['Practice', ['today', 'start', 'roadmap', 'songs', 'repertoire', 'tools']],
     ['Learn', ['study', 'guide', 'reviews', 'journal', 'settings']]
   ];
   $('#nav').innerHTML = groups.map(([label, items]) =>
@@ -228,7 +238,8 @@ function renderToday() {
     <section class="card session-card">
       <div class="section-title"><div><h2>Today’s session</h2><p>${showStarter ? 'Your first notes' : lesson.title}</p></div><span class="pill">${icon('time')}${showStarter ? '10–15 min' : '15 min'}</span></div>
       <ol class="session-list">${sessionRows}</ol>
-      <div class="card-foot"><a href="#${showStarter ? 'start' : study ? lesson.tool : 'repertoire/' + lesson.id}">${showStarter ? firstSessionLabel() : study ? lesson.toolLabel : 'Play the practice groove'} ${icon('arrow')}</a></div>
+      <div class="card-foot row spread"><a href="#${showStarter ? 'start' : study ? lesson.tool : 'repertoire/' + lesson.id}">${showStarter ? firstSessionLabel() : study ? lesson.toolLabel : 'Play the practice groove'} ${icon('arrow')}</a>
+        ${showStarter ? '' : `<a href="#songs/${courseLesson.id}">Songs for this level ${icon('arrow')}</a>`}</div>
     </section>
     <div class="stack">
       <section class="card transfer">
@@ -346,6 +357,7 @@ function lessonCard(lesson) {
 function renderLesson(lesson) {
   const ready = available(lesson);
   const review = value('reviews', lessonKey(lesson), null);
+  const songSet = songSetsByLevel.get(lesson.id);
   return `<a class="back-link" href="#roadmap">← Bass roadmap</a>${pageHead(lesson.title, lesson.summary,
     button(ready ? 'Start session' : 'Practice the preview', 'start-session', 'data-id="' + lesson.id + '"', 'primary', 'play'))}
     ${lesson.id === exercises[0].id && needsFirstSession() ? `<p class="starter-reminder"><a href="#start">New to playing? Start here</a> for setup, tuning, and your first counted notes.</p>` : ''}
@@ -366,7 +378,12 @@ function renderLesson(lesson) {
         ${review ? `<a href="#reviews/all">Review scheduled for ${esc(dateLabel(review.due))}</a>` : ''}`)}
       ${card('Recall from memory', `<p>${lesson.recall}</p><details><summary>Show answer</summary><p>${lesson.answer}</p></details>
         ${button('Add to review queue', 'add-review', 'data-id="' + lesson.id + '"', 'secondary', 'reviews')}`)}
-    </div>`;
+    </div>
+    <section class="card section song-lesson-callout">
+      <div><h2>Songs for this level</h2><p>${songSet.songs.map(song => esc(song.title)).join(' · ')}</p>
+      <p>Study ${esc(songSet.player.name)} alongside the three assignments.</p></div>
+      ${link('Open songs & bassist study', 'songs/' + lesson.id, 'secondary', 'songs')}
+    </section>`;
 }
 
 function renderStudy() {
@@ -441,6 +458,99 @@ function renderStudyLesson(lesson) {
     </div>`;
 }
 
+function songListenLink(song, label = 'Listen on Apple Music') {
+  return `<a href="${esc(song.recording)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
+}
+
+function songSearchLink(song) {
+  const query = encodeURIComponent(song.artist + ' ' + song.title + ' bass lesson');
+  return `<a href="https://www.youtube.com/results?search_query=${query}" target="_blank" rel="noopener noreferrer">Search for a bass lesson ↗</a>`;
+}
+
+function renderSongs() {
+  if (selectedSongSet) return renderSongLevel(selectedSongSet);
+
+  const firstSet = songSets[0];
+  return pageHead('Songs & bassists', 'Three songs per level. Start with Her’s and Mac DeMarco, then explore jangle pop, dream pop, and neighboring indie styles.') +
+    `<section class="card song-feature">
+      <span class="step-icon">${icon('ear')}</span>
+      <div><p class="eyebrow">Start with Her’s</p><h2>Study Audun Laading</h2>
+      <p>Follow his bass in “What Once Was”. Hear how the bass and drum machine keep time while the guitar and voice move around them.</p></div>
+      ${link('Open Level 1 songs', 'songs/' + firstSet.level, 'primary', 'arrow')}
+    </section>
+    <div class="section-title section"><div><h2>Pick your level</h2><p>Learn the assigned section first. Then map the rest of the song and join the sections at a steady tempo.</p></div></div>
+    <div class="song-level-grid">${songSets.map((set, index) => {
+      const lesson = exercises[index];
+      const learned = set.songs.filter(songSectionLearned).length;
+      return `<a class="card song-level-card" href="#songs/${set.level}">
+        <div class="row spread"><span class="eyebrow">Level ${index + 1}</span><span class="pill">${learned}/3 sections learned</span></div>
+        <h3>${lesson.title}</h3>
+        <ul>${set.songs.map(song => `<li><strong>${esc(song.title)}</strong><span>${esc(song.artist)}</span></li>`).join('')}</ul>
+        <div class="row spread song-player-meta"><span>Study ${esc(set.player.name)}</span>${icon('arrow')}</div>
+      </a>`;
+    }).join('')}</div>`;
+}
+
+function renderSongLevel(set) {
+  const index = songSets.indexOf(set);
+  const lesson = exercises.find(item => item.id === set.level);
+  const player = set.player;
+  const featured = songsById.get(player.feature);
+  const learned = set.songs.filter(songSectionLearned).length;
+  return `<a class="back-link" href="#songs">← Songs &amp; bassists</a>` +
+    pageHead('Level ' + (index + 1) + ' · ' + lesson.title,
+      'Learn these three song sections and study how the bassist uses the same skill.',
+      link('Open roadmap lesson', 'roadmap/' + lesson.id)) +
+    `<nav class="tabs song-tabs" aria-label="Song levels">${songSets.map((item, i) =>
+      `<a href="#songs/${item.level}" ${item === set ? 'aria-current="page"' : ''}>Level ${i + 1}</a>`
+    ).join('')}</nav>
+    <div class="grid wide">
+      <section class="stack" aria-labelledby="songAssignments">
+        <div class="section-title song-section-head"><h2 id="songAssignments">Songs to learn</h2><span class="pill">${learned}/3 sections learned</span></div>
+        ${set.songs.map(song => renderSongAssignment(song)).join('')}
+      </section>
+      <aside class="stack">
+        <section class="card player-study">
+          <div class="row spread"><span class="step-icon">${icon('ear')}</span><span class="pill">Bassist study</span></div>
+          <div><h2>${esc(player.name)}</h2><p>${esc(player.artist)}</p></div>
+          <p>${esc(player.listen)}</p>
+          <h3>Try it on your instrument</h3><p>${esc(player.copy)}</p>
+          <div class="stack player-links">
+            ${songListenLink(featured, 'Listen to “' + featured.title + '”')}
+            ${player.extra ? `<a href="${esc(player.extra.url)}" target="_blank" rel="noopener noreferrer">${esc(player.extra.title)} ↗</a>` : ''}
+            <a href="${esc(player.credit)}" target="_blank" rel="noopener noreferrer">Player credits ↗</a>
+          </div>
+        </section>
+        ${card(mode() === 'nylon' ? 'Play these on nylon' : 'Play these on bass', `<p>${
+          mode() === 'nylon'
+            ? 'Use the four thickest strings, E–A–D–G. If a recorded note is below your range, try it an octave up. Keep the same rhythm and the same note name.'
+            : 'Start with a clean sound so you can hear note lengths and string noise. Follow the assigned section and build up to the recording’s tempo.'
+        }</p><a href="#repertoire/${lesson.id}">Practice this level’s groove ${icon('arrow')}</a>`)}
+        ${songSets[index + 1] ? link('Level ' + (index + 2) + ' songs', 'songs/' + songSets[index + 1].level, 'secondary', 'arrow') : ''}
+      </aside>
+    </div>`;
+}
+
+function renderSongAssignment(song) {
+  const status = songStatus(song);
+  return `<article class="card song-assignment">
+    <div class="section-title"><div><h3>${esc(song.title)}</h3><p>${esc(song.artist)} · ${esc(song.style)}</p></div><span class="pill">${esc(song.focus)}</span></div>
+    <dl class="song-practice">
+      <div><dt>Section</dt><dd>${esc(song.section)}</dd></div>
+      <div><dt>Listen</dt><dd>${esc(song.listen)}</dd></div>
+      <div><dt>Play</dt><dd>${esc(song.play)}</dd></div>
+      <div><dt>Checkpoint</dt><dd>${esc(song.check)}</dd></div>
+    </dl>
+    <div class="row song-resources">${songListenLink(song)}${songSearchLink(song)}</div>
+    <div class="field song-status">
+      <label for="song-status-${song.id}">Progress for ${esc(song.title)}</label>
+      <select id="song-status-${song.id}" data-song-status="${song.id}">${Object.entries(songStates).map(([id, label]) =>
+        `<option value="${id}" ${id === status ? 'selected' : ''}>${label}</option>`
+      ).join('')}</select>
+    </div>
+  </article>`;
+}
+
 function selectGroove(lesson) {
   stopGroove();
   activeGroove = lesson;
@@ -462,7 +572,8 @@ function renderGrooves() {
         <span>${count}</span><b title="${description}" aria-label="${description}">${label}</b><small>${position}</small></div>`;
     }).join('')}</div></div>`).join('')}</div>
     <p class="hint">A0 means open A. A3 means fret 3 on A. The dash holds the previous note and the dot marks silence.</p>` : '';
-  return pageHead('Groove library', 'Hear a model bass line, then switch to drums only and play the part yourself.') +
+  return pageHead('Groove library', 'Hear a model bass line, then switch to drums only and play the part yourself.',
+    link('Songs for this level', 'songs/' + lesson.id, 'secondary', 'songs')) +
     `<div class="grid wide">
     <section class="card"><div class="section-title"><div><h2>${lesson.groove}</h2><p>${lesson.focus} · 4/4</p></div><a href="#roadmap/${lesson.id}">Open lesson ${icon('arrow')}</a></div>
     <label class="field tempo-field">Tempo <output id="grooveTempoValue">${grooveBpm} BPM</output>
@@ -860,6 +971,7 @@ const views = {
   start: renderFirstSession,
   roadmap: renderRoadmap,
   study: renderStudy,
+  songs: renderSongs,
   repertoire: renderGrooves,
   tools: renderTools,
   guide: renderGuide,
@@ -891,6 +1003,7 @@ function route() {
   page = destination === 'chordbook' ? 'tools' : Object.hasOwn(routes, destination) ? destination : 'today';
   const lesson = exercises.find(item => item.id === sub) || exercises[Number(sub) - 1];
   selectedLesson = page === 'roadmap' ? lesson : null;
+  selectedSongSet = page === 'songs' ? songSetsByLevel.get(sub) || songSets[Number(sub) - 1] : null;
   selectedTrack = page === 'study' ? studyTracks.find(track => track.id === sub) : null;
   selectedStudy = selectedTrack?.lessons.find(item => item.id === unit);
   if (page === 'reviews') reviewAll = sub === 'all';
@@ -1187,6 +1300,12 @@ document.addEventListener('input', ({ target }) => {
 document.addEventListener('change', async ({ target }) => {
   const id = target.dataset.lessonCheck;
   const studyKey = target.dataset.studyCheck;
+  const songId = target.dataset.songStatus;
+  if (songsById.has(songId) && Object.hasOwn(songStates, target.value)) {
+    save('songs', songKey(songId), target.value);
+    render();
+    $(`[data-song-status="${songId}"]`)?.focus({ preventScroll: true });
+  }
   if (id || studyKey) {
     const lesson = studyKey ? lessonByKey.get(studyKey) : exercises.find(item => item.id === id);
     if (!lesson || !available(lesson)) return;

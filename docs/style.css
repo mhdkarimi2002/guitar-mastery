@@ -345,3 +345,41 @@ dialog > * + * { margin-top: 12px; }
   .starter-main { grid-column: 1; }
   .starter-nav { grid-row: 2; }
 }
+
+.song-feature, .song-lesson-callout { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.song-feature { background: var(--soft); }
+.song-feature > div, .song-lesson-callout > div { flex: 1 1 215px; }
+.song-feature > * + *, .song-lesson-callout > * + * { margin-top: 0; }
+.song-feature h2, .song-lesson-callout p { margin-top: 4px; }
+.song-feature h2 + p { margin-top: 5px; }
+.song-feature .eyebrow { color: var(--accent); font-size: .72rem; }
+.song-feature > .step-icon { background: var(--surface); }
+.song-level-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+.song-level-card { display: flex; flex-direction: column; color: var(--ink); text-decoration: none; }
+.song-level-card:hover { border-color: var(--accent); }
+.song-level-card h3, .song-assignment h3 { font-size: 1.16rem; letter-spacing: -.025em; }
+.song-level-card .eyebrow, .song-player-meta { color: var(--accent); }
+.song-level-card ul { margin: 11px 0; padding: 0; list-style: none; }
+.song-level-card li { display: grid; grid-template-columns: 1fr; gap: 1px; padding: 6px 0; border-top: 1px solid var(--line); font-size: .82rem; overflow-wrap: anywhere; }
+.song-level-card li > span { color: var(--muted); font-size: .73rem; }
+.song-player-meta { margin-top: auto; font-size: .78rem; font-weight: 680; }
+.song-player-meta svg { width: 15px; height: 15px; }
+.song-section-head { padding: 0 2px; align-items: center; }
+.song-assignment > .section-title { flex-wrap: wrap; }
+.song-practice { display: grid; gap: 0; margin-bottom: 0; }
+.song-practice > div { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 9px; padding: 8px 0; border-top: 1px solid var(--line); font-size: .87rem; }
+.song-practice dt { font-weight: 690; }
+.song-practice dd { margin: 0; color: var(--muted); }
+.song-status { max-width: 290px; }
+.song-resources { gap: 10px 15px; }
+.player-study { background: var(--soft); }
+.player-study .step-icon { background: var(--surface); }
+.player-study h2 + p { margin-top: 3px; }
+.player-study .player-links { gap: 5px; }
+@media (max-width: 1030px) {
+  .song-level-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 475px) {
+  .song-level-grid { grid-template-columns: minmax(0, 1fr); }
+  .song-practice > div { grid-template-columns: 1fr; gap: 2px; }
+}
