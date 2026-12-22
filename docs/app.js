@@ -1,15 +1,15 @@
-import { icon } from './icons.js?v=bass6';
-import { exercises, lessonKey, openReferenceStrings, patterns, pitchName, pitchNames, routine, tuning } from './bass.js?v=bass6';
-import { playerPhotos, songCover, previewUrl } from './media.js?v=bass6';
-import { songSets } from './songs.js?v=bass6';
-import { firstSessionSteps } from './start.js?v=bass6';
-import { stages, studyLessons, studyRoutine, studyTracks } from './study.js?v=bass6';
-import { readingBars, readingTimeline, staff, writtenNotes } from './reading.js?v=bass6';
-import { audioContext, midiFreq, note, toneAt, Metronome, GroovePlayer, micRecorder } from './audio.js?v=bass6';
+import { icon } from './icons.js?v=bass7';
+import { exercises, lessonKey, openReferenceStrings, patterns, pitchName, pitchNames, routine, tuning } from './bass.js?v=bass7';
+import { playerPhotos, songCover, previewUrl } from './media.js?v=bass7';
+import { songSets } from './songs.js?v=bass7';
+import { firstSessionSteps } from './start.js?v=bass7';
+import { stages, studyLessons, studyRoutine, studyTracks } from './study.js?v=bass7';
+import { readingBars, readingTimeline, staff, writtenNotes } from './reading.js?v=bass7';
+import { audioContext, midiFreq, note, toneAt, Metronome, GroovePlayer, micRecorder } from './audio.js?v=bass7';
 import {
   STORAGE_KEY, emptyState, validateState, mergeStates, writeRecord, getRecord, localDate,
   scheduleReview, encryptState, decryptState, syncWithGitHub
-} from './state.js?v=bass6';
+} from './state.js?v=bass7';
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
@@ -204,11 +204,16 @@ function navigation() {
   $('#instrument').value = mode();
 }
 
+function nextStudyLesson() {
+  if (exercises.filter(available).some(lesson => !done(lesson))) return null;
+  return stages.flatMap((_, i) => studyTracks.map(track => track.lessons[i])).find(lesson => !done(lesson));
+}
+
 function renderToday() {
   const showStarter = needsFirstSession();
   const courseLesson = current();
   const basicsComplete = exercises.filter(available).every(done);
-  const study = basicsComplete ? stages.flatMap((_, i) => studyTracks.map(track => track.lessons[i])).find(lesson => !done(lesson)) : null;
+  const study = nextStudyLesson();
   const lesson = study || courseLesson;
   const index = exercises.indexOf(courseLesson);
   const completed = exercises.filter(done).length;
@@ -245,8 +250,10 @@ function renderToday() {
     <section class="card session-card">
       <div class="section-title"><div><h2>Today’s session</h2><p>${showStarter ? 'Your first notes' : lesson.title}</p></div><span class="pill">${icon('time')}${showStarter ? '10–15 min' : '15 min'}</span></div>
       <ol class="session-list">${sessionRows}</ol>
-      <div class="card-foot row spread"><a href="#${showStarter ? 'start' : study ? lesson.tool : 'repertoire/' + lesson.id}">${showStarter ? firstSessionLabel() : study ? lesson.toolLabel : 'Play the practice groove'} ${icon('arrow')}</a>
-        ${showStarter ? '' : `<a href="#songs/${courseLesson.id}">Songs for this level ${icon('arrow')}</a>`}</div>
+      <div class="card-foot row spread">${showStarter ? link(firstSessionLabel(), 'start') :
+        study ? practiceButton(study.toolLabel, study.tool.startsWith('repertoire/') ? 'practice-groove' :
+          study.tool === 'tools/practice' ? 'practice-timer' : 'practice-tool') : playLessonGrooveButton('Play the practice groove')}
+        ${showStarter ? '' : practiceButton('Songs for this level', 'practice-songs', 'secondary', 'songs')}</div>
     </section>
     <div class="stack">
       <section class="card transfer">
@@ -254,13 +261,19 @@ function renderToday() {
         <h2>${mode() === 'nylon' ? 'From nylon to bass' : 'Practice on bass'}</h2>
         <div class="string-chips" aria-label="Strings from low to high">${['E', 'A', 'D', 'G'].map(name => `<span>${name}</span>`).join('')}</div>
         <p>${mode() === 'nylon' ? 'Same notes and frets on the four low strings. A bass sounds one octave lower.' : courseLesson.bass}</p>
-        <a href="#tools/fretboard">Explore the fretboard ${icon('arrow')}</a>
+        ${practiceButton('Explore the fretboard', study?.tool === 'tools/fretboard' ? 'practice-tool' : 'practice-fretboard', 'secondary', 'fretboard')}
       </section>
       <section class="card progress-card"><div class="section-title"><h2>Your progress</h2><span>${completed}/${exercises.length} lessons</span></div>
         ${progressBar(completed, exercises.length)}
         <div class="small-stats"><span>${icon('time')}${minutes(practiced)} today</span><a href="#reviews">${icon('reviews')}${dueReviews().length} due</a></div>
       </section>
     </div>
+  </div>
+  <div class="stack section practice-panels">
+    ${showStarter ? '' : lessonTimerPanel(lesson)}
+    ${showStarter ? '' : study ? studyToolPanel(lesson) : lessonGroovePanel()}
+    ${study?.tool === 'tools/fretboard' ? '' : practicePanel('practice-fretboard', 'Fretboard explorer', renderFretboard())}
+    ${showStarter ? '' : lessonSongPanel(songSetsByLevel.get(courseLesson.id))}
   </div>
   <section class="section today-study">
     <div class="section-title"><div><h2>Study without a bass</h2><p>Build musicianship alongside your playing. All five tracks work on nylon or with the browser tools.</p></div>
@@ -418,7 +431,7 @@ function renderLesson(lesson) {
         <h1>${lesson.title}</h1><p>${lesson.summary}</p>
         <div class="row roadmap-actions">
           ${button(ready ? 'Start session' : 'Practice the preview', 'start-session', 'data-id="' + lesson.id + '"', 'primary', 'play')}
-          <a class="roadmap-hero-link" href="#repertoire/${lesson.id}">Play the groove ${icon('arrow')}</a>
+          ${playLessonGrooveButton('Play the groove')}
         </div>
       </div>
     </section>
@@ -431,8 +444,9 @@ function renderLesson(lesson) {
             <span class="roadmap-step-marker" aria-hidden="true">${icon(step.icon)}</span>
             <div><h3>${step.title}</h3><p>${steps[i]}</p></div><span class="duration">${step.minutes} min</span>
           </li>`).join('')}</ol>
-          <div class="card-foot"><a href="#repertoire/${lesson.id}">Open ${lesson.groove} ${icon('arrow')}</a></div>
         </section>
+        ${lessonTimerPanel(lesson)}
+        ${lessonGroovePanel()}
         <section class="card roadmap-checkpoint">
           <div class="section-title"><h2>Performance checkpoint</h2><span class="step-icon">${icon('check')}</span></div>
           <p>${lesson.checkpoint}</p>
@@ -448,7 +462,7 @@ function renderLesson(lesson) {
           <h2>Songs for this level</h2>
           <ul>${songSet.songs.map(song => `<li>${coverImage(song, 39)}<div><strong>${esc(song.title)}</strong><small>${esc(song.artist)}</small></div></li>`).join('')}</ul>
           <p>Study ${esc(songSet.player.name)}</p>
-          ${link('Open songs & bassist study', 'songs/' + lesson.id, 'secondary', 'songs')}
+          ${practiceButton('Open songs & bassist study', 'practice-songs', 'secondary', 'songs')}
         </section>
         <section class="card roadmap-notes">
           <h2>Why it works</h2><p>${lesson.theory}</p>
@@ -458,6 +472,7 @@ function renderLesson(lesson) {
         </section>
       </aside>
     </div>
+    <div class="section">${lessonSongPanel(songSet)}</div>
     <nav class="roadmap-lesson-footer" aria-label="Continue the roadmap">
       ${index ? link('Previous level', 'roadmap/' + exercises[index - 1].id) : link('All levels', 'roadmap')}
       ${index + 1 < exercises.length ? link('Next · ' + exercises[index + 1].title, 'roadmap/' + exercises[index + 1].id, 'secondary', 'arrow')
@@ -519,11 +534,12 @@ function renderStudyLesson(lesson) {
 
   return `<a class="back-link" href="#study/${track.id}">← ${track.title}</a>` +
     pageHead(lesson.title, stage.weeks + ' · ' + stage.title,
-      button('Open 15-min session', 'start-study', 'data-key="' + lesson.key + '"', 'primary', 'play')) +
+      button('Start 15-min session', 'start-study', 'data-key="' + lesson.key + '"', 'primary', 'play')) +
     `<div class="grid wide">
       ${card('Practice steps', `<ol class="session-list">${studyRoutine.map((block, i) =>
         `<li class="session-row"><span class="step-icon">${icon(block.icon)}</span><div><h3>${block.title}</h3><p>${lesson.steps[i]}</p></div><span class="duration">${block.minutes} min</span></li>`
-      ).join('')}</ol><div class="card-foot"><a href="#${lesson.tool}">${lesson.toolLabel} ${icon('arrow')}</a></div>`)}
+      ).join('')}</ol><div class="card-foot">${practiceButton(lesson.toolLabel,
+        lesson.tool.startsWith('repertoire/') ? 'practice-groove' : lesson.tool === 'tools/practice' ? 'practice-timer' : 'practice-tool')}</div>`)}
       <div class="stack">
         ${card('Checkpoint', `<p>${lesson.pass}</p>
           <label class="checkpoint"><input type="checkbox" data-study-check="${lesson.key}" ${done(lesson) ? 'checked' : ''}> I can do this from memory</label>`)}
@@ -532,6 +548,7 @@ function renderStudyLesson(lesson) {
             button('Add to review queue', 'add-study-review', 'data-key="' + lesson.key + '"', 'secondary', 'reviews')}`)}
       </div>
     </div>
+    <div class="stack section practice-panels">${lessonTimerPanel(lesson)}${studyToolPanel(lesson)}</div>
     <div class="row spread section">${link('All ' + track.title.toLowerCase() + ' lessons', 'study/' + track.id)}
       ${next ? link('Next lesson · ' + next.title, next.path, 'secondary', 'arrow') : link('Back to study plan', 'study', 'secondary', 'arrow')}
     </div>`;
@@ -582,27 +599,11 @@ function renderSongs() {
     }).join('')}</div>`;
 }
 
-function renderSongLevel(set) {
-  const index = songSets.indexOf(set);
-  const lesson = exercises.find(item => item.id === set.level);
+function renderPlayerStudy(set) {
   const player = set.player;
   const photo = playerPhotos[set.level];
   const featured = songsById.get(player.feature);
-  const learned = set.songs.filter(songSectionLearned).length;
-  return `<a class="back-link" href="#songs">← Songs &amp; bassists</a>` +
-    pageHead('Level ' + (index + 1) + ' · ' + lesson.title,
-      'Listen to the songs, practice the assigned sections, and hear how your bassist uses the same skill.',
-      link('Open roadmap lesson', 'roadmap/' + lesson.id)) +
-    `<nav class="tabs song-tabs" aria-label="Song levels">${songSets.map((item, i) =>
-      `<a href="#songs/${item.level}" ${item === set ? 'aria-current="page"' : ''}>Level ${i + 1}</a>`
-    ).join('')}</nav>
-    <div class="collection-level">
-      <section class="stack collection-tracks" aria-labelledby="songAssignments">
-        <div class="section-title song-section-head"><h2 id="songAssignments">Songs to learn</h2><span id="songLevelProgress" class="pill">${learned}/3 sections learned</span></div>
-        ${set.songs.map((song, i) => renderSongAssignment(song, i === 0)).join('')}
-      </section>
-      <aside class="stack collection-sidebar">
-        <section class="card player-study">
+  return `<section class="card player-study">
           <figure class="player-portrait">
             <img src="${photo.image}" width="760" height="550" alt="${esc(photo.alt)}">
             <figcaption class="player-portrait-label">
@@ -617,15 +618,35 @@ function renderSongLevel(set) {
             ${player.extra ? `<div>${previewButton(player.extra.id, player.extra.title, 'secondary')}</div>` : ''}
             <a class="player-credit-link" href="${esc(player.credit)}" target="_blank" rel="noopener noreferrer">Player credits ↗</a>
           </div>
-        </section>
+        </section>`;
+}
+
+function renderSongLevel(set) {
+  const index = songSets.indexOf(set);
+  const lesson = exercises.find(item => item.id === set.level);
+  const learned = set.songs.filter(songSectionLearned).length;
+  return `<a class="back-link" href="#songs">← Songs &amp; bassists</a>` +
+    pageHead('Level ' + (index + 1) + ' · ' + lesson.title,
+      'Listen to the songs, practice the assigned sections, and hear how your bassist uses the same skill.',
+      link('Open roadmap lesson', 'roadmap/' + lesson.id)) +
+    `<nav class="tabs song-tabs" aria-label="Song levels">${songSets.map((item, i) =>
+      `<a href="#songs/${item.level}" ${item === set ? 'aria-current="page"' : ''}>Level ${i + 1}</a>`
+    ).join('')}</nav>
+    <div class="collection-level">
+      <section class="stack collection-tracks" aria-labelledby="songAssignments">
+        <div class="section-title song-section-head"><h2 id="songAssignments">Songs to learn</h2><span id="songLevelProgress" class="pill">${learned}/3 sections learned</span></div>
+        ${set.songs.map((song, i) => renderSongAssignment(song, i === 0)).join('')}
+      </section>
+      <aside class="stack collection-sidebar">
+        ${renderPlayerStudy(set)}
         ${card(mode() === 'nylon' ? 'Play these on nylon' : 'Play these on bass', `<p>${
           mode() === 'nylon'
             ? 'Use the four thickest strings, E–A–D–G. If a recorded note is below your range, try it an octave up. Keep the same rhythm and the same note name.'
             : 'Start with a clean sound so you can hear note lengths and string noise. Follow the assigned section and build up to the recording’s tempo.'
-        }</p><a href="#repertoire/${lesson.id}">Practice this level’s groove ${icon('arrow')}</a>`)}
+        }</p>${playLessonGrooveButton('Practice this level’s groove')}`)}
         ${songSets[index + 1] ? link('Level ' + (index + 2) + ' songs', 'songs/' + songSets[index + 1].level, 'secondary', 'arrow') : ''}
       </aside>
-    </div>`;
+    </div><div class="section">${lessonGroovePanel()}</div>`;
 }
 
 function renderSongAssignment(song, expanded) {
@@ -636,7 +657,7 @@ function renderSongAssignment(song, expanded) {
       <div class="track-header-copy"><p class="eyebrow">${esc(song.style)}</p><h3>${esc(song.title)}</h3><p>${esc(song.artist)}</p>
       ${previewButton(song.id, 'Listen here')}</div>
     </header>
-    <details class="track-practice" ${expanded ? 'open' : ''}>
+    <details id="song-assignment-${song.id}" class="track-practice" ${expanded ? 'open' : ''}>
       <summary>Practice assignment <span>${esc(song.focus)}</span></summary>
       <dl class="song-practice">
         <div><dt>Section</dt><dd>${esc(song.section)}</dd></div>
@@ -676,6 +697,11 @@ function openSongPreview(id, trigger) {
   }
   previewTrigger = trigger;
   panel.hidden = false;
+  if (groovePlaying || metro.running) {
+    stopGroove();
+    metro.stop();
+    render();
+  }
   $('#songPlayerTitle').focus({ preventScroll: true });
 }
 
@@ -699,7 +725,7 @@ function selectGroove(lesson) {
   revealGrid = lesson.id !== 'ear';
 }
 
-function renderGrooves() {
+function renderGrooveCard(showLessonLink = true) {
   const lesson = activeGroove;
   const counts = ['1', '&', '2', '&', '3', '&', '4', '&'];
   const barGrid = revealGrid ? `<div class="groove-grid">${lesson.bars.map(({ chord, hits }, i) => `<div class="groove-bar">
@@ -713,16 +739,21 @@ function renderGrooves() {
         <span>${count}</span><b title="${description}" aria-label="${description}">${label}</b><small>${position}</small></div>`;
     }).join('')}</div></div>`).join('')}</div>
     <p class="hint">A0 means open A. A3 means fret 3 on A. The dash holds the previous note and the dot marks silence.</p>` : '';
-  return pageHead('Groove library', 'Hear a model bass line, then switch to drums only and play the part yourself.',
-    link('Songs for this level', 'songs/' + lesson.id, 'secondary', 'songs')) +
-    `<div class="grid wide">
-    <section class="card"><div class="section-title"><div><h2>${lesson.groove}</h2><p>${lesson.focus} · 4/4</p></div><a href="#roadmap/${lesson.id}">Open lesson ${icon('arrow')}</a></div>
+  return `<section class="card"><div class="section-title"><div><h2>${lesson.groove}</h2><p>${lesson.focus} · 4/4</p></div>${showLessonLink ? `<a href="#roadmap/${lesson.id}">Open lesson ${icon('arrow')}</a>` : ''}</div>
     <label class="field tempo-field">Tempo <output id="grooveTempoValue">${grooveBpm} BPM</output>
       <input id="grooveTempo" type="range" min="40" max="120" value="${grooveBpm}"></label>
     <div class="row groove-actions">${button(groovePlaying === 'demo' ? 'Stop demo' : 'Hear bass & drums', 'groove-demo', 'id="grooveDemo"', 'primary', groovePlaying === 'demo' ? 'stop' : 'play')}
-      ${button(groovePlaying === 'drums' ? 'Stop drums' : 'Drums only', 'groove-drums', 'id="grooveDrums"', 'secondary', groovePlaying === 'drums' ? 'stop' : 'play')}${button(revealGrid ? 'Hide note grid' : 'Reveal note grid', 'toggle-grid', 'aria-expanded="' + revealGrid + '"', 'text')}</div>
-    ${barGrid}</section>
-    <section class="card"><h2>Practice grooves</h2><div class="groove-list">${exercises.map(item => `<a href="#repertoire/${item.id}" ${item === lesson ? 'aria-current="true"' : ''}><span>${item.groove}</span><small>${item.bpm} BPM</small></a>`).join('')}</div></section></div>`;
+      ${button(groovePlaying === 'drums' ? 'Stop drums' : 'Drums only', 'groove-drums', 'id="grooveDrums"', 'secondary', groovePlaying === 'drums' ? 'stop' : 'play')}${button(revealGrid ? 'Hide note grid' : 'Reveal note grid', 'toggle-grid', 'id="grooveGridToggle" aria-expanded="' + revealGrid + '"', 'text')}</div>
+    ${barGrid}</section>`;
+}
+
+function renderGrooves() {
+  const lesson = activeGroove;
+  return pageHead('Groove library', 'Hear a model bass line, then switch to drums only and play the part yourself.',
+    practiceButton('Songs for this level', 'practice-songs', 'secondary', 'songs')) +
+    `<div class="grid wide">
+    ${renderGrooveCard()}
+    <section class="card"><h2>Practice grooves</h2><div class="groove-list">${exercises.map(item => `<a href="#repertoire/${item.id}" ${item === lesson ? 'aria-current="true"' : ''}><span>${item.groove}</span><small>${item.bpm} BPM</small></a>`).join('')}</div></section></div><div class="section">${lessonSongPanel(songSetsByLevel.get(lesson.id))}</div>`;
 }
 
 const metroControl = { metroBeats: 'beats', metroSub: 'sub', metroGap: 'gapBars' };
@@ -830,25 +861,32 @@ function newReadingPitch() {
   return { note, midi, answer: '' };
 }
 
+const toolViews = { practice: renderRhythm, fretboard: renderFretboard, ear: renderEar, reading: renderReading, record: renderRecording };
+
 function renderTools() {
-  const pages = { practice: renderRhythm, fretboard: renderFretboard, ear: renderEar, reading: renderReading, record: renderRecording };
   return pageHead('Practice tools', 'Keep time, find your notes and listen back to your playing.') +
     `<nav class="tabs" aria-label="Practice tools">${Object.entries(toolTabs).map(([id, label]) =>
       `<a href="#tools/${id}" ${toolTab === id ? 'aria-current="page"' : ''}>${label}</a>`
-    ).join('')}</nav>` + pages[toolTab]();
+    ).join('')}</nav>` + toolViews[toolTab]();
 }
 
 function renderRhythm() {
   if (!timer) setTimer();
-  return `<div class="grid two">
-    <section class="card tool-card">
+  return `<div class="grid two">${renderTimerCard()}${renderMetronomeCard()}</div>`;
+}
+
+function renderTimerCard() {
+  return `<section class="card tool-card">
       <div class="section-title"><div><h2>Practice timer</h2><p>${timer.lesson.title}</p></div><span class="step-icon">${icon('time')}</span></div>
       <div class="row">${[0, 10, 25].map(n => button(n ? n + ' min focus' : '15 min guided', 'timer-preset', 'data-minutes="' + n + '" aria-pressed="' + (n === timer.focusMinutes) + '"')).join('')}</div>
       <div class="clock" id="timerValue"></div><div class="timer-detail"><h3 id="timerHeading"></h3><span id="timerStep"></span></div>
       <p id="timerCue"></p><div class="row">${button('Start', 'timer-toggle', 'id="timerToggle"', 'primary')}${button('Next block', 'timer-next', 'id="timerNext"')}${button('Reset', 'timer-reset')}</div>
       ${button('Log this session', 'timer-log', '', 'text', 'journal')}
-    </section>
-    <section class="card tool-card">
+    </section>`;
+}
+
+function renderMetronomeCard() {
+  return `<section class="card tool-card">
       <div class="section-title"><div><h2>Metronome</h2><p>Choose a tempo you can sustain comfortably.</p></div><span class="step-icon">${icon('tools')}</span></div>
       <div class="clock"><output id="metroBpmValue">${metro.bpm}</output><small>BPM</small></div>
       <input id="metroBpm" aria-label="Metronome tempo" type="range" min="35" max="200" value="${metro.bpm}">
@@ -863,8 +901,7 @@ function renderRhythm() {
         `<option value="${n}" ${metro.gapBars === n ? 'selected' : ''}>${text}</option>`).join('')}</select></label>
       ${metro.gapBars ? '<p class="hint">Keep counting through the silent bars and compare your beat 1 when the click comes back.</p>' : ''}
       <div id="beatDots" class="beat-dots" aria-hidden="true">${Array.from({ length: metro.beats }, () => '<i class="beat-dot"></i>').join('')}</div>
-      ${button(metro.running ? 'Stop metronome' : 'Start metronome', 'metro-toggle', '', 'primary', metro.running ? 'stop' : 'play')}
-    </section></div>`;
+      ${button(metro.running ? 'Stop metronome' : 'Start metronome', 'metro-toggle', 'id="metroToggle"', 'primary', metro.running ? 'stop' : 'play')}</section>`;
 }
 
 function renderFretboard() {
@@ -905,15 +942,15 @@ function renderEar() {
         button(entry.title, 'ear-mode', 'data-mode="' + id + '" aria-pressed="' + (id === earMode) + '"')
       ).join('')}</div>
       <p>${earModes[earMode].question}</p>
-      <div class="row">${button('Play the notes', 'ear-play', '', 'primary', 'play')}${button('New question', 'ear-new')}</div>
+      <div class="row">${button('Play the notes', 'ear-play', 'id="earPlay"', 'primary', 'play')}${button('New question', 'ear-new')}</div>
       <div class="row">${earQuestion.options.map(([name], i) => button(name, 'ear-answer', 'data-option="' + i + '"' +
         (!earQuestion.heard || earQuestion.answer ? ' disabled' : '')
       )).join('')}</div><p class="feedback" aria-live="polite">${earQuestion.answer || 'Listen once before answering.'}</p>
       <details><summary>Hear examples</summary><div class="row">${earQuestion.options.map(([name], index) =>
         button(name, 'ear-example', 'data-option="' + index + '"')
       ).join('')}</div></details>`)}
-    ${card('Listening progress', `<p class="stat">${correct} <small>of ${attempts.length} correct</small></p><p>Try finding both pitches on the fretboard. Say the interval or direction before checking it.</p><a href="#tools/fretboard">Open the fretboard ${icon('arrow')}</a>`)}
-    </div>`;
+    ${card('Listening progress', `<p class="stat">${correct} <small>of ${attempts.length} correct</small></p><p>Try finding both pitches on the fretboard. Say the interval or direction before checking it.</p>${practiceButton('Open the fretboard', 'practice-fretboard', 'secondary', 'fretboard')}`)}
+    </div>${page === 'today' ? '' : `<div class="section">${practicePanel('practice-fretboard', 'Fretboard explorer', renderFretboard())}</div>`}`;
 }
 
 function renderReading() {
@@ -959,7 +996,7 @@ function renderRecording() {
       ${nylon ? '' : button('Hear octave above low E', 'tone', 'data-midi="40"')}`)}
     ${card('Record a practice take', `<p>Play four bars, then listen for one fix. Start with timing, even volume or clean silence.</p>
       ${button(recording ? 'Stop recording' : recordingPending ? 'Waiting for microphone…' : 'Record practice', 'record',
-        recordingPending ? 'disabled' : '', 'primary', recording ? 'stop' : 'play')}
+        'id="recordControl"' + (recordingPending ? ' disabled' : ''), 'primary', recording ? 'stop' : 'play')}
       ${recording ? '<p class="feedback" role="status">Recording in progress</p>' : ''}
       ${recordUrl ? `<audio controls src="${recordUrl}"></audio>${button('Download recording', 'record-save', '', 'secondary')}` : ''}
       <p class="hint">Recordings stay in this tab. Download the take before closing the page.</p>`)}
@@ -1121,11 +1158,83 @@ const views = {
   settings: renderSettings
 };
 
-function render() {
+function practiceButton(label, panel, kind = 'secondary', symbol = '') {
+  return button(label, 'open-practice-panel', 'data-panel="' + panel + '" aria-controls="' + panel + '"', kind, symbol);
+}
+
+function playLessonGrooveButton(label) {
+  return button(label, 'open-lesson-groove', 'aria-controls="practice-groove"', 'secondary', 'play');
+}
+
+function practicePanel(id, title, content, expanded = false) {
+  return `<details class="practice-panel" id="${id}" ${expanded ? 'open' : ''}>
+    <summary id="${id}-heading">${title}</summary><div class="practice-panel-body">${content}</div>
+  </details>`;
+}
+
+function lessonTimerPanel(lesson) {
+  const timerControls = timer?.lesson === lesson ? renderTimerCard() : card('Practice timer', `
+    <p>Start the guided blocks when you are ready.</p>
+    ${button('Start timer', lesson.track ? 'start-study' : 'start-session',
+      lesson.track ? 'data-key="' + lesson.key + '"' : 'data-id="' + lesson.id + '"', 'primary', 'play')}`);
+  return practicePanel('practice-timer', 'Timer & metronome', `<div class="grid two">${timerControls}${renderMetronomeCard()}</div>`,
+    timer?.lesson === lesson && timer.end > 0);
+}
+
+function lessonGroovePanel() {
+  return practicePanel('practice-groove', activeGroove.groove, renderGrooveCard(false));
+}
+
+function lessonSongPanel(set) {
+  return practicePanel('practice-songs', 'Songs & bassist study', `<div class="collection-level">
+    <section class="stack" aria-label="Songs to learn">
+      ${set.songs.map((song, i) => renderSongAssignment(song, i === 0)).join('')}
+    </section>
+    ${renderPlayerStudy(set)}
+  </div>`);
+}
+
+function studyToolPanel(lesson) {
+  if (lesson.tool.startsWith('repertoire/')) return lessonGroovePanel();
+  const tool = lesson.tool.split('/')[1];
+  return tool === 'practice' ? '' : practicePanel('practice-tool', toolTabs[tool], toolViews[tool]());
+}
+
+function revealPracticePanel(id) {
+  const panel = $('#' + id);
+  if (!panel) return;
+  panel.open = true;
+  panel.scrollIntoView({ block: 'nearest' });
+  panel.querySelector('summary')?.focus({ preventScroll: true });
+}
+
+function startLessonTimer(lesson) {
+  if (!lesson) return;
+  if (timer?.lesson !== lesson || !timer.remaining) setTimer(lesson);
+  if (lesson.bpm && !metro.running) metro.bpm = lesson.bpm;
+  if (!timer.end) timer.end = Date.now() + timer.remaining * 1000;
+  render();
+  revealPracticePanel('practice-timer');
+}
+
+function render(preservePanels = true) {
+  const panels = preservePanels ? $$('#main details[id]').map(panel => [panel.id, panel.open]) : [];
+  const active = document.activeElement;
+  const focusId = preservePanels && active?.id && $('#main').contains(active) ? active.id : null;
+  const study = page === 'today' ? nextStudyLesson() : selectedStudy;
+  const practiceGroove = study?.tool.startsWith('repertoire/') ? exercises.find(lesson => lesson.id === study.tool.split('/')[1])
+    : selectedLesson || (selectedSongSet ? exercises.find(lesson => lesson.id === selectedSongSet.level) :
+      page === 'today' ? current() : null);
+  if (practiceGroove && activeGroove !== practiceGroove) selectGroove(practiceGroove);
   navigation();
   $('#main').innerHTML = views[page]();
+  for (const [id, open] of panels) {
+    const panel = $('#' + id);
+    if (panel) panel.open = open;
+  }
   updateSync();
   updateTimer();
+  if (focusId) document.getElementById(focusId)?.focus({ preventScroll: true });
 }
 
 function closeMenu() {
@@ -1140,7 +1249,6 @@ function route() {
     $('#main').focus();
     return;
   }
-  const oldPage = page;
   page = destination === 'chordbook' ? 'tools' : Object.hasOwn(routes, destination) ? destination : 'today';
   const lesson = exercises.find(item => item.id === sub) || exercises[Number(sub) - 1];
   selectedLesson = page === 'roadmap' ? lesson : null;
@@ -1156,13 +1264,13 @@ function route() {
   }
   if (page !== 'start' || firstSessionReady() || !['count', 'play'].includes(firstSessionStep().id)) firstSessionMetro.stop();
   toolTab = destination === 'chordbook' ? 'fretboard' : Object.hasOwn(toolTabs, sub) ? sub : 'practice';
-  if (page !== 'tools' || toolTab !== 'practice') metro.stop();
-  if (page !== 'tools' || toolTab !== 'reading') stopReading();
-  if (page !== 'songs') closeSongPreview();
-  if (page !== 'repertoire') stopGroove();
-  else if (activeGroove !== (lesson || exercises[0]) || oldPage !== 'repertoire') selectGroove(lesson || exercises[0]);
+  metro.stop();
+  stopReading();
+  stopGroove();
+  closeSongPreview();
+  if (page === 'repertoire' && activeGroove !== (lesson || exercises[0])) selectGroove(lesson || exercises[0]);
   closeMenu();
-  render();
+  render(false);
   window.scrollTo(0, 0);
   if (destination) $('#main').focus({ preventScroll: true });
 }
@@ -1255,15 +1363,14 @@ const actions = {
     render();
   },
   'close-dialog': () => $('#dialog').close(),
-  'start-session': ({ id }) => {
-    setTimer(exercises.find(item => item.id === id));
-    metro.bpm = timer.lesson.bpm;
-    go('tools/practice');
+  'open-practice-panel': ({ panel }) => revealPracticePanel(panel),
+  'open-lesson-groove': async () => {
+    revealPracticePanel('practice-groove');
+    if (!groovePlaying) await playGroove('demo');
+    $('#practice-groove summary')?.focus({ preventScroll: true });
   },
-  'start-study': ({ key }) => {
-    setTimer(lessonByKey.get(key));
-    go('tools/practice');
-  },
+  'start-session': ({ id }) => startLessonTimer(exercises.find(item => item.id === id)),
+  'start-study': ({ key }) => startLessonTimer(lessonByKey.get(key)),
   'timer-preset': ({ minutes }) => {
     setTimer(timer.lesson, Number(minutes));
     render();
@@ -1288,7 +1395,10 @@ const actions = {
   },
   'metro-toggle': async () => {
     if (metro.running) metro.stop();
-    else await metro.start();
+    else {
+      closeSongPreview();
+      await metro.start();
+    }
     render();
   },
   'metro-preset': ({ bpm }) => {
@@ -1314,7 +1424,7 @@ const actions = {
   'ear-play': async () => {
     const question = earQuestion;
     await playEarSound(question.root, question.choice[1]);
-    if (question === earQuestion && page === 'tools' && toolTab === 'ear') {
+    if (question === earQuestion && $('#earPlay')) {
       question.heard = true;
       render();
     }
@@ -1384,6 +1494,7 @@ const actions = {
 };
 
 async function playGroove(part) {
+  closeSongPreview();
   const previous = groovePlaying;
   stopGroove();
   if (previous !== part) {
@@ -1396,7 +1507,7 @@ async function playGroove(part) {
       throw error;
     }
   }
-  if (page === 'repertoire') render();
+  if ($('#grooveDemo')) render();
 }
 
 async function toggleRecording() {
@@ -1415,7 +1526,7 @@ async function toggleRecording() {
     }
   } finally {
     recordingPending = false;
-    if (page === 'tools' && toolTab === 'record') render();
+    if ($('#recordControl')) render();
   }
 }
 
@@ -1429,6 +1540,13 @@ document.addEventListener('click', async event => {
     toast(error.message || 'This action could not be completed.');
   }
 });
+
+document.addEventListener('toggle', ({ target }) => {
+  if (target.id === 'practice-groove' && target.isConnected && !target.open && groovePlaying) {
+    stopGroove();
+    render();
+  }
+}, true);
 
 document.addEventListener('input', ({ target }) => {
   if (target.id === 'metroBpm') {
@@ -1466,7 +1584,6 @@ document.addEventListener('change', async ({ target }) => {
     stopGroove();
     stopReading();
     fretQuestion = null;
-    if (timer && !timer.lesson.track && !timer.end && !timer.elapsed) setTimer();
     closeMenu();
     render();
     if (target.id === 'starterInstrument') $('#starterInstrument')?.focus();
@@ -1502,7 +1619,7 @@ document.addEventListener('change', async ({ target }) => {
     if (restart) {
       try { await metro.start(); } catch (error) { toast(error.message); }
     }
-    if (page === 'tools' && toolTab === 'practice') {
+    if ($('#metroBpm')) {
       render();
       $('#' + target.id).focus();
     }
@@ -1511,7 +1628,7 @@ document.addEventListener('change', async ({ target }) => {
     const part = groovePlaying;
     stopGroove();
     try { await playGroove(part); } catch (error) { toast(error.message); }
-    if (page === 'repertoire') $('#grooveTempo').focus();
+    $('#grooveTempo')?.focus();
   }
 });
 

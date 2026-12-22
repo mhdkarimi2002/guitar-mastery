@@ -162,7 +162,11 @@ test('studio renders its routes, switches bass mode and keeps legacy journal ent
       assert.equal((html.match(/class="song-cover"/g) || []).length, 3);
       assert.doesNotMatch(html, /href="[^"]*(?:youtube|spotify)/i);
       assert.ok(html.includes(set.player.name));
-      assert.ok(view('roadmap/' + set.level).includes('#songs/' + set.level));
+      const lesson = view('roadmap/' + set.level);
+      assert.match(lesson, /id="practice-timer"/);
+      assert.match(lesson, /id="practice-groove"/);
+      assert.match(lesson, /id="practice-songs"/);
+      assert.equal((lesson.match(/data-song-status=/g) || []).length, 3);
     }
     await events.change({ target: { id: '', value: 'learned', dataset: { songStatus: 'what-once-was' } } });
     assert.match(view('songs/pulse'), /1\/3 sections learned/);
@@ -173,7 +177,9 @@ test('studio renders its routes, switches bass mode and keeps legacy journal ent
       for (const lesson of track.lessons) {
         const html = view(lesson.path);
         assert.ok(html.includes(lesson.title));
-        assert.ok(html.includes(lesson.tool));
+        assert.match(html, /id="practice-timer"/);
+        assert.ok(html.includes(lesson.tool.startsWith('repertoire/') ? 'id="practice-groove"' :
+          lesson.tool === 'tools/practice' ? 'id="practice-timer"' : 'id="practice-tool"'));
       }
     }
     for (const path of ['roadmap', 'tools/practice', 'tools/ear', 'tools/reading', 'tools/record', 'reviews', 'guide', 'settings']) {
