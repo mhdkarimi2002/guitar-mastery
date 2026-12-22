@@ -14,7 +14,16 @@ export function toneAt(c,freq,start,duration=.1,volume=.1,type='sine',output=c.d
  o.connect(g);g.connect(output);o.start(start);o.stop(end+.015);
 }
 export class Metronome{
- constructor(onBeat){this.onBeat=onBeat;this.bpm=70;this.beats=4;this.running=false;this.generation=0;this.beat=0;this.sub=1;}
+ constructor(onBeat) {
+  this.onBeat = onBeat;
+  this.bpm = 70;
+  this.beats = 4;
+  this.running = false;
+  this.generation = 0;
+  this.beat = 0;
+  this.sub = 1;
+  this.gapBars = 0;
+ }
  async start(){
   if(this.running)return;const gen=++this.generation;this.running=true;
   let c;
@@ -24,9 +33,15 @@ export class Metronome{
   this.timer=setInterval(()=>{
    if(this.next<c.currentTime)this.next=c.currentTime+.02;
    while(this.next<c.currentTime+.12){
-    const t=this.next;const n=this.beat;const beat=Math.floor(n/this.sub)%this.beats;
-    toneAt(c,n%(this.beats*this.sub)===0?1350:n%this.sub===0?880:520,t,.065,.085);
-    if(n%this.sub===0)setTimeout(()=>{if(this.running&&gen===this.generation)this.onBeat(beat)},Math.max(0,(t-c.currentTime)*1000));
+    const t = this.next;
+    const n = this.beat;
+    const bar = Math.floor(n / (this.beats * this.sub));
+    const beat = Math.floor(n / this.sub) % this.beats;
+    const silent = this.gapBars > 0 && Math.floor(bar / this.gapBars) % 2 === 1;
+    if (!silent) toneAt(c, n % this.sub ? 520 : beat === 0 ? 1350 : 880, t, .065, .085);
+    if (n % this.sub === 0) setTimeout(() => {
+     if (this.running && gen === this.generation) this.onBeat(silent ? -1 : beat, silent);
+    }, Math.max(0, (t - c.currentTime) * 1000));
     this.next+=60/this.bpm/this.sub;this.beat++;
    }
   },25);

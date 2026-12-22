@@ -1,10 +1,14 @@
 # Stillnote — Bass practice studio
 
-[Today](https://mhdkarimi2002.github.io/guitar-mastery/#today) · [Roadmap](https://mhdkarimi2002.github.io/guitar-mastery/#roadmap) · [Grooves](https://mhdkarimi2002.github.io/guitar-mastery/#repertoire) · [Practice tools](https://mhdkarimi2002.github.io/guitar-mastery/#tools/practice)
+[Today](https://mhdkarimi2002.github.io/guitar-mastery/#today) · [Roadmap](https://mhdkarimi2002.github.io/guitar-mastery/#roadmap) · [Study tracks](https://mhdkarimi2002.github.io/guitar-mastery/#study) · [Grooves](https://mhdkarimi2002.github.io/guitar-mastery/#repertoire) · [Practice tools](https://mhdkarimi2002.github.io/guitar-mastery/#tools/practice)
 
 The first six lessons teach bass timing, plucking and muting, fretboard navigation, roots and intervals, transcription, and line writing. They work with a nylon-string classical guitar or a standard four-string bass. On guitar, use strings 6 through 3 in standard tuning. On bass those same four note names sound an octave lower. The last two lessons preview setup and playing in a band, with performance checkpoints for electric bass.
 
 Pick your practice instrument in the sidebar. Each lesson has a 15-minute routine, a recall question, a performance checkpoint and a loop with a bass demonstration and a drums-only option. The site also includes a metronome, interactive fretboard, ear practice, open-string references and microphone recording.
+
+## Study on nylon
+
+The five study tracks cover music theory, ear training, fretboard knowledge, music literacy, and rhythm and timing. Each track has six lessons across a suggested 52-week pace. The checkpoints, recall queue and year milestones let you repeat and apply the material in new songs, positions and keys. These lessons require no electric bass. The Reading lab shows bass-clef notes and playable rhythms, and Gap practice mutes selected metronome bars so you can test your internal pulse.
 
 ## Progress and backups
 

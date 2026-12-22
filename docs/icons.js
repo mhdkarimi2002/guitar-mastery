@@ -1,5 +1,8 @@
 // Line icons share the same stroke width at sidebar and dashboard sizes.
 const paths={
+ study:'M2 9l10-6 10 6-10 6-10-6Zm4 3v5c3 3 9 3 12 0v-5m4-3v7',
+ theory:'M3 19V9m6 10V4m6 15v-7m6 7V6M2 20h20',
+ literacy:'M2 5h20M2 10h20M2 15h20M2 20h20m10-6V7l6-2m-6 9a3 2 0 1 1-6 0 3 2 0 1 1 6 0',
  play:'M8 5v14l11-7z',
  pause:'M9 5v14m6-14v14',
  stop:'M6 6h12v12H6z',

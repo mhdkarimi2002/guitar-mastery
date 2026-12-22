@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { exercises, lessonKey, pitchName, routine, tuning } from '../docs/bass.js';
 import { emptyState, writeRecord } from '../docs/state.js';
+import { stages, studyLessons, studyRoutine, studyTracks } from '../docs/study.js';
+import { readingBars, readingTimeline, staff } from '../docs/reading.js';
 
 test('course content fits the playable four-string groove grid', () => {
   assert.equal(exercises.length, 8);
@@ -25,6 +27,31 @@ test('course content fits the playable four-string groove grid', () => {
       }
     }
   }
+});
+
+test('study tracks span the year and use distinct persistent keys', () => {
+  assert.deepEqual(studyTracks.map(track => track.id), ['theory', 'ear', 'fretboard', 'literacy', 'rhythm']);
+  assert.equal(studyLessons.length, 30);
+  assert.equal(studyRoutine.reduce((sum, block) => sum + block.minutes, 0), 15);
+  assert.equal(new Set([...exercises.map(lessonKey), ...studyLessons.map(lesson => lesson.key)]).size, exercises.length + 30);
+  for (const track of studyTracks) {
+    assert.equal(track.lessons.length, stages.length);
+    assert.deepEqual(track.lessons.map(lesson => lesson.stage), [0, 1, 2, 3, 4, 5]);
+    assert.ok(track.lessons.every(lesson => lesson.steps.length === 3 && lesson.pass && lesson.recall && lesson.answer));
+  }
+});
+
+test('reading examples fill the meter and ties play as one attack', () => {
+  for (const bar of readingBars) {
+    assert.equal(bar.events.reduce((sum, event) => sum + event.length, 0), 4);
+    assert.doesNotMatch(staff(bar.events, { counts: true }), /undefined|NaN/);
+  }
+  assert.deepEqual(readingTimeline(readingBars[2].events), [
+    { beat: 0, midi: 45, length: 1 },
+    { beat: 1.5, midi: 47, length: 1.5 },
+    { beat: 3, midi: 50, length: 1 }
+  ]);
+  assert.doesNotMatch(staff([{ note: 'E2', length: 1 }], { quiz: true }), /E2/);
 });
 
 test('studio renders its routes, switches bass mode and keeps legacy journal entries', async () => {
@@ -80,7 +107,16 @@ test('studio renders its routes, switches bass mode and keeps legacy journal ent
       assert.ok(view('roadmap/' + lesson.id).includes(lesson.title));
       assert.ok(view('repertoire/' + lesson.id).includes(lesson.groove));
     }
-    for (const path of ['roadmap', 'tools/practice', 'tools/ear', 'tools/record', 'reviews', 'guide', 'settings']) {
+    for (const track of studyTracks) {
+      assert.ok(view('study').includes(track.title));
+      assert.ok(view('study/' + track.id).includes(track.title));
+      for (const lesson of track.lessons) {
+        const html = view(lesson.path);
+        assert.ok(html.includes(lesson.title));
+        assert.ok(html.includes(lesson.tool));
+      }
+    }
+    for (const path of ['roadmap', 'tools/practice', 'tools/ear', 'tools/reading', 'tools/record', 'reviews', 'guide', 'settings']) {
       assert.match(view(path), /<h1>/, path);
     }
     await events.change({ target: { id: 'instrument', value: 'bass', dataset: {} } });
@@ -91,6 +127,17 @@ test('studio renders its routes, switches bass mode and keeps legacy journal ent
     assert.match(view('today'), /1\/8 lessons/);
     assert.equal(JSON.parse(stored).sessions.previous.value.minutes, 45);
     assert.ok(JSON.parse(stored).reviews['bass-pulse'].value.due);
+
+    const study = studyTracks[0].lessons[0];
+    await events.change({ target: { id: '', checked: true, dataset: { studyCheck: study.key } } });
+    assert.match(view(study.path), /Review scheduled/);
+    assert.equal(JSON.parse(stored).checks[study.key].value, true);
+    assert.ok(JSON.parse(stored).reviews[study.key].value.due);
+    await events.change({ target: { id: 'instrument', value: 'nylon', dataset: {} } });
+    for (const lesson of exercises.filter(item => !item.bassOnly)) {
+      await events.change({ target: { id: '', checked: true, dataset: { lessonCheck: lesson.id } } });
+    }
+    assert.match(view('today'), /Higher, lower and the same/);
   } finally {
     globalThis.setInterval = originalInterval;
   }
