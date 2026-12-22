@@ -1,15 +1,16 @@
-import { icon } from './icons.js?v=bass9';
-import { exercises, lessonKey, openReferenceStrings, patterns, pitchName, pitchNames, routine, tuning } from './bass.js?v=bass9';
-import { playerPhotos, songCover, previewUrl } from './media.js?v=bass9';
-import { songSets } from './songs.js?v=bass9';
-import { firstSessionSteps } from './start.js?v=bass9';
-import { stages, studyLessons, studyRoutine, studyTracks } from './study.js?v=bass9';
-import { readingBars, readingTimeline, staff, writtenNotes } from './reading.js?v=bass9';
-import { prepareAudio, clickAt, note, stringAt, Metronome, GroovePlayer, micRecorder } from './audio.js?v=bass9';
+import { icon } from './icons.js?v=bass10';
+import { exercises, lessonKey, openReferenceStrings, patterns, pitchName, pitchNames, routine, tuning } from './bass.js?v=bass10';
+import { playerPhotos, songCover, previewUrl } from './media.js?v=bass10';
+import { songSets } from './songs.js?v=bass10';
+import { firstSessionSteps } from './start.js?v=bass10';
+import { resources, starterResources, levelResources, nylonPreviewResources, studyResources } from './resources.js?v=bass10';
+import { stages, studyLessons, studyRoutine, studyTracks } from './study.js?v=bass10';
+import { readingBars, readingTimeline, staff, writtenNotes } from './reading.js?v=bass10';
+import { prepareAudio, clickAt, note, stringAt, Metronome, GroovePlayer, micRecorder } from './audio.js?v=bass10';
 import {
   STORAGE_KEY, emptyState, validateState, mergeStates, writeRecord, getRecord, localDate,
   scheduleReview, encryptState, decryptState, syncWithGitHub
-} from './state.js?v=bass9';
+} from './state.js?v=bass10';
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
@@ -284,6 +285,15 @@ function renderToday() {
   </section>`;
 }
 
+function learningLinks(entries) {
+  return `<ul class="learning-links" aria-label="Learning resources">${entries.map(([id, tip]) => {
+    const { title, provider, format, href } = resources[id];
+    return `<li><span class="learning-source">${esc(format)} · ${esc(provider)}</span>
+      <a href="${esc(href)}">${esc(title)}</a>
+      <small>${esc(tip)}</small></li>`;
+  }).join('')}</ul>`;
+}
+
 function renderFirstSession() {
   const title = roadmapLessonNav() + pageHead('Level 0 · Start here', 'Your first 10–15 minutes, from holding the instrument to playing one note in time.', `
     <label class="field starter-instrument">Practice instrument
@@ -302,6 +312,7 @@ function renderFirstSession() {
   const index = firstSessionSteps.indexOf(step);
   const previous = firstSessionSteps[index - 1];
   const next = firstSessionSteps[index + 1];
+  const tutorials = starterResources[step.id];
   const practice = {
     hold: () => '',
     strings: renderStarterStrings,
@@ -315,6 +326,7 @@ function renderFirstSession() {
       <header class="section-title"><div><p class="eyebrow">Step ${index + 1} of ${firstSessionSteps.length}</p><h2>${step.title}</h2><p>${step.intro}</p></div></header>
       ${practice}
       <ol class="starter-instructions">${step.tasks.map(task => `<li>${task}</li>`).join('')}</ol>
+      ${learningLinks(tutorials[mode()] ?? tutorials)}
       <div class="starter-check"><span class="step-icon">${icon('check')}</span><div><h3>Try it yourself</h3><p>${step.check}</p></div></div>
       <div class="row spread starter-actions">
         ${previous ? link('Back', LEVEL_ZERO_PATH + '/' + previous.id) : link('Back to roadmap', 'roadmap')}
@@ -376,7 +388,7 @@ function renderRoadmap() {
       ${roadmapImage(next || exercises.at(-1), true)}
       <div class="roadmap-hero-copy">
         <h1>Bass roadmap</h1>
-        <p>Build your timing, touch and fretboard skills on nylon. Take them into songs as you move toward electric bass.</p>
+        <p>Build your timing, touch and fretboard skills on nylon. Each level pairs free tutorials with drills and songs.</p>
         <div class="row roadmap-actions">
           ${starter ? link(firstSessionLabel(), LEVEL_ZERO_PATH, 'primary', 'play')
             : next ? link('Continue · ' + next.title, 'roadmap/' + next.id, 'primary', 'arrow')
@@ -403,6 +415,10 @@ function renderRoadmap() {
     </section>
     <section class="roadmap-phase"><div class="section-title"><div><h2>Make the switch</h2><p>Preview on nylon, then check your sound and technique on electric bass.</p></div></div>
       <div class="roadmap-level-grid switch-grid">${exercises.filter(lesson => lesson.bassOnly).map(lesson => roadmapLevelCard(lesson, next)).join('')}</div>
+    </section>
+    <section class="card section roadmap-study-link">
+      <div><h2>Study tracks</h2><p>Follow 30 lessons in theory, ear training, fretboard, reading and rhythm.</p></div>
+      ${link('Explore study tracks', 'study', 'secondary', 'arrow')}
     </section>`;
 }
 
@@ -437,6 +453,7 @@ function renderLesson(lesson) {
   const review = value('reviews', lessonKey(lesson), null);
   const songSet = songSetsByLevel.get(lesson.id);
   const steps = stepText(lesson);
+  const tutorials = !ready ? nylonPreviewResources[lesson.id] : levelResources[lesson.id];
   const duration = routine.reduce((sum, step) => sum + step.minutes, 0);
   return roadmapLessonNav(lesson) + `    <section class="roadmap-hero roadmap-lesson-hero">
       ${roadmapImage(lesson, true)}
@@ -457,7 +474,7 @@ function renderLesson(lesson) {
           <div class="section-title"><h2>${ready ? 'Practice steps' : 'Nylon preview'}</h2><span class="pill">${icon('time')}${duration} min</span></div>
           <ol class="roadmap-session-list">${routine.map((step, i) => `<li>
             <span class="roadmap-step-marker" aria-hidden="true">${icon(step.icon)}</span>
-            <div><h3>${step.title}</h3><p>${steps[i]}</p></div><span class="duration">${step.minutes} min</span>
+            <div><h3>${step.title}</h3><p>${steps[i]}</p>${learningLinks(tutorials[i])}</div><span class="duration">${step.minutes} min</span>
           </li>`).join('')}</ol>
         </section>
         ${lessonTimerPanel(lesson)}
@@ -517,7 +534,10 @@ function renderStudy() {
     }).join('')}</div>
     <section class="card section">
       <h2>Year milestones</h2>
-      <div class="milestones">${stages.map(stage => `<article><p class="eyebrow">${stage.weeks}</p><div><h3>${stage.title}</h3><p>${stage.milestone}</p></div></article>`).join('')}</div>
+      <div class="milestones">${stages.map((stage, i) => `<article><p class="eyebrow">${stage.weeks}</p><div><h3>${stage.title}</h3><p>${stage.milestone}</p>
+        <details class="milestone-lessons"><summary>Lessons for this milestone</summary>
+          <ul>${studyTracks.map(track => `<li><a href="#${track.lessons[i].path}">${esc(track.lessons[i].title)}</a></li>`).join('')}</ul>
+        </details></div></article>`).join('')}</div>
     </section>`;
 }
 
@@ -552,7 +572,8 @@ function renderStudyLesson(lesson) {
       button('Start 15-min session', 'start-study', 'data-key="' + lesson.key + '"', 'primary', 'play')) +
     `<div class="grid wide">
       ${card('Practice steps', `<ol class="session-list">${studyRoutine.map((block, i) =>
-        `<li class="session-row"><span class="step-icon">${icon(block.icon)}</span><div><h3>${block.title}</h3><p>${lesson.steps[i]}</p></div><span class="duration">${block.minutes} min</span></li>`
+        `<li class="session-row"><span class="step-icon">${icon(block.icon)}</span><div><h3>${block.title}</h3><p>${lesson.steps[i]}</p>
+          ${i === 0 ? learningLinks(studyResources[track.id][lesson.id]) : ''}</div><span class="duration">${block.minutes} min</span></li>`
       ).join('')}</ol><div class="card-foot">${practiceButton(lesson.toolLabel,
         lesson.tool.startsWith('repertoire/') ? 'practice-groove' : lesson.tool === 'tools/practice' ? 'practice-timer' : 'practice-tool')}</div>`)}
       <div class="stack">

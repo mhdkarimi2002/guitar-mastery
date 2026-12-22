@@ -486,8 +486,8 @@ body:has(#songPlayer:not([hidden])) main { padding-bottom: 245px; }
 .roadmap-first-link { margin-top: 12px; font-size: .87rem; }
 .roadmap-lesson-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(220px, 1fr); align-items: start; gap: 15px; margin-top: 16px; }
 .roadmap-session-list, .roadmap-songs ul { list-style: none; padding: 0; margin-bottom: 0; }
-.roadmap-session-list li { position: relative; display: grid; align-items: start; grid-template-columns: 35px minmax(0, 1fr) auto; gap: 10px; padding-bottom: 15px; }
-.roadmap-session-list li:not(:last-child)::before { content: ""; position: absolute; width: 1px; top: 31px; bottom: -1px; left: 16px; background: var(--line); }
+.roadmap-session-list > li { position: relative; display: grid; align-items: start; grid-template-columns: 35px minmax(0, 1fr) auto; gap: 10px; padding-bottom: 15px; }
+.roadmap-session-list > li:not(:last-child)::before { content: ""; position: absolute; width: 1px; top: 31px; bottom: -1px; left: 16px; background: var(--line); }
 .roadmap-session-list h3 { margin: 2px 0 5px; }
 .roadmap-step-marker { z-index: 1; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); }
 .roadmap-step-marker svg { width: 16px; height: 16px; }
@@ -552,3 +552,22 @@ body:has(#songPlayer:not([hidden])) main { padding-bottom: 245px; }
 .level-zero-card > * + * { margin-top: 0; }
 .level-zero-card .eyebrow { color: var(--accent); margin-bottom: 4px; }
 .level-zero-card h2 + p { margin-top: 4px; }
+
+.learning-links {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-inline-start: 2px solid var(--accent);
+  border-radius: 4px;
+  background: var(--soft);
+  list-style: none;
+}
+.learning-links li { display: grid; gap: 2px; overflow-wrap: anywhere; }
+.learning-links a { justify-self: start; font-weight: 650; }
+.learning-source, .learning-links small { color: var(--muted); font-size: .8rem; }
+.learning-source { font-weight: 650; }
+.starter-main .learning-links { margin-bottom: 16px; }
+.roadmap-study-link { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.milestone-lessons { margin-top: 8px; }
+.milestone-lessons ul { margin-bottom: 0; }

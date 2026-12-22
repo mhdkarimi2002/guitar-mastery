@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
+import { firstSessionSteps } from '../docs/start.js';
 import { exercises, lessonKey, openReferenceStrings, pitchName, routine, tuning } from '../docs/bass.js';
 import { emptyState, writeRecord } from '../docs/state.js';
 import { stages, studyLessons, studyRoutine, studyTracks } from '../docs/study.js';
@@ -130,6 +131,9 @@ test('studio renders its routes, switches bass mode and keeps legacy journal ent
     assert.match(view('start'), /Match the pitch/);
     assert.match(view('start/count'), /Start clicks/);
     assert.match(view('start/play'), /Finish first session/);
+    for (const step of firstSessionSteps) {
+      assert.match(view('roadmap/0/' + step.id), /class="learning-links"/, step.id);
+    }
     assert.deepEqual(openReferenceStrings('nylon').map(note => note.label), ['E2', 'A2', 'D3', 'G3', 'B3', 'E4']);
     assert.deepEqual(openReferenceStrings('bass').map(note => note.label), ['E1', 'A1', 'D2', 'G2']);
     await events.click({ target: { closest: () => ({ dataset: { action: 'finish-first-session' } }) } });
@@ -151,7 +155,9 @@ test('studio renders its routes, switches bass mode and keeps legacy journal ent
     assert.match(view('roadmap/switch'), /Nylon preview/);
     assert.doesNotMatch(view('roadmap/switch'), /data-lesson-check/);
     for (const lesson of exercises) {
-      assert.ok(view('roadmap/' + lesson.id).includes(lesson.title));
+      const level = view('roadmap/' + lesson.id);
+      assert.ok(level.includes(lesson.title));
+      assert.equal((level.match(/class="learning-links"/g) || []).length, routine.length, lesson.id);
       assert.ok(view('repertoire/' + lesson.id).includes(lesson.groove));
     }
     assert.match(view('songs'), /Audun<br>Laading/);
@@ -171,12 +177,16 @@ test('studio renders its routes, switches bass mode and keeps legacy journal ent
     await events.change({ target: { id: '', value: 'learned', dataset: { songStatus: 'what-once-was' } } });
     assert.match(view('songs/pulse'), /1\/3 sections learned/);
     assert.equal(JSON.parse(stored).songs['bass-song-what-once-was'].value, 'learned');
+    const studyOverview = view('study');
+    assert.equal((studyOverview.match(/class="milestone-lessons"/g) || []).length, stages.length);
     for (const track of studyTracks) {
-      assert.ok(view('study').includes(track.title));
+      assert.ok(studyOverview.includes(track.title));
       assert.ok(view('study/' + track.id).includes(track.title));
       for (const lesson of track.lessons) {
         const html = view(lesson.path);
         assert.ok(html.includes(lesson.title));
+        assert.ok(studyOverview.includes('href="#' + lesson.path + '"'), lesson.path);
+        assert.match(html, /class="learning-links"/, lesson.path);
         assert.match(html, /id="practice-timer"/);
         assert.ok(html.includes(lesson.tool.startsWith('repertoire/') ? 'id="practice-groove"' :
           lesson.tool === 'tools/practice' ? 'id="practice-timer"' : 'id="practice-tool"'));
@@ -187,6 +197,9 @@ test('studio renders its routes, switches bass mode and keeps legacy journal ent
     }
     await events.change({ target: { id: 'instrument', value: 'bass', dataset: {} } });
     assert.match(view('roadmap/switch'), /data-lesson-check="switch"/);
+    assert.match(view('roadmap/switch'), /First bass lesson/);
+    assert.match(view('roadmap/band'), /The role of the bass/);
+    assert.match(view('roadmap/0/hold'), /Holding the bass/);
     assert.match(view('start/tune'), /Look for A1/);
     assert.match(view('tools/fretboard'), /4-string bass/);
     await events.change({ target: { id: '', checked: true, dataset: { lessonCheck: 'pulse' } } });
