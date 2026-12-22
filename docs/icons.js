@@ -1,8 +1,17 @@
 // Line icons share the same stroke width at sidebar and dashboard sizes.
 const paths={
+ play:'M8 5v14l11-7z',
+ pause:'M9 5v14m6-14v14',
+ stop:'M6 6h12v12H6z',
+ arrow:'M4 12h15m-6-6 6 6-6 6',
+ ear:'M8 16v2a3.5 3.5 0 0 0 7 0c0-3 4-4 4-9A7 7 0 0 0 5 9m4 0a3 3 0 1 1 6 0c0 2-2 2-3 4',
+ hand:'M9 13V5a1.5 1.5 0 0 1 3 0v6-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v7-3a1.5 1.5 0 0 1 3 0v5a7 7 0 0 1-7 7h-1c-3 0-4-1-6-4l-3-4a1.6 1.6 0 0 1 2.5-2L9 15',
+ check:'m4 12 5 5L20 6',
+ plus:'M12 5v14M5 12h14',
+ sun:'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1m-2 6a5 5 0 1 1-10 0 5 5 0 0 1 10 0z',
  today:'M3 10 12 3l9 7v11h-7v-7h-4v7H3z',
  roadmap:'M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16',
- chordbook:'M5 4v16M12 4v16M19 4v16M3 6h18M3 12h18M3 18h18M5 6h7M19 12h1',
+ fretboard:'M5 4v16M12 4v16M19 4v16M3 6h18M3 12h18M3 18h18M5 6h7M19 12h1',
  repertoire:'M9 17V6l12-3v12M9 10l12-3M9 17a3.5 2.8 0 1 1-7 0 3.5 2.8 0 1 1 7 0M21 15a3.5 2.8 0 1 1-7 0 3.5 2.8 0 1 1 7 0',
  tools:'M4 20 9 4h6l5 16H4Zm7-4 9-12m-5 12H9',
  reviews:'M4 11a8 8 0 1 1 2 7M4 6v5h5m3-4v5l3 2',

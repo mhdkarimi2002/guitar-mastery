@@ -1,32 +1,43 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b1120">
-<meta name="description" content="Your personal singer-guitar practice studio for grunge and indie rock.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com; img-src 'self' data:; media-src 'self' blob:; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'">
-<title>Stillnote — Voice & guitar studio</title>
-<link rel="stylesheet" href="style.css?v=voice12">
-<link rel="icon" href="favicon.svg?v=voice12" type="image/svg+xml">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <meta name="description" content="A beginner bass practice studio. Learn timing, technique and theory on your nylon guitar and carry the skills to four-string bass.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com; img-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>Stillnote — Bass practice studio</title>
+  <link rel="stylesheet" href="style.css?v=bass1">
+  <link rel="icon" href="favicon.svg?v=bass1" type="image/svg+xml">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<div class="shell">
-<aside class="sidebar" id="sidebar">
- <a href="#today" class="brand"><img width="44" height="44" src="favicon.svg?v=voice12" alt=""><span>Stillnote<span class="brand-sub">VOICE & GUITAR</span></span></a>
- <nav id="nav" aria-label="Main navigation"></nav>
- <div class="sidebar-bottom"><div class="sidebar-note">“Make the notes you play mean something.”</div><button id="theme" class="plain full">◐ &nbsp; Switch lighting</button><button id="syncSide" class="plain full">↥ &nbsp; GitHub sync</button></div>
-</aside>
-<div class="workspace">
-<header class="topbar"><div class="top-left"><button id="menu" class="icon-btn mobile-only" aria-label="Toggle navigation">☰</button><span id="breadcrumb">Studio / Today</span></div><div class="top-right"><span id="syncStatus" class="sync-status"><i></i> Saved on device</span><button class="btn small secondary" data-go="settings">Sync settings</button></div></header>
-<main id="main" tabindex="-1"></main>
-<footer>Stillnote · Voice & guitar · From nylon to electric.</footer>
-</div>
-</div>
-<div id="toast" role="status" aria-live="polite"></div>
-<dialog id="dialog"></dialog>
-<script type="module" src="app.js?v=voice12"></script>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Studio sidebar">
+      <a href="#today" class="brand"><img width="40" height="40" src="favicon.svg?v=bass1" alt=""><span>Stillnote<small>Bass practice studio</small></span></a>
+      <nav id="nav" aria-label="Main navigation"></nav>
+      <div class="sidebar-bottom">
+        <label class="field instrument">Practice instrument
+          <select id="instrument"><option value="nylon">Nylon guitar</option><option value="bass">4-string bass</option></select>
+        </label>
+        <button id="theme" class="nav-link" type="button"></button>
+      </div>
+    </aside>
+    <button id="navBackdrop" class="nav-backdrop" type="button" aria-label="Close navigation" hidden></button>
+    <div class="workspace">
+      <header class="topbar">
+        <div class="top-left">
+          <button id="menu" class="icon-btn mobile-only" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidebar">☰</button>
+          <span id="breadcrumb">Studio / Today</span>
+        </div>
+        <span id="syncStatus" class="sync-status" role="status"><i></i> Saved on device</span>
+      </header>
+      <main id="main" tabindex="-1"></main>
+      <footer>Stillnote · Bass practice studio</footer>
+    </div>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+  <script type="module" src="app.js?v=bass1"></script>
 </body>
 </html>
-

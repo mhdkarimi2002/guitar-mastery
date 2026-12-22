@@ -1,59 +1,97 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {levels,allSongs} from '../docs/paths.js';
-import {mediaForSong} from '../docs/song-media.js';
-test('all pages and curriculum tabs render using a minimal DOM harness',async()=>{
- const nodes=new Map();
- function element(){return {getBoundingClientRect(){return {top:0}},innerHTML:'',textContent:'',className:'',dataset:{},open:false,disabled:false,classList:{add(){},remove(){},toggle(){}},addEventListener(){},matches(){return false},focus(){},showModal(){this.open=true},close(){this.open=false},scrollIntoView(){}}}
- const docListeners={};
- const doc={documentElement:element(),querySelector(s){if(!nodes.has(s))nodes.set(s,element());return nodes.get(s)},querySelectorAll(){return[]},addEventListener(name,fn){docListeners[name]=fn}};
- globalThis.document=doc;globalThis.location={hash:'#today'};
- const listeners={};globalThis.window={addEventListener(n,fn){listeners[n]=fn},scrollBy(){},scrollTo(){}};
- globalThis.localStorage={getItem(){return null},setItem(){}};
- // Do not leave an interval running in Node.
- const initial=globalThis.setInterval;globalThis.setInterval=()=>0;
- const err=console.error;const errors=[];console.error=(e)=>errors.push(e);
- try{
-  await import('../docs/app.js');
-  assert.match(nodes.get('#main').innerHTML,/VOICE \+ GUITAR · NYLON · LEVEL 1/);
-  assert.match(nodes.get('#main').innerHTML,/Kurt Cobain/);
-  const pages=['today','roadmap','chordbook','chordbook/0','repertoire','tools/practice','tools/ear','tools/fretboard','tools/record','tools/emotion','reviews','journal','guide','settings',...Array.from({length:levels.length},(_,i)=>['skills','chords','exercises','songs','expression','projects','assessment','resources'].map(t=>'roadmap/'+(i+1)+'/'+t)).flat()];
-  for(const path of pages){location.hash='#'+path;listeners.hashchange();const html=nodes.get('#main').innerHTML;assert.match(html,/<h1>/,path);assert.ok(!errors.length,path+': '+errors.map(e=>e.message).join(','));if(/^roadmap\/\d+\/skills$/.test(path)){const level=levels[Number(path.split('/')[1])-1];assert.equal((html.match(/data-skill-resource="/g)||[]).length,level.groups.flatMap(g=>g.tasks).length,path);assert.match(html,/target="_blank" rel="noopener noreferrer"/);assert.match(html,/class="learn-label">Learn/)}if(/^roadmap\/\d+\/songs$/.test(path)){const level=levels[Number(path.split('/')[1])-1];assert.equal((html.match(/data-song-recording="/g)||[]).length,level.songs.length,path);assert.equal((html.match(/data-song-tutorial="/g)||[]).length,level.songs.length,path);for(const song of level.songs){const m=mediaForSong(song.id);assert.ok(html.includes(m.recording.url),song.title);assert.ok(html.includes(m.lessons[0].url),song.title)}assert.doesNotMatch(html,/<iframe/)}assert.doesNotMatch(html,/fingerstyle|ambient|preceding genre|three paths/i,path);
-  if(path.endsWith('/chords')||path==='chordbook'){assert.match(html,/Learn these shapes/);assert.match(html,/chord-chart/)}if(path==='chordbook/0')assert.equal((html.match(/data-voicing=/g)||[]).length,40);if(path==='tools/practice'){assert.match(html,/Vocal pitch reference/);assert.match(html,/Metronome/)}
-  if(path==='repertoire'){assert.match(html,/Something in the Way/);assert.match(html,/What Once Was/)}}
-  const activate=async dataset=>docListeners.click({target:{closest(){return {dataset,closest(){return element()}}}}});
-  const view=path=>{location.hash='#'+path;listeners.hashchange();return nodes.get('#main').innerHTML};
-  assert.match(view('tools/practice'),/Vocal pitch reference/);
-  assert.match(view('roadmap/1'),/Week 1 · Find an easy starting note/);
-  await activate({action:'pick-week',week:'7'});
-  assert.match(view('today'),/Week 8 · Keep two rhythms going/);
-  await activate({action:'week-timer'});
-  view('tools/practice');
-  await activate({action:'timer-next'});
-  assert.match(nodes.get('#timerCue').textContent,/60 BPM/);
-  await activate({action:'timer-reset'});
-  await activate({action:'timer-next'});
-  assert.match(nodes.get('#timerCue').textContent,/60 BPM/);
-  await activate({action:'pick-week',week:'0'});
-  assert.match(view('guide'),/Stephen Fitzpatrick/);
-  assert.match(view('roadmap/1/songs'),/Choose any 3 of 4/);
-  await activate({action:'favorite',id:'sg-polly'});
-  assert.match(view('today'),/Polly/);
-  await activate({action:'favorite',id:'sg-polly'});
-  assert.doesNotMatch(view('today'),/Polly/);
-  assert.match(view('roadmap/6/assessment'),/Teacher feedback/);
-  assert.match(view('roadmap/8/songs'),/Chamber of Reflection/);
-  for(const song of allSongs){
-   await activate({song:song.id});const dialog=nodes.get('#dialog').innerHTML;
-   const m=mediaForSong(song.id);
-   assert.ok(dialog.includes(m.recording.url),song.title);
-   for(const v of m.lessons)assert.ok(dialog.includes(v.url),v.title);
-   assert.match(dialog,/Practice this piece/);
-   assert.doesNotMatch(dialog,/<iframe/);
-   assert.match(dialog,/id="songForm"/);
+import { exercises, lessonKey, pitchName, routine, tuning } from '../docs/bass.js';
+import { emptyState, writeRecord } from '../docs/state.js';
+
+test('course content fits the playable four-string groove grid', () => {
+  assert.equal(exercises.length, 8);
+  assert.equal(exercises.filter(lesson => lesson.bassOnly).length, 2);
+  assert.equal(routine.reduce((sum, item) => sum + item.minutes, 0), 15);
+  assert.equal(new Set(exercises.map(lessonKey)).size, exercises.length);
+  assert.deepEqual(tuning.nylon.strings.map(pitchName), ['E', 'A', 'D', 'G']);
+  assert.deepEqual(tuning.bass.strings.map((midi, i) => tuning.nylon.strings[i] - midi), [12, 12, 12, 12]);
+
+  for (const lesson of exercises) {
+    assert.equal(lesson.steps.length, routine.length);
+    assert.ok(lesson.bassOnly ? lesson.preview : lesson.nylon);
+    assert.ok(lesson.bass && lesson.checkpoint && lesson.recall && lesson.answer);
+    for (const { hits } of lesson.bars) {
+      let end = 0;
+      for (const [at, string, fret, length = 1] of hits) {
+        assert.ok(at >= end && Number.isInteger(at * 2), lesson.id);
+        assert.ok(tuning.bass.strings[string] && Number.isInteger(fret) && fret >= 0 && fret <= 12, lesson.id);
+        end = at + length;
+        assert.ok(length > 0 && end <= 4 && Number.isInteger(end * 2), lesson.id);
+      }
+    }
   }
-  await activate({action:'load-song-video',videoId:mediaForSong(allSongs[0].id).lessons[0].id});
-  assert.match(nodes.get('#song-video-player').innerHTML,/youtube-nocookie\.com\/embed\//);
- }finally{globalThis.setInterval=initial;console.error=err}
 });
 
+test('studio renders its routes, switches bass mode and keeps legacy journal entries', async () => {
+  const elements = new Map();
+  const events = {};
+  const old = emptyState();
+  writeRecord(old, 'sessions', 'previous', { date: '2026-01-03', minutes: 45, objective: 'Previous guitar practice', style: 'Singer-songwriter', level: 'nylon-1' });
+  writeRecord(old, 'checks', 'voice-guitar-v1-1-g0-0', true);
+  let stored = JSON.stringify(old);
+  const element = () => ({
+    innerHTML: '', textContent: '', dataset: {}, open: false, value: '',
+    classList: { add() {}, remove() {}, toggle() {} },
+    setAttribute() {}, addEventListener() {}, focus() {}
+  });
+
+  globalThis.document = {
+    documentElement: element(),
+    querySelector(selector) {
+      if (!elements.has(selector)) elements.set(selector, element());
+      return elements.get(selector);
+    },
+    querySelectorAll: () => [],
+    addEventListener: (name, callback) => { events[name] = callback; }
+  };
+  globalThis.localStorage = {
+    getItem: key => key === 'stillnote-v1' ? stored : null,
+    setItem: (key, value) => { if (key === 'stillnote-v1') stored = value; }
+  };
+  globalThis.location = { hash: '#today' };
+  const windowEvents = {};
+  globalThis.window = {
+    addEventListener: (name, callback) => { windowEvents[name] = callback; }, scrollTo() {}
+  };
+  const originalInterval = globalThis.setInterval;
+  globalThis.setInterval = () => 0;
+
+  try {
+    await import('../docs/app.js');
+    const view = path => {
+      location.hash = '#' + path;
+      windowEvents.hashchange();
+      return elements.get('#main').innerHTML;
+    };
+    assert.match(view('today'), /Play bass before<br>you own one/);
+    assert.match(view('today'), /0\/8 lessons/);
+    assert.match(view('tools/fretboard'), /Nylon guitar/);
+    assert.match(view('chordbook'), /Fretboard explorer/);
+    assert.match(view('journal'), /Previous guitar practice/);
+    assert.match(view('roadmap/1'), /Find the pulse/);
+    assert.match(view('roadmap/switch'), /Nylon preview/);
+    assert.doesNotMatch(view('roadmap/switch'), /data-lesson-check/);
+    for (const lesson of exercises) {
+      assert.ok(view('roadmap/' + lesson.id).includes(lesson.title));
+      assert.ok(view('repertoire/' + lesson.id).includes(lesson.groove));
+    }
+    for (const path of ['roadmap', 'tools/practice', 'tools/ear', 'tools/record', 'reviews', 'guide', 'settings']) {
+      assert.match(view(path), /<h1>/, path);
+    }
+    await events.change({ target: { id: 'instrument', value: 'bass', dataset: {} } });
+    assert.match(view('roadmap/switch'), /data-lesson-check="switch"/);
+    assert.match(view('tools/fretboard'), /4-string bass/);
+    await events.change({ target: { id: '', checked: true, dataset: { lessonCheck: 'pulse' } } });
+    assert.match(view('today'), /Clean action & muting/);
+    assert.match(view('today'), /1\/8 lessons/);
+    assert.equal(JSON.parse(stored).sessions.previous.value.minutes, 45);
+    assert.ok(JSON.parse(stored).reviews['bass-pulse'].value.due);
+  } finally {
+    globalThis.setInterval = originalInterval;
+  }
+});

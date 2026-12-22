@@ -75,7 +75,7 @@ export async function syncWithGitHub({repo,branch='main',token,password,getLocal
   const merged=mergeStates(local,remote);
   if(sha && JSON.stringify(merged)===JSON.stringify(remote))return {state:merged,written:false};
   const ciphertext=await encryptState(merged,password);
-  const put=await fetcher(url,{method:'PUT',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({message:'Sync encrypted guitar practice progress',branch,content:b64(enc.encode(JSON.stringify(ciphertext))),...(sha?{sha}:{})})});
+  const put=await fetcher(url,{method:'PUT',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({message:'Sync encrypted practice progress',branch,content:b64(enc.encode(JSON.stringify(ciphertext))),...(sha?{sha}:{})})});
   if(put.ok)return {state:merged,written:true};
   if((put.status===409||put.status===422)&&attempt===0)continue;
   throw await fail(put);
