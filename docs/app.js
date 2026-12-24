@@ -1,17 +1,18 @@
-import { shapes, chordLevels, diagram } from './chordbook.js?v=book1';
-import { levelSkills } from './skills.js?v=book1';
-import { icon } from './icons.js?v=book1';
-import { exercises, lessonKey, openReferenceStrings, patterns, pitchName, pitchNames, routine, tuning } from './fingerstyle.js?v=book1';
-import { songSets } from './songs.js?v=book1';
-import { firstSessionSteps } from './start.js?v=book1';
-import { resources, starterResources, references, studyResources } from './resources.js?v=book1';
-import { stages, studyLessons, studyRoutine, studyTracks } from './study.js?v=book1';
-import { readingBars, readingTimeline, staff, writtenNotes } from './reading.js?v=book1';
-import { prepareAudio, clickAt, note, stringAt, Metronome, micRecorder } from './audio.js?v=book1';
+import { grades, modules } from './course.js?v=course1';
+import { shapes, chordLevels, diagram } from './chordbook.js?v=course1';
+import { levelSkills } from './skills.js?v=course1';
+import { icon } from './icons.js?v=course1';
+import { exercises, lessonKey, openReferenceStrings, patterns, pitchName, pitchNames, routine, tuning } from './fingerstyle.js?v=course1';
+import { songSets } from './songs.js?v=course1';
+import { firstSessionSteps } from './start.js?v=course1';
+import { resources, starterResources, references, studyResources } from './resources.js?v=course1';
+import { stages, studyLessons, studyRoutine, studyTracks } from './study.js?v=course1';
+import { readingBars, readingTimeline, staff, writtenNotes } from './reading.js?v=course1';
+import { prepareAudio, clickAt, note, stringAt, Metronome, micRecorder } from './audio.js?v=course1';
 import {
   STORAGE_KEY, emptyState, validateState, mergeStates, writeRecord, getRecord, localDate,
   scheduleReview, encryptState, decryptState, syncWithGitHub
-} from './state.js?v=book1';
+} from './state.js?v=course1';
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
@@ -301,7 +302,7 @@ function renderFirstSession() {
       <span class="step-icon">${icon('check')}</span>
       <h2>First session complete</h2>
       <p>Now bring that pulse to the treble strings. In Level 1 you’ll alternate two fingers and play your first student melody.</p>
-      <div class="row">${link('Continue to Lesson 1', 'roadmap/pulse', 'primary', 'arrow')}${link('Repeat the first session', LEVEL_ZERO_PATH + '/hold')}</div>
+      <div class="row">${link('Continue to Level 1', 'roadmap/pulse', 'primary', 'arrow')}${link('Repeat the first session', LEVEL_ZERO_PATH + '/hold')}</div>
     </section>`;
   }
 
@@ -376,23 +377,57 @@ function roadmapImage(index, eager = false) {
   return `<img class="roadmap-art" src="${src}" alt="" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
 }
 
+const courseLevels = [null,...exercises];
+const levelTitle = i => courseLevels[i]?.title || 'Your first session';
+const levelPath = i => 'roadmap/' + (courseLevels[i]?.id || 0);
+const levelPassed = i => i ? done(courseLevels[i]) : firstSessionComplete();
+const gradeFor = i => grades.findIndex(g=>g.levels.includes(i));
+const moduleKey = m => 'fingerstyle-module-' + m.id;
+const moduleDone = m => value('checks', moduleKey(m), false) === true;
+const nextModule = i => modules[i].find(m => !m.optional && !moduleDone(m));
+const unitPath = (i,m) => levelPath(i) + '/module-' + m.id;
+const unitNumber = (i,m) => i + '.' + (modules[i].indexOf(m)+1);
+const levelCount = i => levelSkills[courseLevels[i]?.id || 0].length;
+const moduleLink = (i,m) => `<a href="#${unitPath(i,m)}">
+  <b>${unitNumber(i,m)}</b><span>${esc(m.title)}${m.optional?' · Optional':''}</span>
+  <small>${moduleDone(m)?'Completed':m.skills.length+' lessons'}</small>${icon('arrow')}</a>`;
+
 function renderRoadmap() {
   if (guidedStart) return renderFirstSession();
   if (inLevelZero || selectedLesson) return renderLesson(selectedLesson);
-  const passed = exercises.filter(done).length + Number(firstSessionComplete());
-  return `<header class="page-head"><h1>Fingerstyle roadmap</h1><span class="pill">${passed} of 9 passed</span></header>
-    <div class="roadmap-level-grid">${[null, ...exercises].map((lesson,index) => {
-      const completed = index ? done(lesson) : firstSessionComplete();
-      const next = !completed && (needsFirstSession() ? index === 0 : lesson === current());
-      return `<a class="roadmap-level-card" href="#roadmap/${lesson?.id || 0}" ${next?'data-current':''}>
-        <div class="roadmap-level-visual">${roadmapImage(index,index<3)}
-          <span class="roadmap-level-number">Level ${index}</span>
-          ${completed || next ? `<span class="roadmap-level-status">${completed?'Passed':'Up next'}</span>` : ''}
+  const passed = courseLevels.filter((_,i)=>levelPassed(i)).length;
+  const active = courseLevels.findIndex((_,i)=>!levelPassed(i));
+  const filter = grades.findIndex((_,i)=>location.hash==='#roadmap/grade-'+(i+1));
+  const visible = filter < 0 ? courseLevels.map((_,i)=>i) : grades[filter].levels;
+  return `<header class="page-head course-head"><div><h1>Fingerstyle roadmap</h1>
+    <p>${grades.length} grades · ${modules.flat().length} modules · ${Object.values(levelSkills).flat().length} lessons · ${songsById.size} songs</p>
+    </div><span class="pill">${passed} of 9 passed</span></header>
+    <nav class="grade-nav" aria-label="Course grades">
+      <a href="#roadmap" ${filter<0?'aria-current="page"':''}>All levels</a>
+      ${grades.map((g,n)=>`<a href="#roadmap/grade-${n+1}" ${filter===n?'aria-current="page"':''}>Grade ${n+1} · ${g.title}</a>`).join('')}
+    </nav>
+    ${filter>=0?`<p class="grade-goal">${grades[filter].goal}</p>`:''}
+    <div class="course-outline">${visible.map(i=>{
+      const level = courseLevels[i];
+      const next = nextModule(i);
+      const resume = modules[i].some(moduleDone);
+      const status = levelPassed(i) ? 'Review level' : !next ? 'Check readiness' : resume ? 'Continue' : 'Start level';
+      const target = levelPassed(i) ? levelPath(i) : next ? unitPath(i,next) : levelPath(i) + '/check';
+      return `<article class="roadmap-level-card" data-grade="${gradeFor(i)+1}" ${i===active?'data-current':''}>
+        <div class="outline-label"><span>Grade ${gradeFor(i)+1}</span><b>Level ${i}</b>${i===active?'<em>Up next</em>':levelPassed(i)?'<em>Passed</em>':''}</div>
+        <div class="outline-box">
+          <div class="outline-row">
+            <a class="outline-art" href="#${levelPath(i)}" aria-label="Open Level ${i}">${roadmapImage(i,i<2)}</a>
+            <div class="outline-copy"><h2><a href="#${levelPath(i)}">${esc(levelTitle(i))}</a></h2>
+            <p>${esc(level?.summary || 'Get comfortable, tune the guitar and play your first notes in time.')}</p>
+            <div class="outline-meta">${icon('guide')} ${modules[i].length} modules <span>·</span> ${levelCount(i)} lessons</div></div>
+            ${link(status,target,i===active?'primary':'secondary','arrow')}
+          </div>
+          <details class="course-preview" id="preview-${i}"><summary>Preview modules</summary>
+            ${modules[i].map(m=>moduleLink(i,m)).join('')}
+          </details>
         </div>
-        <div class="roadmap-level-body"><h2>${esc(lesson?.title || 'Your first session')}</h2>
-          <p>${esc(lesson?.summary || 'Hold the guitar, tune all six strings and play open A in time.')}</p>
-        </div>
-      </a>`;
+      </article>`;
     }).join('')}</div>`;
 }
 
@@ -424,34 +459,71 @@ function renderSkill(skill, set) {
   </details></li>`;
 }
 
+function renderUnit(index, m, skills, set, expanded) {
+  const song = songsById.get(m.song);
+  const position = modules[index].indexOf(m);
+  const next = modules[index].slice(position+1).find(x=>!x.optional);
+  const id = 'module-' + m.id;
+  return `<details class="course-unit" id="${id}" ${expanded?'open':''}>
+    <summary>
+      <span class="unit-marker">${moduleDone(m)?icon('check'):unitNumber(index,m)}</span>
+      <span><strong>${esc(m.title)}</strong><small>${m.optional?'Optional · ':''}${m.skills.length} lessons${song?' · '+esc(song.title):''}</small></span>
+    </summary>
+    <div class="unit-body">
+      <ul class="skill-list">${m.skills.map(n=>renderSkill(skills[n-1],set)).join('')}</ul>
+      <section class="unit-task">
+        <h4>Put it into practice</h4><p>${esc(m.practice)}</p>
+        ${song?`<a href="#songs/${set.level}/${song.id}">${index===8?'Optional film study':'Practice'} · ${esc(song.title)} →</a>`:''}
+        ${index===8?`<a href="#songs/pulse/au-clair">Free project · Au clair de la lune →</a>`:''}
+        ${m.id==='open' ? '<a href="#chordbook/2">Open the four chord diagrams →</a>' : ''}
+        ${!index ? `<a href="#start/${position?'count':'hold'}">Guided practice →</a>` : ''}
+        <h4>Ready to move on?</h4><p>${esc(m.pass)}</p>
+      </section>
+      <div class="unit-actions"><label><input id="pass-${id}" type="checkbox" data-module="${m.id}" ${moduleDone(m)?'checked':''}>Module complete</label>
+        ${next?`<a href="#${unitPath(index,next)}">Next module →</a>`:''}</div>
+    </div>
+  </details>`;
+}
+
 function renderLesson(lesson) {
-  const index = lesson ? exercises.indexOf(lesson)+1 : 0;
+  const index = courseLevels.indexOf(lesson);
   const set = lesson ? songSetsByLevel.get(lesson.id) : songSets[0];
   const skills = levelSkills[lesson?.id ?? 0];
-  const passed = lesson ? done(lesson) : firstSessionComplete();
+  const passed = levelPassed(index);
+  const units = modules[index];
+  const selected = units.find(m=>location.hash==='#'+unitPath(index,m)) || (location.hash.endsWith('/check') ? null : nextModule(index) || units[0]);
+  const grade = gradeFor(index);
   return roadmapLessonNav(lesson) + `
     <header class="lesson-banner">
       ${roadmapImage(index,true)}
-      <div><p class="eyebrow">Level ${index}</p><h1>${esc(lesson?.title || 'Your first session')}</h1></div>
+      <div><p class="eyebrow">Grade ${grade+1} · ${grades[grade].title} &nbsp; / &nbsp; Level ${index}</p>
+      <h1>${esc(levelTitle(index))}</h1>
+      <p class="level-count">${units.length} modules · ${skills.length} lessons</p></div>
     </header>
     <div class="roadmap-lesson-layout">
-      <section class="card lesson-topics">
+      <section class="lesson-topics">
         <div class="skill-heading"><h2>What to learn</h2>
           <a href="#chordbook/${index}">${icon('chordbook')} Chordbook</a></div>
-        <ul class="skill-list">${skills.map(item => renderSkill(item, set)).join('')}</ul>
-        <label class="level-done"><input type="checkbox" data-lesson-check="${lesson?.id || '0'}" ${passed?'checked':''}>Level complete</label>
+        ${units.map(m=>renderUnit(index,m,skills,set,m===selected)).join('')}
+        <div class="level-finish" id="level-check"><h3>Level ${index} check</h3>
+          <p>${esc(lesson?.checkpoint || firstSessionSteps.at(-1).check)}</p>
+          <div class="unit-actions"><label><input type="checkbox" data-lesson-check="${lesson?.id || '0'}" ${passed?'checked':''}>Level complete</label>
+          ${index<exercises.length?`<a href="#${levelPath(index+1)}">Next level →</a>`:'<a href="#roadmap">Course overview →</a>'}</div>
+        </div>
       </section>
       <aside class="card level-songs">
         <h2>${index ? 'Songs for this level' : 'First songs to explore'}</h2>
-        ${set.songs.map(song=>`<a href="#songs/${set.level}/${song.id}">
-          ${coverImage(song)}
-          <span><strong>${esc(song.title)}</strong><small>${esc(song.focus)}</small></span>
-          ${icon(songSectionLearned(song)?'check':'arrow')}
-        </a>`).join('')}
+        ${set.songs.map(song=>{
+          const m = units.find(item=>item.song===song.id);
+          return `<a href="#songs/${set.level}/${song.id}">
+            ${coverImage(song)}
+            <span><strong>${esc(song.title)}</strong><small>${m?'Module '+unitNumber(index,m)+' · ':''}${esc(song.focus)}</small></span>
+            ${icon(songSectionLearned(song)?'check':'arrow')}
+          </a>`;
+        }).join('')}
       </aside>
     </div>`;
 }
-
 
 const shapeKey = id => 'fingerstyle-chord-' + id;
 const shapeLearned = id => value('checks', shapeKey(id), false) === true;
@@ -1124,7 +1196,7 @@ function closeMenu() {
 function route() {
   let [destination, sub, unit] = location.hash.slice(1).split('/');
   if (destination === 'repertoire') destination = 'songs';
-  guidedStart = destination === 'start' || (destination === 'roadmap' && sub === '0' && Boolean(unit));
+  guidedStart = destination === 'start' || (destination === 'roadmap' && sub === '0' && (unit === 'ready' || firstSessionSteps.some(s=>s.id===unit)));
   if (destination === 'start') {
     unit = sub;
     destination = 'roadmap';
@@ -1161,6 +1233,10 @@ function route() {
   closeMenu();
   render(false);
   window.scrollTo(0, 0);
+  if (page === 'roadmap' && unit === 'check') document.getElementById?.('level-check')?.scrollIntoView({block:'nearest'});
+  if (page === 'roadmap' && unit?.startsWith('module-') && modules.flat().some(m=>'module-'+m.id===unit)) {
+    document.getElementById?.(unit)?.scrollIntoView({block:'nearest'});
+  }
   if (destination) $('#main').focus({ preventScroll: true });
 }
 
@@ -1416,6 +1492,13 @@ document.addEventListener('input', ({ target }) => {
 });
 
 document.addEventListener('change', async ({ target }) => {
+  if (target.dataset.module) {
+    const item = modules.flat().find(m=>m.id===target.dataset.module);
+    if (!item) return;
+    save('checks', moduleKey(item), target.checked);
+    render();
+    return;
+  }
   if (Object.hasOwn(shapes, target.dataset.shape)) {
     save('checks', shapeKey(target.dataset.shape), target.checked);
     render();

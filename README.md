@@ -8,7 +8,7 @@ Learn solo fingerstyle on a standard nylon-string guitar (E2–A2–D3–G3–B3
 
 Start at Level 0 with posture, all six open strings, a tuning reference and a steady pulse. Levels 1–3 cover single melodies, chord accompaniment and independent voices. Levels 4–6 introduce graded solo repertoire, articulation, movement around the neck and interpretation. Levels 7–8 cover advanced textures, cinematic performance and an independent arranging project. Use the entry skills and recorded checkpoints to decide when to advance. These stages are independent of examination grades.
 
-Each roadmap level has a bulleted list of skills with individual tutorials, self-checks and lesson links and three songs alongside it. Level 0 previews the first three songs. Open Repertoire for the pieces, their relevant techniques, expressive choices and specific sections to record. The 30 supporting topics are mapped to the levels where they first become useful. The Today view follows your current level and repertoire status. Old drill bookmarks lead to the relevant repertoire.
+The roadmap groups nine levels into three grades and 28 modules. Preview a level’s modules, open the first unfinished one and follow its skill tutorials in order. Each module ends with a practical assignment and a readiness check. Marking a module complete saves your place. The level check is separate, and the optional tremolo module can be skipped. Level 0 previews the first three songs. Open Repertoire for the pieces, their relevant techniques, expressive choices and specific sections to record. The 30 supporting topics are mapped to the levels where they first become useful. The Today view follows your current level and repertoire status. Old drill bookmarks lead to the relevant repertoire.
 
 The first nine assignments link to the [free Werner method](https://www.thisisclassicalguitar.com/free-classical-guitar-method-book-pdf/). The later lessons use graded resources by [Bradford Werner](https://www.thisisclassicalguitar.com/classical-guitar-repertoire-lessons-grade-3/), [Simon Powis](https://www.classicalguitarcorner.com/graded-repertoire-for-classical-guitar-tab/), the [RCM syllabus](https://teacherportal.rcmusic.com/Resources/Syllabus-Classical-Guitar) and [Nathan Mills](https://www.beyondtheguitar.com/blog/how-to-make-your-first-guitar-arrangement). Some scores are sold separately. The three film scores are optional. The free final project uses familiar traditional melodies.
 
@@ -18,7 +18,7 @@ Suggested 45-minute day — 5 min warmup, 15 min roadmap, 10 min musicianship, 1
 
 ## [Chordbook](https://mhdkarimi2002.github.io/guitar-mastery/#chordbook)
 
-Open the chordbook from a lesson for that level’s shapes, or use the sidebar for the current level. Levels 0 and 1 preview the first grips. Starting at Level 2 each tab separates new shapes from review. The diagrams show isolated examples for the course in standard tuning. Exact fingerings, capo and tuning depend on the edition. Marking a shape learned is independent of passing a level.
+Open the chordbook from a level for that level’s shapes, or use the sidebar for the current level. Levels 0 and 1 preview the first grips. Starting at Level 2 each tab separates new shapes from review. The diagrams show isolated examples for the course in standard tuning. Exact fingerings, capo and tuning depend on the edition. Marking a shape learned is independent of passing a level.
 
 ## Progress and sync
 

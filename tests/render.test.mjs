@@ -1,3 +1,4 @@
+import {grades, modules} from '../docs/course.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { firstSessionSteps } from '../docs/start.js';
@@ -59,6 +60,17 @@ test('skills cover every assigned study and song with a working lesson target', 
         studyLessons.some(l => l.path === 'study/' + s.lesson), s.lesson);
     }
   }
+});
+
+test('the course teaches each skill once, with modules for all assigned pieces', () => {
+  assert.deepEqual(grades.flatMap(g=>g.levels),[0,1,2,3,4,5,6,7,8]);
+  assert.equal(new Set(modules.flat().map(m=>m.id)).size,modules.flat().length);
+  modules.forEach((units,i)=>{
+    const skills=levelSkills[exercises[i-1]?.id||0];
+    assert.deepEqual(units.flatMap(m=>m.skills).sort((a,b)=>a-b),skills.map((_,n)=>n+1));
+    assert.deepEqual(units.map(m=>m.song).filter(Boolean),songSets[i-1]?.songs.map(s=>s.id)||[]);
+    for (const m of units) assert.ok(m.practice && m.pass && m.skills.length);
+  });
 });
 
 function checkSkillList(html, skills) {
@@ -141,6 +153,26 @@ test('studio renders all fingerstyle routes and preserves legacy progress', asyn
     assert.equal(JSON.parse(stored).checks['fingerstyle-chord-am'].value,true);
     await events.change({target:{checked:false,dataset:{shape:'am'}}});
     assert.doesNotMatch(view('chordbook/all'),/data-shape="am"[^>]* checked/);
+    for (const [i,g] of grades.entries()) {
+      const overview=view('roadmap/grade-'+(i+1));
+      assert.equal((overview.match(/class="roadmap-level-card"/g)||[]).length, g.levels.length);
+      for(const level of g.levels) {
+        const path='roadmap/'+(exercises[level-1]?.id||0);
+        for(const m of modules[level]){
+          const target=path+'/module-'+m.id;
+          assert.ok(overview.includes('href="#'+target+'"'));
+          const html=view(target);
+          assert.ok(html.includes('id="module-'+m.id+'" open'));
+          assert.match(html,/Ready to move on/);
+          assert.doesNotMatch(html,/undefined|NaN/);
+        }
+      }
+    }
+    view('roadmap/0/module-setup');
+    await events.change({target:{checked:true,dataset:{module:'setup'}}});
+    assert.match(view('roadmap/0'),/id="module-time" open/);
+    assert.match(view('today'), /0\/9 levels/);
+    assert.ok(JSON.parse(stored).checks['fingerstyle-module-setup'].value);
     assert.match(view('start'),/class="learning-links"/);
     const zero = view('roadmap/0');
     checkSkillList(zero,levelSkills[0]);
@@ -156,7 +188,7 @@ test('studio renders all fingerstyle routes and preserves legacy progress', asyn
       const html=view('roadmap/'+l.id);
       assert.ok(html.includes(l.title));
       assert.match(html,/data-lesson-check/);
-      checkSkillList(html,levelSkills[l.id]);
+      checkSkillList(html,modules[exercises.indexOf(l)+1].flatMap(m=>m.skills.map(n=>levelSkills[l.id][n-1])));
       assert.equal((html.match(/class="song-cover"/g)||[]).length,3);
       assert.doesNotMatch(html,/practice-panel|practice-timer|practice-songs|Review scheduled|Recall from memory|class="learning-links"|data-song-status|Start session/);
       for(const song of songSets.find(set=>set.level===l.id).songs) {
