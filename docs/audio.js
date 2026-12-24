@@ -56,6 +56,7 @@ export function stringAt({ c, samples }, instrument, midi, start, duration, leve
  const distance = midi - firstPitch[instrument];
  const slot = Math.round(distance / 3);
  const rate = 2 ** ((distance - slot * 3) / 12);
+ if (slot < 0 || slot * 6 + .1 >= buffer.duration) return toneAt(c, midiFreq(midi), start, duration, level * .24, 'triangle', output);
  sampleAt(c, buffer, slot * 6, rate, start, Math.min(duration, 5.85 / rate), level, output);
 }
 

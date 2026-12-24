@@ -13,8 +13,8 @@ export const firstSessionSteps = [
     id: 'strings', label: 'Find open A', title: 'Make your first sound',
     intro: 'The second-thickest string is A. Start at the thickest string and move one string toward the thinner ones.',
     tasks: [
-      'Find A using the string map. For a standard nylon guitar it’s string 5. On a four-string bass it’s string 3.',
-      'Leave the string unpressed along the neck. Gently brush across it once with the tip of your index finger. Listen to the sound ring. Playing a string without pressing the neck is called playing it open.',
+      'Find A using the string map. On your nylon guitar it is string 5.',
+      'Leave the string unpressed along the neck. Gently brush across it once with the side of your thumb (p). Listen to the sound ring. Playing a string without pressing the neck is called playing it open.',
       'Touch that same string lightly with your fingertip to stop it. Play and stop it a few times. On a chart, fret 0 means you play the string open.'
     ],
     check: 'Find A again without looking at the map. Play it once, let it ring, then stop it.'
@@ -40,7 +40,7 @@ export const firstSessionSteps = [
     check: 'Can you tell where the next 1 will land before you hear it? Repeat this step if you lose count.'
   },
   {
-    id: 'play', label: 'Play and leave space', title: 'Play your first bass exercise',
+    id: 'play', label: 'Play and leave space', title: 'Play your first fingerstyle exercise',
     intro: 'Keep counting with the click. You’ll play A twice in each group of four and leave the other two beats silent.',
     tasks: [
       'On beat 1, play open A. On beat 2, touch the string to stop it. Keep saying every number out loud.',

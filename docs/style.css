@@ -571,3 +571,17 @@ body:has(#songPlayer:not([hidden])) main { padding-bottom: 222px; }
 .roadmap-study-link { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 .milestone-lessons { margin-top: 8px; }
 .milestone-lessons ul { margin-bottom: 0; }
+
+/* Fingerstyle: restrained warm palette and lightweight curriculum graphics. */
+.hero {background: radial-gradient(ellipse at 92% 18%, #875c38 0%, #332b23 40%, #191714 75%);}
+.hero::before {background: linear-gradient(90deg,#191714 0%,#191714cf 32%,transparent 100%);}
+.guitar-art {background: radial-gradient(ellipse at 80% 10%,#987449 0%,#5e3d2c 30%,#272222 85%);}
+.guitar-art[data-phase="artist"] {background: radial-gradient(ellipse at 80% 10%,#897567,#4c3b42 35%,#272222 90%);}
+.roadmap-level-visual {height:76px;}
+.repertoire-mark {display:inline-grid;flex:none;place-items:center;background:var(--accent-soft);color:var(--accent);border-radius:8px;font-size:1.6em;}
+.daily-plan {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+.daily-plan a {display:grid;gap:4px;padding:12px;border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none;}
+.daily-plan a:hover {border-color:var(--accent);}
+.daily-plan a strong {color:var(--accent);}
+.daily-plan a span {font-size:.84rem;}
+@media(max-width:700px){.daily-plan{grid-template-columns:repeat(2,minmax(0,1fr));}}

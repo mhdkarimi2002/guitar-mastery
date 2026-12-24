@@ -1,283 +1,41 @@
-export const songSets = [
-  {
-    level: 'pulse',
-    player: {
-      name: 'Audun Laading', artist: 'Her’s', feature: 'what-once-was',
-      listen: 'Follow his low notes against the drum machine in the first verse. Tap the pulse and notice which notes sit still and which ones lead into the next phrase.',
-      copy: 'Keep one note steady for four bars. When that feels easy, leave the last beat clear before the next bar and hear how the space changes the groove.',
-      credit: 'https://en.wikipedia.org/wiki/Her%27s'
-    },
-    songs: [
-      {
-        id: 'what-once-was', title: 'What Once Was', artist: 'Her’s', style: 'Jangle pop',
-        section: 'The first four bars after the vocal enters', focus: 'Follow the pulse',
-        listen: 'Tap along with the drum pattern and say “1, 2, 3, 4”. Notice how the vocal and bass can move without changing the speed of your count.',
-        play: 'Pause the track and replay the pulse on open A with a 60 BPM click. Play on 1 and 3. Touch the string to stop it on 2 and 4. Go back to the recording and tap the same pattern.',
-        check: 'Count four bars with the recording and play four steady bars of the open-A version.',
-        recording: 'https://open.spotify.com/track/1XrSjpNe49IiygZfzb74pk'
-      },
-      {
-        id: 'my-kind-of-woman', title: 'My Kind of Woman', artist: 'Mac DeMarco', style: 'Slacker indie',
-        section: 'The first vocal phrase', focus: 'Hear beat 1',
-        listen: 'Keep your foot moving under the vocal. Count four beats and say “one” louder each time the group starts again.',
-        play: 'Tap only the first beat of each bar with the recording. Then pause it and play one open A on beat 1 with the metronome. Let it ring for two beats and stop it for 3 and 4.',
-        check: 'Keep counting through the two silent beats and land the next beat 1 four times.',
-        recording: 'https://open.spotify.com/track/6jgkEbmQ2F2onEqsEhiliL'
-      },
-      {
-        id: 'space-song', title: 'Space Song', artist: 'Beach House', style: 'Dream pop',
-        section: 'The first sung verse', focus: 'Count through long sounds',
-        listen: 'Count underneath the sustained keyboard sound. Find a regular drum hit to check your count.',
-        play: 'Count one bar aloud, then clap only on beats 2 and 4. Pause the recording and repeat with open A for the claps, stopping the sound before the next beat.',
-        check: 'Clap the backbeat for four bars and play the one-note version without adding an extra beat.',
-        recording: 'https://open.spotify.com/track/1ujxjsoNvh4XgS2fUNwkZ2'
-      }
-    ]
-  },
-  {
-    level: 'touch',
-    player: {
-      name: 'Jessy Caron', artist: 'Men I Trust', feature: 'show-me-how',
-      listen: 'In “Show Me How”, listen to the starts and ends of a short bass phrase. Notice the sound of the string release beside the next note.',
-      copy: 'Take two notes from the phrase or use open A and fret 3 on A. Alternate your index and middle fingers. Aim for similar attack and volume.',
-      credit: 'https://en.wikipedia.org/wiki/Men_I_Trust'
-    },
-    songs: [
-      {
-        id: 'show-me-how', title: 'Show Me How', artist: 'Men I Trust', style: 'Dream pop',
-        section: 'Two bars of the first verse', focus: 'Make the releases audible',
-        listen: 'Choose two clearly audible bass notes and listen for their endings. Tap the attacks and say “stop” when you hear each release.',
-        play: 'First copy both attacks and releases on one open string. Try finding the two pitches with the fretboard tool. Use a light touch to release each note.',
-        check: 'Repeat the two-note phrase with even attacks and a clear separation between the notes.',
-        recording: 'https://open.spotify.com/track/01TyFEZu6mHbffsVfxgrFn'
-      },
-      {
-        id: 'young', title: 'Young', artist: 'Vacations', style: 'Jangle pop',
-        section: 'The first sung verse', focus: 'Alternate index and middle',
-        listen: 'Hum the lowest part for a bar. Listen for the length of one bass note and compare it with the higher guitar sound.',
-        play: 'Clap the low-note attacks. Copy one bar of that rhythm on open A using index then middle, or on the actual pitches when you can find them. Pause and check that both fingers sound even.',
-        check: 'Loop the rhythm four times at an even volume. Keep the unplayed strings quiet.',
-        recording: 'https://open.spotify.com/track/1KIJclzEbNhSVw8tiHPWwE'
-      },
-      {
-        id: 'blue-boy', title: 'Blue Boy', artist: 'Mac DeMarco', style: 'Slacker indie',
-        section: 'Two bars after the voice enters', focus: 'Stop open strings cleanly',
-        listen: 'Pick out a low note and follow the rhythm until the next clear attack. Notice the difference between a note that rings and a short note.',
-        play: 'Use open A and C at fret 3 on A to rehearse those two lengths. Stop the open string with a light touch and release pressure for the fretted note. Try the same lengths on the pitches you hear in the song.',
-        check: 'Play a short and a held version of the same bar without accidental ringing or changes in attack timing.',
-        recording: 'https://open.spotify.com/track/6drC7tBnx8AiYfTfBmDPVO'
-      }
-    ]
-  },
-  {
-    level: 'roots',
-    player: {
-      name: 'Mac DeMarco', artist: 'Bass on Salad Days', feature: 'chamber-of-reflection',
-      listen: 'Follow the lowest part of the keyboard-led arrangement. Say “change” when the harmony moves and notice how long one note can hold the section together.',
-      copy: 'Build your own roots-only part. Play each root once and listen for the point where it needs to move. Keep the notes long enough to make each change easy to hear.',
-      credit: 'https://en.wikipedia.org/wiki/Salad_Days_(Mac_DeMarco_album)#Personnel'
-    },
-    songs: [
-      {
-        id: 'chamber-of-reflection', title: 'Chamber of Reflection', artist: 'Mac DeMarco', style: 'Synth-led indie',
-        section: 'One cycle of the opening keyboard loop', focus: 'Find the low anchor notes',
-        listen: 'Ignore the high keyboard melody during one pass. Hum the lowest note you hear and point out when it changes.',
-        play: 'Find the first low anchor on your nylon guitar or the fretboard tool. Write the other changes as you hear them. Play each anchor once at the moment it changes, then hold.',
-        check: 'Play your roots-only version through two cycles of the opening and keep the changes aligned.',
-        recording: 'https://open.spotify.com/track/7H7NyZ3G075GqPx2evsfeb'
-      },
-      {
-        id: 'dreams-tonite', title: 'Dreams Tonite', artist: 'Alvvays', style: 'Dream pop',
-        section: 'Four bars of the first verse', focus: 'Map a chord change',
-        listen: 'Follow the lowest layer as the vocal starts. Tap a stronger beat when a new low note arrives and notice how long it stays.',
-        play: 'Draw a four-bar grid and mark the changes you hear. Find a pitch for each change on E or A. If the note is below your nylon range, try it an octave up.',
-        check: 'Play your four-bar map twice from memory, landing each change on the same beat.',
-        recording: 'https://open.spotify.com/track/6TcxxINfeaBEQ35sHMldTD'
-      },
-      {
-        id: 'cool-with-you', title: 'Cool With You', artist: 'Her’s', style: 'Dream pop',
-        section: 'Four bars of the first sung section', focus: 'Hold through the harmony',
-        listen: 'Follow the bass beneath the vocal rather than the top guitar line. Mark the moments where the harmony feels different.',
-        play: 'Find the lowest clear pitch at each marked change. Play one note per change. Test a new string position if the next note is easier to reach there.',
-        check: 'Play a simple root line with clean releases for two passes of the chosen section.',
-        recording: 'https://open.spotify.com/track/5wv2XK6ms7KBBVDD1cOwlx'
-      }
-    ]
-  },
-  {
-    level: 'pocket',
-    player: {
-      name: 'Peter Wilton', artist: 'Peach Pit', feature: 'alrighty-aphrodite',
-      listen: 'Listen to where his bass attacks meet the drums in “Alrighty Aphrodite”. Pick one bar and separate the bass rhythm from the lead guitar.',
-      copy: 'Clap one bar, then play it on a single note. Listen again for which attacks line up with the kick and keep the same spacing when you move to the real pitches.',
-      credit: 'https://en.wikipedia.org/wiki/Peach_Pit_(band)',
-      extra: { id: 'peach-pit-cover', title: 'Hear the live Her’s cover', name: 'What Once Was (Live) · Peach Pit', recording: 'https://open.spotify.com/track/6NsCihS2TEXUU1QP6HzU8K' }
-    },
-    songs: [
-      {
-        id: 'alrighty-aphrodite', title: 'Alrighty Aphrodite', artist: 'Peach Pit', style: 'Jangle pop',
-        section: 'The opening band groove', focus: 'Line up with the kick',
-        listen: 'Tap the main beats. Then clap when you hear a bass attack land with the kick. Pick just one bar.',
-        play: 'Count “1 & 2 & 3 & 4 &” and mark the bass attacks as you hear them. Copy that rhythm on one root, then find the other pitches one at a time.',
-        check: 'Repeat the bar four times without making the offbeats drag or pulling the next beat 1 forward.',
-        recording: 'https://open.spotify.com/track/6OiRh4kttAs1YWglvTcYkB'
-      },
-      {
-        id: 'bags', title: 'Bags', artist: 'Clairo', style: 'Bedroom pop',
-        section: 'Two bars of the first verse', focus: 'Keep the drum pulse under the vocal',
-        listen: 'Follow the drums under the sung phrase. Keep tapping while the vocal moves across beats.',
-        play: 'Clap a short pattern you hear in the low end and play it on a single root. Try leaving one extra eighth note of silence while keeping your next attack on time.',
-        check: 'Record two loops with the same attacks and two different note lengths. Hear the difference on playback.',
-        recording: 'https://open.spotify.com/track/6UFivO2zqqPFPoQYsEMuCc'
-      },
-      {
-        id: 'marcel', title: 'Marcel', artist: 'Her’s', style: 'Jangle pop',
-        section: 'The intro into the first verse', focus: 'Keep your place across the entrance',
-        listen: 'Lock in to the drum-machine pulse. Find where the voice comes in while continuing the same count.',
-        play: 'Map two bars from the bass entrance. Simplify them to roots while you match the attack pattern. Bring back one short offbeat note when you can retain the count.',
-        check: 'Enter the verse on time twice and keep the pulse through the transition.',
-        recording: 'https://open.spotify.com/track/5u9cuDcYdOpSRB7fAYXXdp'
-      }
-    ]
-  },
-  {
-    level: 'intervals',
-    player: {
-      name: 'Laura Lee Ochoa', artist: 'Khruangbin', feature: 'friday-morning',
-      listen: 'Hear how a short, repeated bass idea gives the guitar room on “Friday Morning”. Pay attention to which note feels like home, even when the phrase moves away.',
-      copy: 'Make a two-note answer using a root and a fifth. Leave an intentional rest. Repeat it with the same attack and length until it feels like one groove.',
-      credit: 'https://en.wikipedia.org/wiki/Laura_Lee_(bassist)'
-    },
-    songs: [
-      {
-        id: 'friday-morning', title: 'Friday Morning', artist: 'Khruangbin', style: 'Psychedelic soul',
-        section: 'The first settled bass groove', focus: 'Hear a root and its answers',
-        listen: 'Hum the note the phrase keeps returning to. Listen for how the bass leaves space while the guitar keeps moving.',
-        play: 'Find that anchor. Build your own slow version using the root and a fifth, then trade the fifth for the octave. Compare the sound with the record and keep the simpler version you like.',
-        check: 'Play your two-note version for four bars with consistent length and a clear return to the root.',
-        recording: 'https://open.spotify.com/track/3yFnoUHlZhekoGsFsMFDqN'
-      },
-      {
-        id: 'skiptracing', title: 'Skiptracing', artist: 'Mild High Club', style: 'Psych pop',
-        section: 'Two adjacent harmony changes in the first verse', focus: 'Try a chord-tone answer',
-        listen: 'Find one place where the low note changes and the harmony sounds different. Hum both anchors without following the melody.',
-        play: 'Find the two roots. Play them alone first. On the second pass, try a fifth from each root. Test a major or minor third against the recording to hear which fits each chord.',
-        check: 'Play the two roots and an added chord tone for each. Explain what you listened for when choosing them.',
-        recording: 'https://open.spotify.com/track/4I77FZbsed188zTLXXXWfQ'
-      },
-      {
-        id: 'freaking-out', title: 'Freaking Out the Neighborhood', artist: 'Mac DeMarco', style: 'Jangle pop',
-        section: 'Four bars underneath the opening guitar riff', focus: 'Build a root–fifth–octave part',
-        listen: 'Listen below the recognizable guitar figure. Sing the low starting notes through one repeat.',
-        play: 'Write a roots-only part for four bars. On a second pass, replace one repeated root with its fifth or octave. Keep beat 1 on the root.',
-        check: 'Play your variation in time and name the interval you added. Try it from another root after you can repeat it.',
-        recording: 'https://open.spotify.com/track/3HlK8txWAdtKMrbsqX40pl'
-      }
-    ]
-  },
-  {
-    level: 'ear',
-    player: {
-      name: 'Jesse Brotter', artist: 'Crumb', feature: 'locket',
-      listen: 'In “Locket”, focus on how the bass repeats a shape while the other parts change around it. Find a small phrase you can hum from memory.',
-      copy: 'Learn the rhythm before the pitches. When you reach the last note, try singing where the line returns on the next beat 1 before you play it.',
-      credit: 'https://en.wikipedia.org/wiki/Crumb_(band)'
-    },
-    songs: [
-      {
-        id: 'locket', title: 'Locket', artist: 'Crumb', style: 'Psychedelic indie',
-        section: 'Two bars of a repeated bass phrase in the first verse', focus: 'Separate rhythm and pitch',
-        listen: 'Tap beat 1, then clap just the low-note attacks. Hum the first and last note of one phrase.',
-        play: 'Find those two notes first. Work out the middle one or two notes, a beat at a time. Write the notes and count placements before checking your take against the track.',
-        check: 'Play your two-bar transcription and hear where your note lengths agree or differ from the recording.',
-        recording: 'https://open.spotify.com/track/2vfPsGhqMbqmhjMGQ52dYf'
-      },
-      {
-        id: 'under-wraps', title: 'Under Wraps', artist: 'Her’s', style: 'Dream pop',
-        section: 'The first short bass answer under the vocal', focus: 'Trace pitch direction by ear',
-        listen: 'Pick a phrase of two to four notes. Draw up, down, or repeat for each move. Sing it before picking up the guitar.',
-        play: 'Find the first pitch. Look for each next pitch in the direction you drew. Compare the phrase with the recording, then add a second phrase when the first one feels stable.',
-        check: 'Play the selected phrase twice from memory and use the same direction changes as the recording.',
-        recording: 'https://open.spotify.com/track/0UVzM2GkqTTf57G6Wj05UL'
-      },
-      {
-        id: 'carino', title: 'Cariño', artist: 'The Marías', style: 'Psychedelic pop',
-        section: 'Two bars under the first chorus', focus: 'Transcribe an offbeat entrance',
-        listen: 'Count the beats under the chorus and clap the low attacks. Mark one that lands between the numbers.',
-        play: 'Play those attack times on one note. Then find the recorded low pitches. Write the first beat and any offbeat entrances as counts and record your version.',
-        check: 'Enter on the right subdivision and keep the count when you go back to beat 1.',
-        recording: 'https://open.spotify.com/track/55DyBUkjebkcYhDGfEXitR'
-      }
-    ]
-  },
-  {
-    level: 'switch',
-    player: {
-      name: 'Alex Bleeker', artist: 'Real Estate', feature: 'talking-backwards',
-      listen: 'Find his bass under the layered guitars in “Talking Backwards”. Listen to the weight of the bass attacks and how clearly one note ends before the next when the line moves.',
-      copy: 'Play a short phrase in two places on the string. Compare clarity while keeping volume even. When you get a bass, listen through a clean amp or headphones for any unused string ringing.',
-      credit: 'https://en.wikipedia.org/wiki/Real_Estate_(band)'
-    },
-    songs: [
-      {
-        id: 'talking-backwards', title: 'Talking Backwards', artist: 'Real Estate', style: 'Jangle pop',
-        section: 'Four bars of the first verse', focus: 'Keep notes clear under layered guitars',
-        listen: 'Pick one spot where the bass moves beneath the guitar. Concentrate on the gap between the old and new note.',
-        play: 'Play the line slowly, using the fretting hand to release notes and light contact to quiet the old string. Try playing nearer and farther from the bridge at the same volume.',
-        check: 'Record four clean bars. Match the timing in each take and choose the attack that makes your part easier to hear.',
-        recording: 'https://open.spotify.com/track/0ZwlxoHAnvkCRjsOrHAleU'
-      },
-      {
-        id: 'ode-to-viceroy', title: 'Ode to Viceroy', artist: 'Mac DeMarco', style: 'Slacker indie',
-        section: 'The first recurring bass phrase', focus: 'Shift without extra noise',
-        listen: 'Hum the first low phrase and pick a moment where it moves to a different pitch or register.',
-        play: 'Find a comfortable fingering and decide where to shift. Play the move separately. Keep the previous string quiet until the new note starts, then reconnect the phrase.',
-        check: 'Repeat the phrase with a relaxed reach and quiet shifts through three takes.',
-        recording: 'https://open.spotify.com/track/6WZjjf4mKurHPC5BhdGwet'
-      },
-      {
-        id: 'tailwhip', title: 'Tailwhip', artist: 'Men I Trust', style: 'Dream pop with funk',
-        section: 'One bar of the main groove', focus: 'Mute through string crossings',
-        listen: 'Choose one bar with a low note and a higher answer. Listen for how long each note rings.',
-        play: 'Practice the crossing between the two pitches slowly and use the same fingering each time. Stop for a rest and listen for an unplayed string. If you have a bass, compare it through a clean amp.',
-        check: 'Play four connected loops with no ringing strings during the rests.',
-        recording: 'https://open.spotify.com/track/2DoO0sn4SbUrz7Uay9ACTM'
-      }
-    ]
-  },
-  {
-    level: 'band',
-    player: {
-      name: 'Brian Murphy', artist: 'Bass on Alvvays’ debut', feature: 'archie-marry-me',
-      listen: 'Compare the verse and chorus in “Archie, Marry Me”. Hear what the bass continues doing when the guitars and singing get more prominent.',
-      copy: 'Write a quieter verse and a fuller chorus using the same roots. Change one thing, such as note length or the number of eighth notes, and listen for a clearer section change.',
-      credit: 'https://en.wikipedia.org/wiki/Alvvays_(album)#Personnel'
-    },
-    songs: [
-      {
-        id: 'archie-marry-me', title: 'Archie, Marry Me', artist: 'Alvvays', style: 'Jangle pop',
-        section: 'From the first verse into the chorus', focus: 'Guide a section change',
-        listen: 'Count the bars from the opening verse into the chorus. Mark the bass roots where they change and listen to what makes the chorus lift.',
-        play: 'Play your root line through the transition. Make two versions of the chorus, one with longer notes and one using a few eighth notes.',
-        check: 'Record the transition without dropping a bar. Listen for whether the change in your part supports the chorus.',
-        recording: 'https://open.spotify.com/track/0KVWVuutF9Dn8li4HdyAeU'
-      },
-      {
-        id: 'speed-racer', title: 'Speed Racer', artist: 'Her’s', style: 'Jangle pop',
-        section: 'The opening groove and the next contrasting section', focus: 'Keep the form at a lively pace',
-        listen: 'Count and write down where each section starts. Notice the drum cue that helps you hear a change coming.',
-        play: 'Take the form at a slower tempo first. Play roots through the change, then add one detail from Audun’s part. Leave room for the guitar phrase.',
-        check: 'Play both sections in order twice. If a detail throws off the change, simplify it and keep time.',
-        recording: 'https://open.spotify.com/track/7mwLlFNlWD4AOFoxPJTPwn'
-      },
-      {
-        id: 'being-so-normal', title: 'Being So Normal', artist: 'Peach Pit', style: 'Slacker indie',
-        section: 'The first verse and the next sung section', focus: 'Arrange two complementary parts',
-        listen: 'Mark where the first phrase ends and the next section starts. Compare the space underneath the vocal in each part.',
-        play: 'Build a sparse first section and a slightly busier second section. Keep the roots aligned when they change and choose one short fill that ends before the next entrance.',
-        check: 'Record two passes of your arrangement. Point out where you changed the density and where you deliberately left space.',
-        recording: 'https://open.spotify.com/track/65sNrvOp2HLlhGTeLJ0nnk'
-      }
-    ]
-  }
+// Repertoire references only; no recordings or copyrighted arrangements are embedded.
+const source = 'https://www.thisisclassicalguitar.com/free-classical-guitar-method-book-pdf/';
+const academy = 'https://www.youtube.com/@BeyondTheGuitarAcademy';
+const channel = 'https://www.youtube.com/@BeyondTheGuitar';
+const score = title => 'https://www.thisisclassicalguitar.com/?s='+encodeURIComponent(title);
+const song = (id,title,artist,style,section,focus,listen,play,check,recording=score(title))=>({id,title,artist,style,section,focus,listen,play,check,recording});
+const set=(level,name,artist,listen,copy,credit,songs)=>({level,player:{name,artist,listen,copy,credit,feature:songs[0].id},songs});
+export const songSets=[
+set('pulse','Bradford Werner','Classical guitar education','Observe sitting position, relaxed hands and alternating fingers.','Match the hand movement on one open treble string.',source,[
+song('method-melodies','Method Vol. 1 · first melodies','Bradford Werner','Beginner method','First single-note exercise','Clean attack','Notice the even tone.','Read from the free method; play slowly with i/m.','One clean phrase at 50 BPM.',source),
+song('ode-joy','Ode to Joy','Ludwig van Beethoven','Classical melody','Opening phrase in a beginner edition','Pulse','Notice phrase endings.','Use a beginner single-note score.','Play without a pause.'),
+song('au-clair','Au clair de la lune','Traditional','Folk melody','First phrase','Fret placement','Hear repeated notes.','Read an easy melody edition.','Even attacks and clean notes.')]),
+set('arpeggios','Mauro Giuliani','Classical guitar composer','Notice repeated right-hand motions and how harmony sustains.','Practice one fixed chord shape with PIMA.','https://imslp.org/wiki/120_Arpeggio_Exercises%2C_Op.1_(Giuliani%2C_Mauro)',[
+song('method-arps','Method Vol. 1 · arpeggios','Bradford Werner','Beginner method','First arpeggio exercises','Finger assignment','Notice each chord ringing.','Follow the method fingering.','Eight bars without tension.',source),
+song('giuliani1','120 Arpeggio Exercises, Op. 1','Mauro Giuliani','Technique','Choose one early pattern','PIMA independence','Notice even subdivisions.','Practice from a historical score or legal edition.','Repeat evenly at a comfortable tempo.','https://imslp.org/wiki/120_Arpeggio_Exercises%2C_Op.1_(Giuliani%2C_Mauro)'),
+song('carulli-waltz','Waltz in C','Ferdinando Carulli','Classical étude','Opening phrase','Chord changes','Hear the three-beat grouping.','Choose an easy edition with fingering.','Steady pulse through a phrase.')]),
+set('melody','Francisco Tárrega','Classical guitar repertoire','Hear the independence of lower support and upper melody.','Keep the thumb softer than the singing voice.',score('Tárrega'),[
+song('spanish-romance','Spanish Romance','Anonymous','Classical / traditional','First short section','Melody projection','Hear melody and accompaniment as separate layers.','Choose a simplified or licensed beginner edition; learn voices separately.','Melody remains clear.'),
+song('lagrima','Lágrima','Francisco Tárrega','Classical miniature','First phrase; stretch goal','Held bass','Listen for overlapping sustain.','Read a legal score at a slow tempo.','Two voices remain distinct.'),
+song('method-duet','Method Vol. 1 · two-voice pieces','Bradford Werner','Beginner method','First accessible solo with bass','Separate voices','Identify the highest note.','Work from the method.','Record four bars.',source)]),
+set('polyphony','Fernando Sor','Classical guitar composer','Study economical voicings and contrasting voice lengths.','Mark the melody and bass on a historical score.',score('Fernando Sor'),[
+song('sor60','Introduction to the Study of the Guitar, Op. 60','Fernando Sor','Classical study','Choose an early accessible study','Voice leading','Track the outer voices.','Follow a legal score and rehearse parts separately.','Clear note releases.'),
+song('carcassi60','25 Études, Op. 60','Matteo Carcassi','Classical étude','Choose a teacher-appropriate étude','Arpeggiated harmony','Listen for phrase direction.','Learn a small section from a legal score.','Keep melody above harmony.'),
+song('greensleeves','Greensleeves','Traditional','Folk / early music','An easy solo edition','Chord melody','Hear harmony under the tune.','Use an authorized or public-domain edition.','Smooth changes without dropping the tune.')]),
+set('expression','Julian Bream','Classical guitar interpretation','Study changes of timbre and dynamic direction.','Record the same phrase twice with differing tone.',score('classical guitar tone'),[
+song('adelita','Adelita','Francisco Tárrega','Classical miniature','First phrase','Rubato and legato','Identify phrasing and breathing.','Play from an authorized score.','Shape a phrase without disrupting pulse.'),
+song('estudio-sencillo','Estudios Sencillos','Leo Brouwer','Modern classical','A suitable early study','Dynamic contrast','Observe contrasting articulation.','Use a purchased or authorized score.','Two clearly distinct dynamic levels.',source),
+song('lagrima-complete','Lágrima · complete piece','Francisco Tárrega','Classical','Full piece','Musical storytelling','Compare phrase climaxes.','Practice the full score with marked dynamics.','A convincing uninterrupted recording.')]),
+set('cinematic','Nathan Mills','Beyond The Guitar','Observe the melody hierarchy and changing texture in his arrangements.','Use his official tutorials and an authorized arrangement; learn one outer voice at a time.',channel,[
+song('fairytale','Fairytale (Shrek)','Beyond The Guitar · inspiration','Film','Choose a playable licensed edition','Warm sustained sound','Notice contrast between sparse and dense textures.','Learn from your purchased or authorized score.','One complete accessible section.',channel),
+song('oogway','Oogway Ascends','Beyond The Guitar · inspiration','Film','Choose a suitable licensed edition','Soft melody projection','Listen for space and phrasing.','Study your authorized score at slow tempo.','Melody stays audible.',channel),
+song('romantic-flight','Romantic Flight','Beyond The Guitar · stretch goal','Film','Short accessible phrase','Texture and form','Observe the buildup of intensity.','Choose a legal arrangement matched to your level.','Connect two sections.',channel)]),
+set('technique','Francisco Tárrega','Advanced classical technique','Study how specialized techniques serve a long melodic line.','Practice isolated technique before returning to repertoire.',score('Tárrega tremolo'),[
+song('recuerdos','Recuerdos de la Alhambra','Francisco Tárrega','Advanced classical','One practice phrase','Tremolo','Hear the sustained melodic illusion.','Use a legal edition; practice tremolo slowly first.','Even soft attacks.'),
+song('capricho','Capricho árabe','Francisco Tárrega','Advanced classical','An accessible small section','Slurs and tone','Listen for flexible articulation.','Learn from a legal score.','Clean transitions.'),
+song('harmonics-study','Natural harmonics study','Classical guitar technique','Technique','12th-fret harmonics','Harmonics','Listen for clarity.','Follow the classical guitar lesson library.','Four clear harmonics.',source)]),
+set('arranging','Nathan Mills','Beyond The Guitar Academy','Study his teaching on fretboard chord shapes, voicing and arranging.','Apply the process to a historical melody or other authorized material.',academy,[
+song('arrange-folk','Traditional melody project','Your arrangement','Arranging','One public-domain tune','Playable voicing','Study its phrase shape.','Work from an identified historical score.','Explain your bass and harmony choices.',academy),
+song('arrange-classical','Classical melody reduction','Your arrangement','Arranging','One historical score','Voice priority','Identify essential musical lines.','Plan a playable solo reduction from the score.','Record and revise a short section.',academy),
+song('arrange-capstone','Cinematic arrangement capstone','Your project','Arranging','Authorized material','Texture and form','Compare sparse versus full textures.','Use a melody you have permission to arrange.','Complete and document a performance.',academy)])
 ];
