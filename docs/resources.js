@@ -1,9 +1,7 @@
-import { studyTracks } from './study.js?v=cinema2';
+import { studyTracks } from './study.js?v=touch2';
 export const resources={
  method:{title:'Free Classical Guitar Method Vol. 1',provider:'This is Classical Guitar',format:'Read / watch',href:'https://www.thisisclassicalguitar.com/free-classical-guitar-method-book-pdf/'},
  beginner:{title:'Classical guitar for beginners',provider:'This is Classical Guitar',format:'Watch',href:'https://www.thisisclassicalguitar.com/learn-classical-guitar-for-beginners/'},
- academy:{title:'Beyond The Guitar Academy',provider:'Nathan Mills',format:'Watch',href:'https://www.youtube.com/@BeyondTheGuitarAcademy'},
- channel:{title:'Beyond The Guitar',provider:'Nathan Mills',format:'Watch',href:'https://www.youtube.com/@BeyondTheGuitar'},
  theory:{title:'Music theory lessons',provider:'musictheory.net',format:'Read',href:'https://www.musictheory.net/lessons'},
  ear:{title:'Ear training exercises',provider:'musictheory.net',format:'Try',href:'https://www.musictheory.net/exercises'},
  rhythm:{title:'Learning Music',provider:'Ableton',format:'Try',href:'https://learningmusic.ableton.com/'}
@@ -44,8 +42,6 @@ Object.assign(resources,{
   grade3:werner('Grade 3 repertoire','classical-guitar-repertoire-lessons-grade-3'),
   bach:werner('Prelude BWV 999','bach-prelude-d-minor-bwv-999'),
   romance:werner('Spanish Romance','spanish-romance-tab-free-pdf'),
-  arranging:{provider:'Nathan Mills',format:'Lesson',title:'Your first arrangement',href:'https://www.beyondtheguitar.com/blog/how-to-make-your-first-guitar-arrangement'},
-  chords:{provider:'Nathan Mills',format:'Lesson',title:'Identifying chords by ear',href:'https://www.beyondtheguitar.com/blog/ear-training-101-how-to-identify-chords-by-ear-part-1'},
   corner:{provider:'Simon Powis',format:'Reference',title:'Classical Guitar Corner · graded repertoire',href:'https://www.classicalguitarcorner.com/graded-repertoire-for-classical-guitar-tab/'},
   rcm:{provider:'Royal Conservatory of Music',format:'Syllabus',title:'Classical guitar syllabus',href:'https://teacherportal.rcmusic.com/Resources/Syllabus-Classical-Guitar'}
 });
@@ -60,6 +56,7 @@ export const references = [
   ['method','Source for Levels 1–3. The page numbers refer to the free Volume 1 method.'],
   ['corner','Compare the technical demands of specific editions as repertoire gets harder.'],
   ['rcm','Compare your playing, reading, ear skills and technique against a formal syllabus.'],
-  ['arranging','Use the arranging lesson alongside the final project.']
+  ['balance','Hear how the melody stands out above a quiet accompaniment.'],
+  ['record','Compare the feel of two performances without watching your hands.']
 ];
-export const studyResources=Object.fromEntries(studyTracks.map(t=>[t.id,Object.fromEntries(t.lessons.map(l=>[l.id,[[{shifts:'shifts',arrangement:'arranging',rubato:'phrasing',bass:'chords'}[l.id]||{theory:'theory',ear:'ear',fretboard:'method',literacy:'method',rhythm:'rhythm'}[t.id],l.pass]]]))]));
+export const studyResources=Object.fromEntries(studyTracks.map(t=>[t.id,Object.fromEntries(t.lessons.map(l=>[l.id,[[{shifts:'shifts',arrangement:'balance',rubato:'phrasing',bass:'balance'}[l.id]||{theory:'theory',ear:'ear',fretboard:'method',literacy:'method',rhythm:'rhythm'}[t.id],l.pass]]]))]));

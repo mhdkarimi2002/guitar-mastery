@@ -1,18 +1,18 @@
-# Stillnote — Cinematic fingerstyle academy
+# Stillnote — Expressive fingerstyle on nylon strings
 
 [Open the studio](https://mhdkarimi2002.github.io/guitar-mastery/#today) · [Roadmap](https://mhdkarimi2002.github.io/guitar-mastery/#roadmap) · [Repertoire](https://mhdkarimi2002.github.io/guitar-mastery/#songs) · [Study](https://mhdkarimi2002.github.io/guitar-mastery/#study)
 
-Learn solo fingerstyle on a standard nylon-string guitar (E2–A2–D3–G3–B3–E4), with cinematic performance and independent arranging as long-term goals. Inspired by Nathan Mills' approach; not affiliated with Beyond The Guitar.
-
 ## How to follow the course
 
-Start at Level 0 with posture, all six open strings, a tuning reference and a steady pulse. Levels 1–3 cover single melodies, chord accompaniment and independent voices. Levels 4–6 introduce graded solo repertoire, articulation, movement around the neck and interpretation. Levels 7–8 cover advanced textures, cinematic performance and an independent arranging project. Use the entry skills and recorded checkpoints to decide when to advance. These stages are independent of examination grades.
+Start at Level 0 with posture, tuning and pulse. Levels 1–3 build a melody, add chords and bring the thumb and fingers together. Levels 4–6 use classical pieces to teach connected playing, shifts, balance and phrasing. Try a short task from one of your four goal pieces at each of these six levels.
 
-The roadmap groups nine levels into three grades and 28 modules. Preview a level’s modules, open the first unfinished one and follow its skill tutorials in order. Each module ends with a practical assignment and a readiness check. Marking a module complete saves your place. The level check is separate, and the optional tremolo module can be skipped. Level 0 previews the first three songs. Open Repertoire for the pieces, their relevant techniques, expressive choices and specific sections to record. The 30 supporting topics are mapped to the levels where they first become useful. The Today view follows your current level and repertoire status. Old drill bookmarks lead to the relevant repertoire.
+At Level 7, play *Married Life* and *Merry-Go-Round of Life* with a light waltz pulse. Tárrega’s *Adelita* is an optional study in contrast. Level 8 brings together two complete solo performances, *The Last of Us* and *Nothing Else Matters*. Use the listening checklists to compare two unedited recordings at least a week apart.
 
-The first nine assignments link to the [free Werner method](https://www.thisisclassicalguitar.com/free-classical-guitar-method-book-pdf/). The later lessons use graded resources by [Bradford Werner](https://www.thisisclassicalguitar.com/classical-guitar-repertoire-lessons-grade-3/), [Simon Powis](https://www.classicalguitarcorner.com/graded-repertoire-for-classical-guitar-tab/), the [RCM syllabus](https://teacherportal.rcmusic.com/Resources/Syllabus-Classical-Guitar) and [Nathan Mills](https://www.beyondtheguitar.com/blog/how-to-make-your-first-guitar-arrangement). Some scores are sold separately. The three film scores are optional. The free final project uses familiar traditional melodies.
+The roadmap groups nine levels into three grades. Open a module to follow its skill tutorials, try its assignment and check readiness. Module and level progress are separate. Repertoire contains 23 assignments with individual covers, technique tips, expressive choices and checkpoints. Study has 30 supporting topics. Earlier progress is retained. The new Level 7 and 8 projects have their own completion checks.
 
-The 24 cover illustrations and nine roadmap banners are original AI-generated visuals, independent of the publishers and performers. Scores and performances stay on their respective sites.
+The first nine assignments link to the [free Werner method](https://www.thisisclassicalguitar.com/free-classical-guitar-method-book-pdf/). The course also draws on [Bradford Werner](https://www.thisisclassicalguitar.com/classical-guitar-repertoire-lessons-grade-3/), [Simon Powis](https://www.classicalguitarcorner.com/graded-repertoire-for-classical-guitar-tab/) and the [RCM syllabus](https://teacherportal.rcmusic.com/Resources/Syllabus-Classical-Guitar). Check tuning, capo and fingering in the edition you choose. Alternative paid scores may differ from the linked tutorials.
+
+Cover illustrations and roadmap banners are original AI-generated visuals. Scores and performances stay on their respective sites.
 
 Suggested 45-minute day — 5 min warmup, 15 min roadmap, 10 min musicianship, 15 min repertoire and reflection. Use the timer, metronome, six-string fretboard, ear quizzes, reading lab, tuning references and recorder as needed.
 

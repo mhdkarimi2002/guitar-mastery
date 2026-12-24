@@ -616,3 +616,23 @@ dialog > * + * { margin-top: 12px; }
 .chord-card .level-done { padding-top: 12px; }
 .chord-card:has(input:checked) { border-color: var(--green); }
 .chord-card:has(input:checked) label { color: var(--green); }
+
+.song-goals { margin-bottom: 24px; }
+.goal-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(12px,1.8vw,22px); margin-top: 15px; }
+.goal-grid a { text-decoration: none; color: var(--ink); min-width: 0; }
+.goal-grid img { border-radius: 12px; box-shadow: 0 4px 12px #100d0b1c; }
+.goal-grid .eyebrow { display: block; color: var(--accent); margin: 13px 0 6px; font-size: .68rem; }
+.goal-grid h3 { font-size: clamp(1.05rem,1.45vw,1.32rem); letter-spacing: -.025em; }
+.goal-grid a:hover h3 { color: var(--accent); }
+.goal-grid p { font-size: .84rem; margin-top: 5px; }
+.level-songs .first-pass { padding: 14px; margin: 0 0 15px; background: var(--soft); border-radius: 10px; }
+.level-songs .first-pass .eyebrow { color: var(--accent); font-size: .7rem; }
+.first-pass a { border: 0; padding: 9px 0 0; grid-template-columns: 58px minmax(0,1fr) 15px; gap: 10px; }
+.first-pass a small { line-height: 1.5; }
+.take-checks { border: 1px solid var(--line); padding: 12px; border-radius: 9px; margin: 15px 0; min-width: 0; }
+.take-checks legend { font-weight: 700; font-size: .87rem; padding: 0 5px; }
+.take-checks label { display: flex; align-items: flex-start; gap: 9px; font-size: .86rem; cursor: pointer; }
+.take-checks label + label { margin-top: 8px; }
+.take-checks input { flex-shrink: 0; margin-inline: 0; }
+.other-score { display: block; margin-top: 8px; }
+@media (max-width: 870px) { .goal-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }

@@ -4,7 +4,7 @@ export const pitchName = midi => pitchNames[(midi%12+12)%12];
 export const openReferenceStrings = () => tuning.nylon.strings.map((midi,i)=>({midi,number:6-i,name:pitchName(midi),label:pitchName(midi)+(Math.floor(midi/12)-1)}));
 export const routine = [{title:'Understand & warm up',minutes:3,icon:'ear'},{title:'Slow deliberate practice',minutes:7,icon:'hand'},{title:'Apply & record',minutes:5,icon:'journal'}];
 export const patterns = {'All notes':[0,1,2,3,4,5,6,7,8,9,10,11],'Root & fifth':[0,7],'Major triad':[0,4,7],'Minor triad':[0,3,7],'Major scale':[0,2,4,5,7,9,11],'Natural minor':[0,2,3,5,7,8,10],'Minor pentatonic':[0,3,5,7,10],'Major seventh':[0,4,7,11],'Dominant seventh':[0,4,7,10]};
-export const lessonKey = lesson => 'fingerstyle-v1-'+lesson.id;
+export const lessonKey = lesson => 'fingerstyle-v1-'+(lesson.id === 'phrasing' ? 'cinematic' : lesson.id);
 
 // Stage names describe the work here. They are independent of examination grades.
 export const exercises = [
@@ -12,7 +12,7 @@ export const exercises = [
     id:'pulse', title:'Your first melody', stage:'First position', bpm:50,
     focus:'Alternation and tone',
     entry:'Tune all six strings and play open A on the beat. Review Level 0 if you need help finding it.',
-    summary:'Read a melody on the first three strings and shape a quiet answer.',
+    summary:'Play a simple melody and explore how a single note fades in The Last of Us.',
     steps:[
       'Start with Werner’s pages 12–25. Locate strings 1, 2 and 3. Count quarters aloud and hold a half note for two beats. Tap the rhythm of the upper part before playing.',
       'Curve the fingertip just behind the fret wire toward the guitar body. Ease off until it buzzes, then add only enough pressure to clear it. Alternate i and m from the large knuckle, releasing toward your palm without landing on another string.',
@@ -20,7 +20,7 @@ export const exercises = [
     ],
     nylon:'If the second finger sounds louder, compare i and m on one open string. Equalize their starting distance from the string.',
     expression:'Sing before you pluck. Mark where you naturally take a breath and let the note before it taper.',
-    arrange:'Hum the main tune of a favorite film theme and trace its rise and fall with your hand. Follow that voice when the accompaniment enters.',
+    arrange:'Hum the main theme of The Last of Us and trace its rise and fall with your hand. Follow that voice when the accompaniment enters.',
     checkpoint:'Read a new line in first position, then perform one student melody twice on different days. Keep an even beat through crossings and make one clear change in volume.',
     recall:'How can you make a repeated phrase sound more distant without slowing down?',
     answer:'Displace the string a little less, keep the same beat and listen for a softer attack.',
@@ -30,7 +30,7 @@ export const exercises = [
     id:'arpeggios', title:'Thumb, fingers and chords', stage:'Foundations', bpm:50,
     focus:'Arpeggios and chord changes',
     entry:'Alternate i and m through a short melody without catching adjacent strings.',
-    summary:'Support a melody with the thumb, then let a broken chord ring beneath a voice.',
+    summary:'Learn four open chords and try the opening finger movement of Nothing Else Matters.',
     steps:[
       'Learn open strings 6, 5 and 4 by touch. Set p above a low string and i, m, a over 3, 2, 1. Let the thumb travel past the index without colliding. Review Werner’s pages 38–41.',
       'For Waltz, keep the thumb quiet in three. For Dogwood, add a without stiffening the little finger. For Scarborough Fair, check Am (x02210) and Em (022000) separately. Place only the notes you need. Move silently between shapes before sounding the change.',
@@ -38,7 +38,7 @@ export const exercises = [
     ],
     nylon:'If a treble note is dead, check the side of the neighboring fretting finger. Curve it a little more before adding pressure.',
     expression:'Try humming over the accompaniment. If the thumb keeps pulling your attention away, let it travel through a smaller distance.',
-    arrange:'Listen twice to a soundtrack. First follow its low pulse, then its melody. Describe when they move together.',
+    arrange:'Listen twice to Nothing Else Matters. First follow its low pulse, then its melody. Describe when they move together.',
     checkpoint:'Play a waltz phrase with a quieter thumb, then sustain a broken chord through a clean change in the fingerstyle accompaniment. Repeat both tomorrow.',
     recall:'Why would preparing every finger on the strings at once spoil a ringing chord?',
     answer:'Touching a vibrating string stops it. Prepare each finger just in time when you need overlap.',
@@ -48,7 +48,7 @@ export const exercises = [
     id:'melody', title:'Two independent voices', stage:'Early solo playing', bpm:50,
     focus:'Sustain and balance',
     entry:'Keep a quiet thumb under moving fingers and read simple treble melodies.',
-    summary:'Keep two different note lengths alive with one pair of hands.',
+    summary:'Keep the melody ringing while the bass releases. Try it in Married Life.',
     steps:[
       'Read Werner’s pages 42–54 for fourth-string notes, eighths and two-part notation. Mark the ends of the bass notes. Tap one hand for each part before you combine them.',
       'Play the melody alone with i and m. Add p silently by touching the correct low string at each entry. Sound it softly on the next pass. Pluck shared attacks together, then stop only the voice whose time has ended.',
@@ -66,7 +66,7 @@ export const exercises = [
     id:'polyphony', title:'Chord melody and color', stage:'Developing soloist', bpm:52,
     focus:'Voicings and transitions',
     entry:'Read two voices, find the natural notes on all six strings and change open chords without pausing. Use Werner’s pp. 60–72 and the Volume 2 lessons to fill gaps before graded repertoire.',
-    summary:'Carry a tune over changing chords while keeping the inner notes quiet.',
+    summary:'Balance the outer voices in a short passage of Merry-Go-Round of Life.',
     steps:[
       'Study a single chord from the edition. Name its lowest and highest notes. Play them together, then touch the inner strings lightly to hear how much support the melody needs.',
       'Use Carulli to move from blocked chords to broken accompaniment. For Carcassi, compare the third of the parallel major and minor shapes. In Mertz, keep common notes down and prepare only the moving fingers.',
@@ -84,7 +84,7 @@ export const exercises = [
     id:'expression', title:'Slurs, shifts and barrés', stage:'Intermediate', bpm:48,
     focus:'Clean articulation',
     entry:'Maintain a melody over broken chords and identify fingerings, accidentals and rests in both voices.',
-    summary:'Move around the neck without letting the hard spots decide your phrasing.',
+    summary:'Make a change in Nothing Else Matters sound as smooth as the notes around it.',
     steps:[
       'In Sor, mark which voice needs to release. Play each separately. For a bass rest, let p return to the vibrating string while the upper voice continues.',
       'For Giuliani, hammer a fingertip close behind its fret without re-plucking. For a descending slur, hold the receiving finger first and release the higher one with a small inward brush. For Sagreras, cover two strings with the side of the index before extending the grip to only the required strings.',
@@ -99,10 +99,10 @@ export const exercises = [
     study:['fretboard/shifts','ear/intervals','literacy/form','rhythm/gap']
   },
   {
-    id:'cinematic', title:'A singing melody', stage:'Interpretation', bpm:48,
+    id:'phrasing', title:'A singing melody', stage:'Interpretation', bpm:48,
     focus:'Vibrato and dynamics',
     entry:'Shift into upper positions, hold a comfortable barré and keep the upper voice clear while the inner fingers move.',
-    summary:'Use the color and sustain of nylon strings to give a melody a vocal quality.',
+    summary:'Shape the decay of a note in The Last of Us. Compare stillness with gentle vibrato.',
     steps:[
       'Sing the phrase and mark one peak. Find each high note before shifting. On one sustained fretted note, gently rock the hand parallel to the string after the attack. Keep the fingertip in contact.',
       'Learn the top voice with its performance fingering. Add a quiet thumb, then the inner notes. In Romance, isolate the ring finger on the melody. In Sor, check each held chord tone before breaking it up.',
@@ -117,39 +117,39 @@ export const exercises = [
     study:['rhythm/rubato','ear/form','fretboard/register']
   },
   {
-    id:'technique', title:'Advanced textures', stage:'Advanced', bpm:45,
-    focus:'Ornaments and continuity',
-    entry:'Perform a complete intermediate solo with clean shifts, controlled slurs, steady broken chords and planned dynamics.',
-    summary:'Sustain tension across a long passage and keep ornaments inside the pulse.',
+    id:'waltzes', title:'Two waltzes, two moods', stage:'Interpretation', bpm:45,
+    focus:'Lift, color and direction',
+    entry:'Play a singing melody over soft moving notes. Choose one lesson per song and check its tuning and capo before playing.',
+    summary:'Give Married Life a light step and carry a longer, sweeping line through Merry-Go-Round of Life.',
     steps:[
-      'Count Adelita in three and identify the structural notes. Play without decoration, then fit each ornament back into its original space. Compare the next downbeat in both versions.',
-      'For Bach, check the edition’s tuning and locate the bass movement. Prepare each chord silently. Join two changes at a time while keeping common notes. If exploring tremolo, cycle p–a–m–i slowly with three light treble contacts and a quiet thumb.',
-      'Choose a destination several changes away. Make a recording and mark any places where speed or volume rises only because your hand is working harder. Rehearse starting from three different places.'
+      'Start with Married Life. Tap three, hum a short phrase and make the bass land gently. Keep the tune ringing while the other fingers release.',
+      'In Merry-Go-Round of Life, play only the melody and bass. Add the inner voices quietly and let the phrase grow across the changes. Use Adelita only if you want extra work on ornament timing.',
+      'Record the same length of each piece. Ask someone which sounds playful and which feels like it is reaching for something. Adjust attack or note length before changing speed.'
     ],
-    nylon:'Keep the fingertips close to the strings. For tremolo, pause at the first sign of stiffness. Evenness comes before faster repetitions.',
-    expression:'Decide which harmony needs the most intensity. Keep the neighboring attacks softer so the phrase has somewhere to grow.',
-    arrange:'Test the same phrase as melody with bass and as a fuller texture. Identify one note you can omit to preserve the pulse and the tune.',
-    checkpoint:'Perform a complete advanced selection and a contrasting passage. Restart from three landmarks, maintain the phrase through an ornament or chord shift and repeat the performance a week later. Tremolo is optional.',
-    recall:'Why practice a decorated phrase without ornaments?',
-    answer:'It reveals the pulse and structural melody so the decoration can return without delaying the next beat.',
+    nylon:'Try a slightly firmer fingertip release for a light bounce. For a rounder answer, move closer to the fingerboard and listen to the decay.',
+    expression:'Give the two waltzes different characters. Keep the pulse steady and change the length of the supporting notes first.',
+    arrange:'Hum the part you want a listener to remember. On playback, check that it stays audible when the accompaniment gets busier.',
+    checkpoint:'Play both waltzes from beginning to end in your chosen versions. Keep a light pulse in Married Life and make one long build and release in Merry-Go-Round of Life. Adelita is optional.',
+    recall:'How can you make a waltz feel lighter without speeding up?',
+    answer:'Shorten the supporting notes and keep the melody connected over the same pulse.',
     study:['theory/sevenths']
   },
   {
-    id:'arranging', title:'Cinematic arranging', stage:'Independent mastery', bpm:50,
-    focus:'Arranging and performance',
-    entry:'Perform contrasting pieces, recover from a missed note, identify a melody and bass by ear and find several playable chord shapes.',
-    summary:'Study a film arrangement, then make and perform an independent solo version of a different tune.',
+    id:'performance', title:'The Last of Us & Nothing Else Matters', stage:'Solo performance', bpm:50,
+    focus:'Restraint, vocal phrasing and dynamics',
+    entry:'Choose one complete solo version of each piece. Follow its tuning, capo and fingering. The goal is to make both pieces sound like you.',
+    summary:'Perform The Last of Us with space and restraint. Bring the vocal line and full dynamic range to Nothing Else Matters.',
     steps:[
-      'Choose one film study or the free path below. Identify the main sections, sing the melody, locate its range on the guitar and mark the important bass changes. Test two keys or registers before committing.',
-      'Keep the melody and a sparse bass. Add a third or seventh where the harmony is unclear. Compare inversions, try an open string for a difficult hold, and remove doubled tones if a shift interrupts the line.',
-      'Perform the full form from three independent starting points. Record a complete take, mark one issue in time, balance or direction and revise. Repeat next week without the reference performance.'
+      'The Last of Us · Start with a sparse phrase. Mark the moment each bass note ends. Keep the melody alive, then let the silence last exactly as long as you intend.',
+      'Nothing Else Matters · Start beyond the intro. Sing the vocal line and play it alone. Add the bass and inner notes at a lower volume. Join the surrounding sections.',
+      'Make a complete take of one piece. Listen without watching. Mark one beautiful moment and one distraction. Repair only that transition and repeat the take. Alternate pieces between sessions.'
     ],
-    nylon:'If a stretch stops the melody, move a supporting note to another octave, change the inversion or leave out a doubling. Compare the recordings before deciding.',
-    expression:'Write a mood for the opening, change and return. Choose one audible difference in register, attack or density for each. Let silence after the final note belong to the performance.',
-    arrange:'Free path · Return to the traditional melody of Au clair de la lune. Work out your own bass and harmony by ear. Make two contrasting sections, document fingering and record your version. Repeat on a second familiar public-domain tune.',
-    checkpoint:'Present a continuous three-piece set including a complete arrangement of your own. Explain key, voicings and emotional arc. Get a listener’s feedback, revise and perform again after a week. Transfer the process to an unfamiliar melody without a tutorial.',
-    recall:'When does an inner voice earn its place?',
-    answer:'When it clarifies harmony, adds meaningful motion or changes the character while the melody remains clear and playable.',
+    nylon:'Bring out the melody by softening your thumb first. If you want more intensity, move a little toward the bridge and use a firmer release. Keep the wrist relaxed.',
+    expression:'For The Last of Us, try saying less. For Nothing Else Matters, imagine a singer taking a breath before the loudest line. Keep the beginning soft enough to make room for that lift.',
+    arrange:'Play your recording quietly. Can you follow the tune, feel the pulse across the pauses and tell where the energy changes?',
+    checkpoint:'Record two complete, unedited performances of each piece a week apart. Keep the tune clear, the joins quiet, the timing deliberate and the ending controlled. Ask a listener where the emotion changed and compare their answer with your plan.',
+    recall:'Does the listener hear the emotional peak where you intended it?',
+    answer:'Compare two takes at equal volume. If the peak comes at a difficult grip, reduce that accent and prepare the change sooner.',
     study:['theory/arrangement']
   }
 ];

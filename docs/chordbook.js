@@ -90,13 +90,13 @@ export const chordLevels = [
     title: 'Seventh chords and moving voices', learn: ['g7', 'cmaj7', 'gmaj7', 'am7', 'dm7', 'gm', 'em7'],
     review: ['d7', 'e7', 'a7', 'b7', 'fs7', 'dm', 'am', 'em', 'c', 'g'],
     focus: 'Compare the seventh in G7 and Gmaj7. Play each grip as a block before separating its voices. These charts use standard tuning. Recheck string 6 if your edition uses drop D.',
-    study: 'theory/sevenths', song: 'bach-999'
+    study: 'theory/sevenths', song: 'merry-go-round'
   },
   {
-    title: 'Color and bass choices for arranging', learn: ['ds2', 'ds4', 'as2', 'cadd9', 'gB', 'dFs'],
+    title: 'Color under a vocal melody', learn: ['ds2', 'ds4', 'as2', 'cadd9', 'gB', 'dFs'],
     review: ['d', 'a', 'g', 'c', 'ce', 'cg', 'am7', 'cmaj7', 'em7', 'dm7'],
-    focus: 'Try these colors in your own arrangement. A suspended chord replaces the third. An added ninth keeps it. Choose voicings that leave the melody free. Check tuning and capo against your film score.',
-    study: 'theory/arrangement', song: 'fairytale'
+    focus: 'Explore these colors as separate shapes. A suspended chord replaces the third. An added ninth keeps it. Choose voicings that leave the melody free. Follow the shapes, tuning and capo in your chosen solo version.',
+    study: 'theory/arrangement', song: 'nothing-else-matters'
   }
 ];
 

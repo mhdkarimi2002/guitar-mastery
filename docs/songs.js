@@ -3,10 +3,7 @@ const werner = slug => 'https://www.thisisclassicalguitar.com/' + slug + '/';
 const method = page => ['Free method · p. ' + page, 'https://www.thisisclassicalguitar.com/wp-content/uploads/2024/11/Classical-Guitar-Method-Vol1-Werner.pdf#page=' + page];
 const video = slug => ['Video lesson', werner(slug)];
 const score = slug => ['Score & lesson', werner(slug)];
-const film = path => ['Paid score · Musicnotes', 'https://www.musicnotes.com/sheetmusic/beyond-the-guitar/' + path];
 const manual = werner('free-classical-guitar-method-book-pdf');
-const academy = 'https://www.beyondtheguitar.com/blog/how-to-make-your-first-guitar-arrangement';
-const guitarist = 'https://www.youtube.com/@BeyondTheGuitar';
 function piece(id, art, title, artist, source, section, focus, play, listen, check) {
   const [label, recording] = source;
   return {id, cover:'art/'+String(art).padStart(2,'0')+'.webp', title, artist, label, recording, section, focus, play, listen, check};
@@ -110,7 +107,7 @@ export const songSets = [
       'Listen for an accent after the move. Keep the arrival soft enough that a listener cannot locate the shift.',
       'Three relaxed landings with each required note clear. Stop and reset if the thumb starts squeezing.')
   ]),
-  set('cinematic','Francisco Tárrega',werner('vibrato-lesson-classical-guitar'),
+  set('phrasing','Francisco Tárrega',werner('vibrato-lesson-classical-guitar'),
     'Compare a sustained melody in Lágrima with the repeating accompaniment of Romance. Follow the line that you could sing.',
     'Take an exposed long note and compare stillness with a small delayed vibrato. Keep the version that suits the phrase.',[
     piece('lagrima',14,'Lágrima','Francisco Tárrega',score('lagrima-by-tarrega-free-pdf'),
@@ -129,42 +126,43 @@ export const songSets = [
       'Aim for one long arc through the repeated texture. Try a brighter color at the change of mode and keep the pulse flowing.',
       'A complete minor section with even inner voices and no gaps before barrés.')
   ]),
-  set('technique','J. S. Bach & Francisco Tárrega',werner('bach-prelude-d-minor-bwv-999'),
-    'Compare the forward pull of changing harmony with the floating effect of a repeated high note.',
-    'Choose a short passage and remove the repeated notes in practice. Listen to the larger shape before restoring detail.',[
-    piece('adelita',8,'Adelita','Francisco Tárrega',score('adelita-mazurca-tarrega-free-pdf-or-tab'),
-      'Opening mazurka strain, then the contrasting section.',
-      'Ornaments and time','Count the dance in three. Leave out ornaments on the first pass, then fit them inside the existing pulse. Pre-place the receiving finger for each descending slur.',
+  set('waltzes','Michael Giacchino and Joe Hisaishi',werner('lesson-combining-phrasing-relaxation-technique-practice'),
+    'Hum both melodies. Where does one feel playful and the other feel as if it is reaching for something? Listen for how long the supporting notes stay in the air.',
+    'Keep the melody connected. Compare a short, light accompaniment with a longer, warmer one at the same speed.',[
+    piece('married-life','married-life','Married Life','Michael Giacchino · Up',['NBN Guitar · Lesson 1 of 3','https://www.youtube.com/watch?v=9WUPOoLtXsg'],
+      'Begin with the melody from one short phrase of the lesson. Add the bass before the remaining notes. Join the three lessons for the complete solo.',
+      'A light waltz pulse','Feel three beats with one gentle landing. Shorten supporting notes by touching only those strings. Let the top line continue through the gaps.',
+      'Play the first statement as a smile. On its return try a softer thumb and let the last melody note linger, as if you were remembering the moment.',
+      'The melody stays connected above light, separated support. A listener hears a change of mood without a change of basic pace.'),
+    piece('adelita',8,'Adelita','Francisco Tárrega · optional classical study',score('adelita-mazurca-tarrega-free-pdf-or-tab'),
+      'Choose a decorated phrase as a short study in timing. Skip this if the two waltzes already feel effortless.',
+      'Ornaments and time','Count in three. Leave out ornaments on the first pass, then fit them inside the existing pulse. Prepare the receiving finger for each descending slur.',
       'Let a small hesitation at a phrase end resolve into a clear next beat. Avoid slowing down only at hard grips.',
       'The dance pulse remains audible with and without ornamentation.'),
-    piece('bach-999',22,'Prelude in D minor · BWV 999','J. S. Bach · guitar edition',video('bach-prelude-d-minor-bwv-999'),
-      'Opening group of changing harmonies in the linked edition. Check its tuning before playing.',
-      'Harmonic direction','Read each grip as a chord. Follow the moving bass separately, then prepare each new contact while the previous shape is still sounding. Learn one overlap between groups at a time.',
-      'Choose the chord of highest tension. Grow toward it over several changes instead of accenting the first note of every pattern.',
-      'Maintain a continuous pulse across three changes and describe where the tension releases.'),
-    piece('recuerdos',19,'Recuerdos de la Alhambra','Francisco Tárrega · optional extension',score('recuerdos-de-la-alhambra-tarrega-free-pdf'),
-      'Optional advanced study. Begin with one comfortable shape and a very short passage.',
-      'Tremolo','Practice the thumb, ring, middle and index cycle slowly on open strings. Keep the three treble contacts close and equal. Add a single comfortable grip before attempting any shift.',
-      'Listen for a single sustained ribbon of sound. Quiet the thumb if you hear a bump at the beginning of every cycle.',
-      'Several relaxed, evenly spaced cycles. Full performance is a separate long-term project.')
+    piece('merry-go-round','merry-go-round','Merry-Go-Round of Life','Joe Hisaishi · Howl’s Moving Castle',['Everything Guitar · Lesson','https://www.youtube.com/watch?v=yG8_djLQKt4'],
+      'Choose one version. Check its tuning and capo. Learn the main theme alone, then its accompaniment, then join the contrasting sections.',
+      'Long phrases over moving chords','Play the outside voices slowly. Find the next melody note before moving your hand, keep common fingers down and soften the inner notes.',
+      'Imagine one long breath over several changes. Let the sound grow toward one chosen arrival, then draw the hand toward the fingerboard for a warmer reply.',
+      'The dance continues through shifts. A listener can identify the peak and hear the energy subside.')
   ]),
-  set('arranging','Nathan Mills · Beyond The Guitar',academy,
-    'Compare the tune you remember with the texture of a solo guitar performance. Which voice tells you where the harmony changes?',
-    'Take a melody you know well and have permission to arrange. Sketch two registers, try the outer voices, then keep only the inner notes you can sustain comfortably.',[
-    piece('oogway',16,'Oogway Ascends','Kung Fu Panda · Nathan Mills',film('oogway-ascends-from-kung-fu-panda/MN0228450'),
-      'One lyrical phrase from the Mills edition. Check the score for tuning and position first.',
-      'Resonance and space','Mark where each voice should stop. Test lower-string damping with the side of the thumb while allowing the melody to ring. Coordinate the releases before adding rubato.',
-      'Leave the opening intimate. Delay vibrato until a sustained note has settled. Let the quietest phrase end breathe without losing the next entrance.',
-      'Record a phrase where the melody remains audible all the way through the decay.'),
-    piece('fairytale',21,'Fairytale','Shrek · Nathan Mills',film('fairytale-from-shrek/MN0218705'),
-      'Choose one phrase and its continuation in the Mills edition.',
-      'Layering a theme','Identify melody, supporting bass and inner motion. Learn the outer pair first, then add one moving voice at a time. Mark a finger you can retain across each change.',
-      'Try the first entrance as if telling a secret. Bring the sound closer in the answer with a slightly firmer attack and the same tempo.',
-      'Make two sections sound different while the listener can still follow the theme.'),
-    piece('romantic-flight',23,'Romantic Flight','How to Train Your Dragon · Nathan Mills',film('romantic-flight-from-how-to-train-your-dragon/MN0229373'),
-      'Map the full form. Start with one build and release, then link it to adjacent sections.',
-      'Long-range dynamics','Plan the highest position and the release after it. Practice the final move of each section into the first of the next. Save a comfortable volume reserve for the highest point.',
-      'Make the feeling of lift come from a gradually brighter tone and fuller support. Record a second take with less volume and compare the sense of arrival.',
-      'Play through the joined sections without resetting and identify the climax on playback.')
+  set('performance','Two ways to tell a story',werner('using-video-as-a-practice-evaluation-tool'),
+    'In The Last of Us, notice what happens after a note. In Nothing Else Matters, follow the vocal line and listen for the moment the whole sound grows.',
+    'Record two takes from the same distance. In one change only the length of the bass. In the other change only how strongly the melody projects. Keep the choice you can hear with your eyes closed.',[
+    piece('last-of-us','last-of-us','The Last of Us','Gustavo Santaolalla · main theme',['Soviet Guitar · Lesson','https://www.youtube.com/watch?v=Ou8zCdy49LE'],
+      'Learn one exposed phrase, then its return. Connect each section of your chosen solo version, including the ending.',
+      'Space, decay and restraint','Play the melody alone. Mark the ends of bass notes and stop them with the thumb while allowing a treble note to fade. Join each transition from a beat before it.',
+      'Start close and intimate near the soundhole. Leave one deliberate breath before a return. Try a still note first, then a trace of late vibrato. Choose the one that sounds more vulnerable.',
+      'Record the complete theme twice on different days. The silences sound deliberate, the melody stays clear and the ending fades without hand noise.'),
+    piece('nothing-else-matters','nothing-else-matters','Nothing Else Matters','Metallica · solo fingerstyle',['Fingerstyle Club · Lesson','https://www.youtube.com/watch?v=omNGbYyEK1g'],
+      'Choose a complete solo version that carries the sung line. Learn the introduction, voice-led sections, transitions and ending. Work past the intro from the first week.',
+      'A singing melody over arpeggios','Keep a broad pulse while the fingers subdivide it. Hum the vocal part, play it alone, then add a small thumb stroke and quiet inner notes. Rehearse each change of texture across the join.',
+      'Make the opening feel private. Keep a little volume in reserve until the strongest vocal arrival. Try opening the tone and lengthening the melody there before you play any louder. Let the ending settle.',
+      'Two complete unedited takes a week apart. You can hum the vocal line from playback, feel the build and hear a controlled release without rushing.')
   ])
 ];
+
+export const alternateScores = {
+  'merry-go-round': 'https://www.sheetmusicplus.com/en/product/merry-go-round-of-life-24122458.html',
+  'last-of-us': 'https://www.sheetmusicplus.com/en/product/the-last-of-us-22455832.html',
+  'nothing-else-matters': 'https://www.sheetmusicplus.com/en/product/nothing-else-matters-22553431.html'
+};

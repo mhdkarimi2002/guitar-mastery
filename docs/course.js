@@ -6,7 +6,7 @@ const unit = (id, title, skills, practice, pass, song, optional = false) =>
 export const grades = [
   { title: 'Foundations', levels: [0,1,2], goal: 'Tune up, play a tune and accompany a singer with open chords.' },
   { title: 'Solo fingerstyle', levels: [3,4,5], goal: 'Play a melody and bass together, then add chords, slurs and shifts.' },
-  { title: 'Cinematic performance', levels: [6,7,8], goal: 'Shape a solo performance and arrange a theme for one guitar.' }
+  { title: 'Expressive fingerstyle', levels: [6,7,8], goal: 'Play Married Life and Merry-Go-Round of Life, then perform The Last of Us and Nothing Else Matters in full.' }
 ];
 
 export const modules = [
@@ -91,25 +91,36 @@ export const modules = [
       'The three subdivisions stay even and the tune is clear from a quiet recording.', 'spanish-romance')
   ],
   [
-    unit('dance','Decorate a melody without disturbing the dance',[1,2],
+    unit('light-waltz','Married Life · Make the accompaniment dance',[1,2,3,4],
+      'Play one phrase with the tune alone. Add the bass, then a short, light accompaniment. Record a bright first statement and a gentler return.',
+      'The upper line sings through each release. The return sounds more tender at the same pace.', 'married-life'),
+    unit('dance','Adelita · Place an ornament in time',[5,6],
       'Play a plain version in three. Restore the grace notes one by one while tapping the main beats.',
-      'The next downbeat falls in the same place with or without the ornament.', 'adelita'),
-    unit('direction','Build tension across several harmonies',[3,4,5,6,7,10],
-      'Check the tuning. Follow the bass, name the changing harmonies and prepare three places to restart.',
-      'The phrase builds to one planned peak and you can recover from any landmark.', 'bach-999'),
-    unit('tremolo','Explore a sustained tremolo line',[8,9],
-      'Keep the three treble contacts even on open strings. Add an easy grip and a single bass change.',
-      'The upper voice stays even as the thumb moves. Skip this module if tremolo is outside your goal.', 'recuerdos', true)
+      'The next downbeat falls in the same place with or without the ornament.', 'adelita',true),
+    unit('howl','Merry-Go-Round of Life · Carry a long phrase',[7,8,9,10],
+      'Play across the most difficult chord change slowly. Choose one high point several changes away, then build to it and come back down.',
+      'You can hear the melody through every change. The peak lands where you intended, even without watching your hands.', 'merry-go-round')
   ],
   [
-    unit('outline','Find the melody and its bass by ear',[1,2,3,4,5],
-      'Use a familiar traditional melody or a film study you own. Map the form, compare two keys and play only the outer parts.',
-      'The theme is recognizable with melody and bass alone.', 'oogway'),
-    unit('layers','Build a more expressive return',[6,7,8],
-      'Add an inner voice to your own arrangement. Decide which low notes should ring and which should leave silence.',
-      'The return has more depth and the extra voice leaves the melody clear.', 'fairytale'),
-    unit('perform','Arrange and record a complete solo',[9,10,11,12],
-      'Plan the peak of your arrangement. Record a complete take, revise one transition and perform it with two other pieces.',
-      'You can repeat the set a week later and arrange a second tune without following a tutorial.', 'romantic-flight')
+    unit('stillness','The Last of Us · Let silence carry the feeling',[1,2,3,4],
+      'Play one phrase twice, changing only when you release the bass. Choose the clearer take. Keep that timing as you join the complete theme.',
+      'Your pauses are repeatable, quiet notes speak clearly and the final sound fades cleanly.', 'last-of-us'),
+    unit('voice','Nothing Else Matters · Make the guitar sing',[5,6,7,8,9],
+      'Hum the vocal line, then play it with quiet support. Connect the intro to the first sung section. Build the full solo, including the ending.',
+      'At low playback volume you can follow the vocal melody through the changes and hear a clear lift without rushing.', 'nothing-else-matters'),
+    unit('two-solos','Perform both pieces from start to finish',[10,11,12],
+      'Record both complete solos without edits. Listen away from the screen. Mark the moment that moved you and the first place the feeling broke. Change one thing and repeat a week later.',
+      'Both performances hold together on different days. A listener can describe the contrast, the strongest moment and the ending without seeing your notes.')
   ]
+];
+
+// The full solos come later. A first encounter is deliberately small.
+export const firstPass = [
+  null,
+  ['last-of-us','Listen to one phrase and hum it. On one open string, imitate how the sound begins and fades. Decide when the silence should start.'],
+  ['nothing-else-matters','Take only the opening motion from the lesson. Try it slowly on the indicated open strings. Keep the thumb quiet enough to hear the highest note.'],
+  ['married-life','Tap three gentle beats and hum the tune. Play one short melody fragment alone, then try a single bass entry beneath it.'],
+  ['merry-go-round','Find a comfortable phrase in the lesson. Learn just the melody and its bass landing. Save the inner notes for later.'],
+  ['nothing-else-matters','Find one slur or shift in your version. Practice through it at half speed, then remove any extra accent on landing.'],
+  ['last-of-us','Record the same phrase with a still ending and with delayed vibrato. Keep the one that sounds more exposed and honest.']
 ];
