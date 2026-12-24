@@ -1,16 +1,17 @@
-import { levelSkills } from './skills.js?v=skills1';
-import { icon } from './icons.js?v=skills1';
-import { exercises, lessonKey, openReferenceStrings, patterns, pitchName, pitchNames, routine, tuning } from './fingerstyle.js?v=skills1';
-import { songSets } from './songs.js?v=skills1';
-import { firstSessionSteps } from './start.js?v=skills1';
-import { resources, starterResources, references, studyResources } from './resources.js?v=skills1';
-import { stages, studyLessons, studyRoutine, studyTracks } from './study.js?v=skills1';
-import { readingBars, readingTimeline, staff, writtenNotes } from './reading.js?v=skills1';
-import { prepareAudio, clickAt, note, stringAt, Metronome, micRecorder } from './audio.js?v=skills1';
+import { shapes, chordLevels, diagram } from './chordbook.js?v=book1';
+import { levelSkills } from './skills.js?v=book1';
+import { icon } from './icons.js?v=book1';
+import { exercises, lessonKey, openReferenceStrings, patterns, pitchName, pitchNames, routine, tuning } from './fingerstyle.js?v=book1';
+import { songSets } from './songs.js?v=book1';
+import { firstSessionSteps } from './start.js?v=book1';
+import { resources, starterResources, references, studyResources } from './resources.js?v=book1';
+import { stages, studyLessons, studyRoutine, studyTracks } from './study.js?v=book1';
+import { readingBars, readingTimeline, staff, writtenNotes } from './reading.js?v=book1';
+import { prepareAudio, clickAt, note, stringAt, Metronome, micRecorder } from './audio.js?v=book1';
 import {
   STORAGE_KEY, emptyState, validateState, mergeStates, writeRecord, getRecord, localDate,
   scheduleReview, encryptState, decryptState, syncWithGitHub
-} from './state.js?v=skills1';
+} from './state.js?v=book1';
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
@@ -33,7 +34,7 @@ try {
 }
 
 const routes = {
-  today: 'Today', roadmap: 'Roadmap', songs: 'Repertoire & artists', tools: 'Practice tools',
+  today: 'Today', roadmap: 'Roadmap', chordbook: 'Chordbook', songs: 'Repertoire & artists', tools: 'Practice tools',
   study: 'Study tracks', guide: 'Fingerstyle essentials', reviews: 'Review queue', journal: 'Practice journal', settings: 'Settings'
 };
 const toolTabs = { practice: 'Timer & metronome', fretboard: 'Fretboard', ear: 'Ear trainer', reading: 'Reading lab', record: 'Tuning & recording' };
@@ -73,6 +74,7 @@ let guidedStart = false;
 let inLevelZero = false;
 let startRoute;
 let selectedLesson = null;
+let chordLevel = 0;
 let selectedSongSet = null;
 let selectedTrack = null;
 let selectedStudy = null;
@@ -186,13 +188,16 @@ function progressBar(count, total) {
 }
 
 function navigation() {
+  const bookTarget = selectedLesson ? exercises.indexOf(selectedLesson)+1 :
+    inLevelZero ? 0 : selectedSongSet ? songSets.indexOf(selectedSongSet)+1 : null;
+  const navPath = id => id === 'chordbook' && bookTarget !== null ? 'chordbook/' + bookTarget : id;
   const groups = [
-    ['Practice', ['today', 'roadmap', 'songs', 'tools']],
+    ['Practice', ['today', 'roadmap', 'songs', 'chordbook', 'tools']],
     ['Learn', ['study', 'guide', 'reviews', 'journal', 'settings']]
   ];
   $('#nav').innerHTML = groups.map(([label, items]) =>
     `<div class="nav-group"><p>${label}</p>${items.map(id =>
-      `<a class="nav-link" href="#${id}" ${page === id ? 'aria-current="page"' : ''}>${icon(id)}${routes[id]}${id === 'reviews' && dueReviews().length ? `<span class="count">${dueReviews().length}</span>` : ''}</a>`
+      `<a class="nav-link" href="#${navPath(id)}" ${page === id ? 'aria-current="page"' : ''}>${icon(id)}${routes[id]}${id === 'reviews' && dueReviews().length ? `<span class="count">${dueReviews().length}</span>` : ''}</a>`
     ).join('')}</div>`
   ).join('');
   $('#breadcrumb').textContent = 'Studio / ' + routes[page];
@@ -431,7 +436,8 @@ function renderLesson(lesson) {
     </header>
     <div class="roadmap-lesson-layout">
       <section class="card lesson-topics">
-        <h2>What to learn</h2>
+        <div class="skill-heading"><h2>What to learn</h2>
+          <a href="#chordbook/${index}">${icon('chordbook')} Chordbook</a></div>
         <ul class="skill-list">${skills.map(item => renderSkill(item, set)).join('')}</ul>
         <label class="level-done"><input type="checkbox" data-lesson-check="${lesson?.id || '0'}" ${passed?'checked':''}>Level complete</label>
       </section>
@@ -446,6 +452,58 @@ function renderLesson(lesson) {
     </div>`;
 }
 
+
+const shapeKey = id => 'fingerstyle-chord-' + id;
+const shapeLearned = id => value('checks', shapeKey(id), false) === true;
+function chordSection(title, ids, preview = false) {
+  if (!ids.length) return '';
+  const count = ids.filter(shapeLearned).length;
+  return `<section class="section chord-section">
+    <div class="section-title"><h2>${title}</h2>
+      ${preview ? '' : `<span class="pill" aria-live="polite">${count} / ${ids.length} learned</span>`}
+    </div>
+    <div class="chord-grid">${ids.map(id => {
+      const chord = shapes[id];
+      const first = chordLevels.findIndex(level => level.learn.includes(id));
+      return `<article class="card chord-card">
+        <header><div><h3>${chord.name}</h3><p>${chord.label}</p></div>
+          <a class="pill" href="#chordbook/${first}" aria-label="Introduced in Level ${first}">Level ${first}</a></header>
+        ${diagram(chord)}
+        <code>${chord.frets}</code>
+        <p>${chord.tip}</p>
+        ${preview ? '' : `<label class="level-done"><input type="checkbox" id="shape-${id}" data-shape="${id}" aria-label="Learned ${chord.label}" ${shapeLearned(id) ? 'checked' : ''}>Learned</label>`}
+      </article>`;
+    }).join('')}</div>
+  </section>`;
+}
+
+function renderChordbook() {
+  const level = chordLevels[chordLevel];
+  const lesson = exercises[chordLevel-1];
+  const song = songsById.get(level?.song);
+  const study = studiesByPath.get('study/' + level?.study);
+  const back = level ? link('Level ' + chordLevel + ' lesson', 'roadmap/' + (lesson?.id || 0), 'secondary', 'roadmap') : '';
+  const tabs = [...chordLevels.keys(), 'all'].map(n =>
+    `<a href="#chordbook/${n}" ${chordLevel===n?'aria-current="page"':''}>${n==='all'?'All shapes':'Level '+n}</a>`).join('');
+  const guide = `<div class="chord-key">
+    <span><b>E A D G B E</b> thick to thin</span><span><b>×</b> skip</span><span><b>○</b> open</span>
+    <span><b>1–4</b> index to little finger</span><span><b>Bar</b> one finger across strings</span>
+    <details id="chord-help"><summary>How to read a diagram</summary>
+      <p>Hold the neck upright. String 6 is on the left. The heavy line is the nut. A label like 5fr puts the first row at fret 5. The numbers inside the dots tell you which fingers to use.</p>
+      <p>The letters below the grid name the sounding notes. The six-character code gives one fret per string. For example, x02210 skips string 6, leaves 5 and 1 open, and frets strings 4, 3 and 2 at 2, 2 and 1.</p>
+      <p>Use standard tuning without a capo. Pluck one string at a time. Mark a shape learned when you can rebuild it from memory and hear each intended note clearly.</p>
+    </details></div>`;
+  return pageHead('Chordbook', 'Nylon-string guitar · Standard tuning', back) +
+    `<nav class="tabs chord-tabs" aria-label="Chordbook levels">${tabs}</nav>` +
+    (level ? `<section class="chord-intro">
+      <h2>${level.title}</h2><p>${level.focus}</p>
+      <div class="row"><a href="#${study.path}">${esc(study.title)} →</a>
+        ${song ? `<a href="#songs/${lesson.id}/${song.id}">Apply the skill in ${esc(song.title)} →</a>` : ''}
+      </div></section>` : '') + guide +
+    (level ? chordSection('Preview · Level 2', level.preview || [], true) +
+      chordSection('New shapes', level.learn) + chordSection('Review', level.review) :
+      chordSection('All shapes', Object.keys(shapes).sort((a,b) => shapes[a].name.localeCompare(shapes[b].name))));
+}
 
 function renderStudy() {
   if (selectedStudy) return renderStudyLesson(selectedStudy);
@@ -982,6 +1040,7 @@ function download(data, filename) {
 const views = {
   today: renderToday,
   roadmap: renderRoadmap,
+  chordbook: renderChordbook,
   study: renderStudy,
   songs: renderSongs,
   tools: renderTools,
@@ -1075,10 +1134,14 @@ function route() {
     $('#main').focus();
     return;
   }
-  page = destination === 'chordbook' ? 'tools' : Object.hasOwn(routes, destination) ? destination : 'today';
+  page = Object.hasOwn(routes, destination) ? destination : 'today';
   const aliases={touch:'arpeggios',roots:'melody',pocket:'polyphony',intervals:'expression',ear:'cinematic',switch:'technique',band:'arranging'};
   if (['roadmap','songs'].includes(page) && aliases[sub]) sub=aliases[sub];
   const lesson = exercises.find(item => item.id === sub) || exercises[Number(sub) - 1];
+  if (page === 'chordbook') {
+    const active = needsFirstSession() ? 0 : exercises.indexOf(current()) + 1;
+    chordLevel = sub === 'all' ? 'all' : sub === '0' ? 0 : lesson ? exercises.indexOf(lesson) + 1 : active;
+  }
   inLevelZero = page === 'roadmap' && sub === '0';
   selectedLesson = page === 'roadmap' && !inLevelZero ? lesson : null;
   selectedSongSet = page === 'songs' ? songSetsByLevel.get(sub) || songSets[Number(sub) - 1] : null;
@@ -1092,7 +1155,7 @@ function route() {
     }
   }
   if (!guidedStart || firstSessionReady() || !['count', 'play'].includes(firstSessionStep().id)) firstSessionMetro.stop();
-  toolTab = destination === 'chordbook' ? 'fretboard' : Object.hasOwn(toolTabs, sub) ? sub : 'practice';
+  toolTab = Object.hasOwn(toolTabs, sub) ? sub : 'practice';
   metro.stop();
   stopReading();
   closeMenu();
@@ -1353,6 +1416,11 @@ document.addEventListener('input', ({ target }) => {
 });
 
 document.addEventListener('change', async ({ target }) => {
+  if (Object.hasOwn(shapes, target.dataset.shape)) {
+    save('checks', shapeKey(target.dataset.shape), target.checked);
+    render();
+    return;
+  }
   const id = target.dataset.lessonCheck;
   const studyKey = target.dataset.studyCheck;
   const songId = target.dataset.songStatus;

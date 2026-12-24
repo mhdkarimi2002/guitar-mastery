@@ -16,6 +16,10 @@ The 24 cover illustrations and nine roadmap banners are original AI-generated vi
 
 Suggested 45-minute day — 5 min warmup, 15 min roadmap, 10 min musicianship, 15 min repertoire and reflection. Use the timer, metronome, six-string fretboard, ear quizzes, reading lab, tuning references and recorder as needed.
 
+## [Chordbook](https://mhdkarimi2002.github.io/guitar-mastery/#chordbook)
+
+Open the chordbook from a lesson for that level’s shapes, or use the sidebar for the current level. Levels 0 and 1 preview the first grips. Starting at Level 2 each tab separates new shapes from review. The diagrams show isolated examples for the course in standard tuning. Exact fingerings, capo and tuning depend on the edition. Marking a shape learned is independent of passing a level.
+
 ## Progress and sync
 
 The existing localStorage format and encrypted GitHub sync are retained. Fingerstyle checkpoints, review items, repertoire assignments and ear attempts use distinct keys, so previous bass progress does not count toward the new curriculum. Older journal entries and encrypted data are preserved.

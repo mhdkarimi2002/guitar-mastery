@@ -6,6 +6,7 @@ import { emptyState, writeRecord } from '../docs/state.js';
 import { stages, studyLessons, studyRoutine, studyTracks } from '../docs/study.js';
 import { readingBars, readingTimeline, staff, writtenNotes } from '../docs/reading.js';
 import { songSets } from '../docs/songs.js';
+import { chordLevels, shapes } from '../docs/chordbook.js';
 import { levelSkills } from '../docs/skills.js';
 import { resources, studyResources } from '../docs/resources.js';
 
@@ -119,6 +120,27 @@ test('studio renders all fingerstyle routes and preserves legacy progress', asyn
     };
     assert.match(view('today'), /Make your guitar/);
     assert.match(view('today'), /0\/9 levels/);
+    assert.match(view('chordbook'),/No chords required/);
+    assert.match(elements.get('#nav').innerHTML,/href="#chordbook" aria-current="page"/);
+    for(const [index, group] of chordLevels.entries()) {
+      const path = 'chordbook/' + index;
+      const lesson = exercises[index-1]?.id || 0;
+      assert.ok(view('roadmap/'+lesson).includes('href="#'+path+'"'));
+      assert.ok(elements.get('#nav').innerHTML.includes('href="#'+path+'"'));
+      const book = view(path);
+      assert.ok(book.includes(group.title) && book.includes('href="#roadmap/'+lesson+'"'));
+      assert.equal((book.match(/class="chord-chart"/g)||[]).length,group.learn.length+group.review.length+(group.preview?.length||0));
+      assert.doesNotMatch(book,/undefined|NaN/);
+    }
+    const all=view('chordbook/all');
+    assert.equal((all.match(/class="chord-chart"/g)||[]).length,Object.keys(shapes).length);
+    await events.change({target:{checked:true,dataset:{shape:'am'}}});
+    assert.match(view('chordbook/2'),/data-shape="am"[^>]* checked/);
+    assert.match(view('chordbook/3'),/data-shape="am"[^>]* checked/);
+    assert.match(view('today'), /0\/9 levels/);
+    assert.equal(JSON.parse(stored).checks['fingerstyle-chord-am'].value,true);
+    await events.change({target:{checked:false,dataset:{shape:'am'}}});
+    assert.doesNotMatch(view('chordbook/all'),/data-shape="am"[^>]* checked/);
     assert.match(view('start'),/class="learning-links"/);
     const zero = view('roadmap/0');
     checkSkillList(zero,levelSkills[0]);

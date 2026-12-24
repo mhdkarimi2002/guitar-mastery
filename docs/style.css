@@ -526,3 +526,39 @@ dialog > * + * { margin-top: 12px; }
 @media(prefers-reduced-motion:reduce) {
   .album:hover img,.roadmap-level-card:hover img {transform:none;}
 }
+
+.skill-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+.skill-heading h2 { margin: 0; }
+.skill-heading a, .chord-intro a { text-decoration: none; }
+.skill-heading a:hover, .chord-intro a:hover { text-decoration: underline; }
+.skill-heading svg { margin-right: 3px; }
+.chord-tabs { gap: 4px 20px; }
+.chord-intro { display: grid; gap: 7px; margin-bottom: 18px; }
+.chord-intro p { max-width: 83ch; font-size: .94rem; }
+.chord-intro .row { gap: 5px 18px; font-size: .86rem; font-weight: 650; }
+.chord-key { background: var(--soft); border-radius: 10px; padding: 11px 15px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 20px; color: var(--muted); font-size: .82rem; }
+.chord-key b { margin-right: 4px; color: var(--ink); }
+.chord-key details { padding: 0; }
+.chord-key details[open] { flex-basis: 100%; }
+.chord-key summary { font-size: .82rem; }
+.chord-key p { max-width: 86ch; }
+.chord-section .section-title { align-items: center; }
+.chord-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(224px,100%), 1fr)); gap: 14px; }
+.chord-card { display: flex; flex-direction: column; padding: 16px; }
+.chord-card header { display: flex; align-items: flex-start; justify-content: space-between; gap: 5px; }
+.chord-card h3 { font-size: 1.65rem; letter-spacing: -.04em; }
+.chord-card header p { font-size: .8rem; margin-top: 3px; }
+.chord-card a.pill { font-size: .72rem; color: var(--accent); text-decoration: none; }
+.chord-card a.pill:hover { background: var(--accent-soft); }
+.chord-chart { display: block; width: min(100%, 208px); margin: 10px auto 0; height: auto; overflow: visible; text-anchor: middle; font-weight: 700; fill: currentColor; }
+.chart-lines { stroke: var(--muted); opacity: .75; }
+.chart-bar { stroke: var(--accent); }
+.chart-dot { fill: var(--accent); }
+.chart-finger { fill: var(--surface); font-size: 13px; }
+.chart-note { font-size: 13px; }
+.fret-offset { font-size: 11px; }
+.chord-card code { align-self: center; font: 600 .85rem ui-monospace, monospace; letter-spacing: .16em; background: var(--soft); border-radius: 6px; padding: 3px 8px; margin-top: 4px; }
+.chord-card > p { font-size: .84rem; margin: 12px 0; flex: 1; }
+.chord-card .level-done { padding-top: 12px; }
+.chord-card:has(input:checked) { border-color: var(--green); }
+.chord-card:has(input:checked) label { color: var(--green); }
