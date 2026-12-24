@@ -376,15 +376,26 @@ dialog > * + * { margin-top: 12px; }
 .lesson-banner .eyebrow { color: #ffdfbd; margin-bottom: 7px; }
 .roadmap-lesson-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(290px, 1fr); align-items: start; gap: 18px; margin-top: 18px; }
 .roadmap-lesson-layout h2 { margin-bottom: 14px; }
-.lesson-topics details, .level-songs a, .level-done { border-top: 1px solid var(--line); margin: 0; }
-.lesson-topics details { padding: 0; }
-.lesson-topics summary { list-style: none; display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 13px 0; color: var(--ink); font-size: .94rem; }
-.lesson-topics summary::-webkit-details-marker { display: none; }
-.lesson-topics summary::after { content: "+"; color: var(--accent); font-weight: 500; font-size: 1.2rem; line-height: 1; }
-.lesson-topics details[open] summary::after { content: "−"; }
-.lesson-topics summary:hover, .lesson-topics details[open] summary { color: var(--accent); }
-.lesson-topics details p { margin: 0 0 14px; line-height: 1.6; }
-.lesson-topics details a { display: inline-block; margin: 0 0 16px; }
+.skill-list, .level-songs a, .level-done { border-top: 1px solid var(--line); margin: 0; }
+.skill-list { list-style: disc; padding: 0 0 0 1.15rem; }
+.skill-list > li::marker, .skill-steps li::marker { color: var(--accent); font-weight: 700; }
+.skill-list > li + li { border-top: 1px solid var(--line); }
+.skill-tutorial { padding: 0; }
+.skill-tutorial summary { list-style: none; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 11px 0; color: var(--ink); font-size: .94rem; }
+.skill-tutorial summary::-webkit-details-marker { display: none; }
+.tutorial-toggle { display: inline-flex; gap: 8px; align-items: center; font-size: .8rem; color: var(--accent); white-space: nowrap; }
+.tutorial-toggle::after { content: ""; width: 6px; height: 6px; border-right: 1.5px solid; border-bottom: 1.5px solid; transform: translateY(-2px) rotate(45deg); margin-right: 3px; }
+.skill-tutorial[open] .tutorial-toggle::after { transform: translateY(2px) rotate(225deg); }
+.skill-tutorial summary:hover, .skill-tutorial[open] summary { color: var(--accent); }
+.skill-tutorial .skill-steps { margin: 0 0 14px; font-size: .92rem; line-height: 1.55; }
+.skill-steps ol { margin: 0; padding-left: 1.3rem; }
+.skill-steps li + li { margin-top: 6px; }
+.skill-steps p { margin: 10px 0; padding: 9px 12px; border-radius: 8px; background: var(--soft); }
+.skill-steps strong { color: var(--ink); margin-right: 5px; }
+.skill-links { display: grid; justify-items: start; gap: 6px; }
+@media (min-width: 761px) and (min-height: 610px) {
+  .roadmap-lesson-layout .level-songs { position: sticky; top: 20px; }
+}
 .level-done { display: flex; align-items: center; gap: 9px; font-size: .88rem; font-weight: 650; padding-top: 16px; cursor: pointer; }
 .level-done input { margin: 0; }
 .level-songs a { display: grid; grid-template-columns: 76px minmax(0,1fr) 16px; gap: 14px; padding: 15px 0; align-items: center; text-decoration: none; color: var(--ink); }

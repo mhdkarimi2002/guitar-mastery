@@ -10,6 +10,26 @@ export const resources={
 };
 const werner = (title, path) => ({title,provider:'Bradford Werner',format:'Lesson',href:'https://www.thisisclassicalguitar.com/'+path+'/'});
 Object.assign(resources,{
+  posture:werner('Sitting position','basic-posture-and-sitting-position-guitar'),
+  tuner:werner('Tuning the classical guitar','tuning-the-classical-guitar'),
+  thumb:werner('Thumb position and movement','lesson-right-hand-thumb-position-movement'),
+  names:werner('Finger names','finger-names-for-classical-guitar'),
+  right:werner('Right-hand technique','basic-right-hand-technique-for-classical-guitar'),
+  left:werner('Left-hand technique','left-hand-technique-tips-guitar'),
+  alternate:werner('Alternating fingers','beginner-lesson-alternating-right-hand-fingers'),
+  cross:werner('String crossing','beginner-string-crossing-exercise-guitar'),
+  dynamics:werner('Articulation and dynamics','scale-exercise-articulation-and-dynamics'),
+  tone:werner('Tone production','lesson-right-hand-tone-production-guitar'),
+  chordShapes:werner('First chord shapes','first-full-chord-shape-songs-for-guitar'),
+  accompaniment:werner('Fingerstyle accompaniment','beginner-method-fingerstyle-accompaniment-section'),
+  balance:werner('Balancing voices','right-hand-musical-balance-classical-guitar'),
+  slurs:werner('Ascending and descending slurs','lesson-slur-exercises-for-classical-guitar'),
+  slurAccent:werner('Slurs and rhythmic accents','lesson-slurs-rhythmic-accents'),
+  ornaments:werner('Ornamentation','ornamentation-music-classical-guitar'),
+  grace:werner('Grace notes','lesson-grace-notes-on-classical-guitar'),
+  memory:werner('Memorizing music','lesson-how-to-memorize-music'),
+  passages:werner('Practicing difficult passages','lesson-practicing-difficult-passages-in-music'),
+  record:werner('Evaluating a recording','using-video-as-a-practice-evaluation-tool'),
   arpeggios:werner('Beginner arpeggios','arpeggios-full-sequential-planting'),
   legato:werner('Connected melodies','lesson-playing-legato-musical-melodies-guitar'),
   bridge:werner('Method Vol. 2','classical-guitar-method-book-volume-2'),
@@ -35,17 +55,6 @@ export const starterResources = {
   tune:[['method','Compare string numbers and pitch names with the tuning guide.']],
   count:[['rhythm','Tap along with the lesson on beats and tempo.']],
   play:[['method','Try the first open-string reading examples.']]
-};
-const steps = (...entries) => entries.map(pair=>[pair]);
-export const levelResources = {
-  pulse:steps(['method','Start with the three open treble strings.'],['beginner','Compare your fingertips with the right-hand photos.'],['legato','Listen to the ends of the notes.']),
-  arpeggios:steps(['method','Use the open bass introduction on page 38.'],['arpeggios','Compare preparing fingers together and one at a time.'],['method','Find fingerstyle accompaniment on page 84.']),
-  melody:steps(['method','Read the two-voice introduction on page 54.'],['legato','Watch how one note connects to the next.'],['phrasing','Match the breath to the release.']),
-  polyphony:steps(['bridge','Fill any gaps in reading, chords or accidentals first.'],['grade1','Follow Carulli’s accompaniment.'],['grade2','Compare Carcassi and Mertz.']),
-  expression:steps(['grade3','Start with Sor’s two voices.'],['slur','Look at how the thumb stops a bass note.'],['barre','Check each string before moving.']),
-  cinematic:steps(['vibrato','Compare a straight attack with delayed vibrato.'],['romance','Study how the top line is projected.'],['phrasing','Plan one arrival per phrase.']),
-  technique:steps(['corner','Use the Grade 6 examples to compare ornaments.'],['bach','Check the tuning and harmonic changes.'],['tremolo','Optional extension for Recuerdos.']),
-  arranging:steps(['arranging','Follow the order of decisions in the tutorial.'],['chords','Test the bass against a few chord options.'],['channel','Trace the arc of one performance.'])
 };
 export const references = [
   ['method','Source for Levels 1–3. The page numbers refer to the free Volume 1 method.'],

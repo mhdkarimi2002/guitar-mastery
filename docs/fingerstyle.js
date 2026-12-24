@@ -9,12 +9,10 @@ export const lessonKey = lesson => 'fingerstyle-v1-'+lesson.id;
 // Stage names describe the work here. They are independent of examination grades.
 export const exercises = [
   {
-    topics:["Guitar notation and finger names", "Find the first three strings and count the beat", "Fret cleanly and alternate i and m", "Play a melody at two volumes", "Shape the end of a phrase", "Follow a tune by ear"],
     id:'pulse', title:'Your first melody', stage:'First position', bpm:50,
     focus:'Alternation and tone',
     entry:'Tune all six strings and play open A on the beat. Review Level 0 if you need help finding it.',
     summary:'Read a melody on the first three strings and shape a quiet answer.',
-    theory:'In guitar notation the top three open strings read E5, B4 and G4, from thinnest to thickest. Finger numbers 1 to 4 refer to index through little finger on the fretting hand. On the plucking hand, p is thumb, i index, m middle and a ring.',
     steps:[
       'Start with Werner’s pages 12–25. Locate strings 1, 2 and 3. Count quarters aloud and hold a half note for two beats. Tap the rhythm of the upper part before playing.',
       'Curve the fingertip just behind the fret wire toward the guitar body. Ease off until it buzzes, then add only enough pressure to clear it. Alternate i and m from the large knuckle, releasing toward your palm without landing on another string.',
@@ -29,12 +27,10 @@ export const exercises = [
     study:['fretboard/open','literacy/clef','literacy/durations','rhythm/pulse','ear/direction']
   },
   {
-    topics:["Read chord shapes and arpeggios", "Coordinate thumb and fingers", "Change chords without breaking the pulse", "Control ringing notes", "Balance accompaniment against a voice", "Hear the bass and melody separately"],
     id:'arpeggios', title:'Thumb, fingers and chords', stage:'Foundations', bpm:50,
     focus:'Arpeggios and chord changes',
     entry:'Alternate i and m through a short melody without catching adjacent strings.',
     summary:'Support a melody with the thumb, then let a broken chord ring beneath a voice.',
-    theory:'A chord sounds several notes together. An arpeggio spreads those same notes over time. In a chord diagram read strings 6 to 1 from left to right. A zero is an open string and x means skip that string.',
     steps:[
       'Learn open strings 6, 5 and 4 by touch. Set p above a low string and i, m, a over 3, 2, 1. Let the thumb travel past the index without colliding. Review Werner’s pages 38–41.',
       'For Waltz, keep the thumb quiet in three. For Dogwood, add a without stiffening the little finger. For Scarborough Fair, check Am (x02210) and Em (022000) separately. Place only the notes you need. Move silently between shapes before sounding the change.',
@@ -49,12 +45,10 @@ export const exercises = [
     study:['literacy/tab','rhythm/eighths','theory/notes','theory/triads','ear/quality']
   },
   {
-    topics:["Read two voices and dotted notes", "Track independent note lengths", "Play simultaneous attacks and releases", "Balance the thumb with the melody", "Connect notes across strings", "Map the two voices by ear"],
     id:'melody', title:'Two independent voices', stage:'Early solo playing', bpm:50,
     focus:'Sustain and balance',
     entry:'Keep a quiet thumb under moving fingers and read simple treble melodies.',
     summary:'Keep two different note lengths alive with one pair of hands.',
-    theory:'Stem directions help separate voices. A sustained note in one part can continue through several attacks in the other. A dot adds half the original duration.',
     steps:[
       'Read Werner’s pages 42–54 for fourth-string notes, eighths and two-part notation. Mark the ends of the bass notes. Tap one hand for each part before you combine them.',
       'Play the melody alone with i and m. Add p silently by touching the correct low string at each entry. Sound it softly on the next pass. Pluck shared attacks together, then stop only the voice whose time has ended.',
@@ -69,12 +63,10 @@ export const exercises = [
     study:['literacy/voices','rhythm/independence','rhythm/meter','ear/bass','ear/rhythm']
   },
   {
-    topics:["Chord voicings and accidentals", "Identify the melody and bass in a chord", "Move between chords with common fingers", "Join phrases and change tone color", "Bring out a change in harmony", "Choose a playable melody position"],
     id:'polyphony', title:'Chord melody and color', stage:'Developing soloist', bpm:52,
     focus:'Voicings and transitions',
     entry:'Read two voices, find the natural notes on all six strings and change open chords without pausing. Use Werner’s pp. 60–72 and the Volume 2 lessons to fill gaps before graded repertoire.',
     summary:'Carry a tune over changing chords while keeping the inner notes quiet.',
-    theory:'The same chord can have several voicings. The highest note can carry the tune even as the lowest note changes. A sharp raises a pitch by one fret, a flat lowers it by one. Check the key signature and local accidentals before choosing fingers.',
     steps:[
       'Study a single chord from the edition. Name its lowest and highest notes. Play them together, then touch the inner strings lightly to hear how much support the melody needs.',
       'Use Carulli to move from blocked chords to broken accompaniment. For Carcassi, compare the third of the parallel major and minor shapes. In Mertz, keep common notes down and prepare only the moving fingers.',
@@ -89,12 +81,10 @@ export const exercises = [
     study:['theory/keys','theory/inversions','fretboard/octaves','fretboard/scale','fretboard/shapes','literacy/signatures']
   },
   {
-    topics:["Distinguish slurs, ties and barrés", "Mute bass notes independently", "Hammer-ons, pull-offs and partial barrés", "Shift positions without an accent", "Shape the arrival after a slur", "Find an easier voicing"],
     id:'expression', title:'Slurs, shifts and barrés', stage:'Intermediate', bpm:48,
     focus:'Clean articulation',
     entry:'Maintain a melody over broken chords and identify fingerings, accidentals and rests in both voices.',
     summary:'Move around the neck without letting the hard spots decide your phrasing.',
-    theory:'A slur between different pitches asks the fretting hand to produce the next sound. A tie connects the same pitch without a new attack. A barré lets one finger stop several strings at one fret.',
     steps:[
       'In Sor, mark which voice needs to release. Play each separately. For a bass rest, let p return to the vibrating string while the upper voice continues.',
       'For Giuliani, hammer a fingertip close behind its fret without re-plucking. For a descending slur, hold the receiving finger first and release the higher one with a small inward brush. For Sagreras, cover two strings with the side of the index before extending the grip to only the required strings.',
@@ -109,12 +99,10 @@ export const exercises = [
     study:['fretboard/shifts','ear/intervals','literacy/form','rhythm/gap']
   },
   {
-    topics:["Vibrato and rubato", "Prepare a shift and delay the vibrato", "Project a melody with the ring finger", "Stretch time and recover the pulse", "Give each section a distinct character", "Build a fuller return"],
     id:'cinematic', title:'A singing melody', stage:'Interpretation', bpm:48,
     focus:'Vibrato and dynamics',
     entry:'Shift into upper positions, hold a comfortable barré and keep the upper voice clear while the inner fingers move.',
     summary:'Use the color and sustain of nylon strings to give a melody a vocal quality.',
-    theory:'Vibrato gently varies a sustained pitch. Rubato lets a phrase move ahead or linger around an underlying pulse. First establish a version in time so you can hear the difference.',
     steps:[
       'Sing the phrase and mark one peak. Find each high note before shifting. On one sustained fretted note, gently rock the hand parallel to the string after the attack. Keep the fingertip in contact.',
       'Learn the top voice with its performance fingering. Add a quiet thumb, then the inner notes. In Romance, isolate the ring finger on the melody. In Sor, check each held chord tone before breaking it up.',
@@ -129,12 +117,10 @@ export const exercises = [
     study:['rhythm/rubato','ear/form','fretboard/register']
   },
   {
-    topics:["Ornaments and tremolo", "Fit ornaments into the dance pulse", "Connect chord shapes and explore tremolo", "Restart from different points", "Shape tension over several chords", "Simplify a dense texture"],
     id:'technique', title:'Advanced textures', stage:'Advanced', bpm:45,
     focus:'Ornaments and continuity',
     entry:'Perform a complete intermediate solo with clean shifts, controlled slurs, steady broken chords and planned dynamics.',
     summary:'Sustain tension across a long passage and keep ornaments inside the pulse.',
-    theory:'An ornament decorates a structural note. Tremolo creates the impression of a sustained voice through rapid, even repetitions. It is an optional specialization for this path.',
     steps:[
       'Count Adelita in three and identify the structural notes. Play without decoration, then fit each ornament back into its original space. Compare the next downbeat in both versions.',
       'For Bach, check the edition’s tuning and locate the bass movement. Prepare each chord silently. Join two changes at a time while keeping common notes. If exploring tremolo, cycle p–a–m–i slowly with three light treble contacts and a quiet thumb.',
@@ -149,12 +135,10 @@ export const exercises = [
     study:['theory/sevenths']
   },
   {
-    topics:["Reduce a soundtrack to one guitar", "Map the form and choose a key", "Select bass notes and inner voices", "Rehearse, record and revise the full piece", "Create an emotional arc", "Arrange a familiar tune independently"],
     id:'arranging', title:'Cinematic arranging', stage:'Independent mastery', bpm:50,
     focus:'Arranging and performance',
     entry:'Perform contrasting pieces, recover from a missed note, identify a melody and bass by ear and find several playable chord shapes.',
     summary:'Study a film arrangement, then make and perform an independent solo version of a different tune.',
-    theory:'A reduction fits the important voices into two hands. The best register leaves the melody audible and enough space below it for bass and selected harmony. The score determines tuning, capo and fingering constraints.',
     steps:[
       'Choose one film study or the free path below. Identify the main sections, sing the melody, locate its range on the guitar and mark the important bass changes. Test two keys or registers before committing.',
       'Keep the melody and a sparse bass. Add a third or seventh where the harmony is unclear. Compare inversions, try an open string for a difficult hold, and remove doubled tones if a shift interrupts the line.',

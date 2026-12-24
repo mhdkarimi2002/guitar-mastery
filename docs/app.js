@@ -1,15 +1,16 @@
-import { icon } from './icons.js?v=panorama3';
-import { exercises, lessonKey, openReferenceStrings, patterns, pitchName, pitchNames, routine, tuning } from './fingerstyle.js?v=panorama3';
-import { songSets } from './songs.js?v=panorama3';
-import { firstSessionSteps } from './start.js?v=panorama3';
-import { resources, starterResources, levelResources, references, studyResources } from './resources.js?v=panorama3';
-import { stages, studyLessons, studyRoutine, studyTracks } from './study.js?v=panorama3';
-import { readingBars, readingTimeline, staff, writtenNotes } from './reading.js?v=panorama3';
-import { prepareAudio, clickAt, note, stringAt, Metronome, micRecorder } from './audio.js?v=panorama3';
+import { levelSkills } from './skills.js?v=skills1';
+import { icon } from './icons.js?v=skills1';
+import { exercises, lessonKey, openReferenceStrings, patterns, pitchName, pitchNames, routine, tuning } from './fingerstyle.js?v=skills1';
+import { songSets } from './songs.js?v=skills1';
+import { firstSessionSteps } from './start.js?v=skills1';
+import { resources, starterResources, references, studyResources } from './resources.js?v=skills1';
+import { stages, studyLessons, studyRoutine, studyTracks } from './study.js?v=skills1';
+import { readingBars, readingTimeline, staff, writtenNotes } from './reading.js?v=skills1';
+import { prepareAudio, clickAt, note, stringAt, Metronome, micRecorder } from './audio.js?v=skills1';
 import {
   STORAGE_KEY, emptyState, validateState, mergeStates, writeRecord, getRecord, localDate,
   scheduleReview, encryptState, decryptState, syncWithGitHub
-} from './state.js?v=panorama3';
+} from './state.js?v=skills1';
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
@@ -399,13 +400,29 @@ function roadmapLessonNav(lesson) {
   </div>`;
 }
 
+function renderSkill(skill, set) {
+  const {title, lesson, start, apply, check, song} = skill;
+  const study = studiesByPath.get('study/' + lesson);
+  const source = resources[lesson];
+  const related = study
+    ? `<a href="#${study.path}">${esc(study.title)} →</a>`
+    : `<a href="${esc(source.href)}" target="_blank" rel="noopener noreferrer">${esc(source.title)} · ${esc(source.provider)} ↗</a>`;
+  return `<li><details class="skill-tutorial">
+    <summary><span>${esc(title)}</span><span class="tutorial-toggle">Tutorial</span></summary>
+    <div class="skill-steps">
+      <ol><li>${esc(start)}</li><li>${esc(apply)}</li></ol>
+      <p><strong>Self-check</strong> ${esc(check)}</p>
+      <div class="skill-links">${related}
+        ${song ? `<a href="#songs/${set.level}/${song}">Try it in ${esc(songsById.get(song).title)} →</a>` : ''}
+      </div>
+    </div>
+  </details></li>`;
+}
+
 function renderLesson(lesson) {
   const index = lesson ? exercises.indexOf(lesson)+1 : 0;
-  const set = songSets[index ? index-1 : 0];
-  const topics = lesson ? lesson.topics.map((title,i) => ({
-    title, body:[lesson.theory, ...lesson.steps, lesson.expression, lesson.arrange][i],
-    source:levelResources[lesson.id][i-1]?.[0]?.[0]
-  })) : firstSessionSteps.map(step=>({title:step.label,body:step.tasks.join(' '),source:starterResources[step.id][0][0]}));
+  const set = lesson ? songSetsByLevel.get(lesson.id) : songSets[0];
+  const skills = levelSkills[lesson?.id ?? 0];
   const passed = lesson ? done(lesson) : firstSessionComplete();
   return roadmapLessonNav(lesson) + `
     <header class="lesson-banner">
@@ -415,11 +432,7 @@ function renderLesson(lesson) {
     <div class="roadmap-lesson-layout">
       <section class="card lesson-topics">
         <h2>What to learn</h2>
-        ${topics.map(({title,body,source},i)=>`<details id="topic-${index}-${i}">
-          <summary>${esc(title)}</summary>
-          <p>${esc(body)}</p>
-          ${source ? `<a href="${esc(resources[source].href)}" target="_blank" rel="noopener noreferrer">${esc(resources[source].title)} ↗</a>` : ''}
-        </details>`).join('')}
+        <ul class="skill-list">${skills.map(item => renderSkill(item, set)).join('')}</ul>
         <label class="level-done"><input type="checkbox" data-lesson-check="${lesson?.id || '0'}" ${passed?'checked':''}>Level complete</label>
       </section>
       <aside class="card level-songs">

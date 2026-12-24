@@ -6,7 +6,8 @@ import { emptyState, writeRecord } from '../docs/state.js';
 import { stages, studyLessons, studyRoutine, studyTracks } from '../docs/study.js';
 import { readingBars, readingTimeline, staff, writtenNotes } from '../docs/reading.js';
 import { songSets } from '../docs/songs.js';
-import { levelResources, studyResources } from '../docs/resources.js';
+import { levelSkills } from '../docs/skills.js';
+import { resources, studyResources } from '../docs/resources.js';
 
 test('fingerstyle content, full tuning and resources are consistent', () => {
   assert.equal(exercises.length,8);
@@ -20,7 +21,7 @@ test('fingerstyle content, full tuning and resources are consistent', () => {
   assert.equal(new Set(songSets.flatMap(s=>s.songs.map(x=>x.id))).size,24);
   for(const l of exercises){
     assert.ok(l.stage && l.checkpoint && l.recall && l.answer && l.entry && l.expression && l.arrange);
-    assert.equal(l.steps.length,3); assert.equal(levelResources[l.id].length,3);
+    assert.equal(l.steps.length,3);
   }
   for(const t of studyTracks){
     assert.equal(t.lessons.length,stages.length);
@@ -41,6 +42,40 @@ test('guitar reading lab uses written treble pitch and lower sounding pitch',()=
   assert.match(staff([{note:'E5',length:1}],{quiz:true}),/treble clef/);
   assert.doesNotMatch(staff([{note:'E5',length:1}],{quiz:true}),/E5/);
 });
+test('skills cover every assigned study and song with a working lesson target', () => {
+  const skills = Object.values(levelSkills).flat();
+  assert.equal(new Set(skills.map(s => s.title)).size, skills.length);
+  for (const [id, list] of Object.entries(levelSkills)) {
+    const songs = songSets.find(set => set.level === id)?.songs || [];
+    const studies = exercises.find(l => l.id === id)?.study || [];
+    for (const path of studies) assert.ok(list.some(s => s.lesson === path), path);
+    for (const song of songs) assert.ok(list.some(s => s.song === song.id), song.id);
+    for (const s of list) {
+      assert.ok(s.title && s.start && s.apply && s.check, s.title);
+      assert.ok(!s.song || songs.some(song => song.id === s.song), s.title);
+      const ref = resources[s.lesson];
+      assert.ok(ref ? new URL(ref.href).protocol === 'https:' :
+        studyLessons.some(l => l.path === 'study/' + s.lesson), s.lesson);
+    }
+  }
+});
+
+function checkSkillList(html, skills) {
+  assert.match(html, /<ul class="skill-list">/);
+  const items = html.split('<li><details class="skill-tutorial">').slice(1);
+  assert.equal(items.length, skills.length);
+  items.forEach((item, index) => {
+    const tutorial = item.split('</details>')[0];
+    assert.match(tutorial, /class="tutorial-toggle">Tutorial/);
+    assert.match(tutorial, /<ol><li>.+<\/li><li>.+<\/li><\/ol>/);
+    assert.match(tutorial, /Self-check/);
+    const {lesson, song} = skills[index];
+    const href = resources[lesson]?.href || '#study/' + lesson;
+    assert.ok(tutorial.includes('href="' + href + '"'), href);
+    if (song) assert.ok(tutorial.includes('/' + song + '"'), song);
+  });
+}
+
 test('studio renders all fingerstyle routes and preserves legacy progress', async () => {
   const elements = new Map();
   const events = {};
@@ -86,7 +121,7 @@ test('studio renders all fingerstyle routes and preserves legacy progress', asyn
     assert.match(view('today'), /0\/9 levels/);
     assert.match(view('start'),/class="learning-links"/);
     const zero = view('roadmap/0');
-    assert.equal((zero.match(/<details id="topic-/g)||[]).length,firstSessionSteps.length);
+    checkSkillList(zero,levelSkills[0]);
     assert.equal((zero.match(/class="song-cover"/g)||[]).length,3);
     assert.doesNotMatch(zero,/starter-main|undefined|practice-panel/);
     for(const step of firstSessionSteps) assert.match(view('roadmap/0/'+step.id),/class="learning-links"/);
@@ -99,7 +134,7 @@ test('studio renders all fingerstyle routes and preserves legacy progress', asyn
       const html=view('roadmap/'+l.id);
       assert.ok(html.includes(l.title));
       assert.match(html,/data-lesson-check/);
-      assert.equal((html.match(/<details id="topic-/g)||[]).length,6);
+      checkSkillList(html,levelSkills[l.id]);
       assert.equal((html.match(/class="song-cover"/g)||[]).length,3);
       assert.doesNotMatch(html,/practice-panel|practice-timer|practice-songs|Review scheduled|Recall from memory|class="learning-links"|data-song-status|Start session/);
       for(const song of songSets.find(set=>set.level===l.id).songs) {
