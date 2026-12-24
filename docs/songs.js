@@ -1,41 +1,170 @@
-// Repertoire references only; no recordings or copyrighted arrangements are embedded.
-const source = 'https://www.thisisclassicalguitar.com/free-classical-guitar-method-book-pdf/';
-const academy = 'https://www.youtube.com/@BeyondTheGuitarAcademy';
-const channel = 'https://www.youtube.com/@BeyondTheGuitar';
-const score = title => 'https://www.thisisclassicalguitar.com/?s='+encodeURIComponent(title);
-const song = (id,title,artist,style,section,focus,listen,play,check,recording=score(title))=>({id,title,artist,style,section,focus,listen,play,check,recording});
-const set=(level,name,artist,listen,copy,credit,songs)=>({level,player:{name,artist,listen,copy,credit,feature:songs[0].id},songs});
-export const songSets=[
-set('pulse','Bradford Werner','Classical guitar education','Observe sitting position, relaxed hands and alternating fingers.','Match the hand movement on one open treble string.',source,[
-song('method-melodies','Method Vol. 1 · first melodies','Bradford Werner','Beginner method','First single-note exercise','Clean attack','Notice the even tone.','Read from the free method; play slowly with i/m.','One clean phrase at 50 BPM.',source),
-song('ode-joy','Ode to Joy','Ludwig van Beethoven','Classical melody','Opening phrase in a beginner edition','Pulse','Notice phrase endings.','Use a beginner single-note score.','Play without a pause.'),
-song('au-clair','Au clair de la lune','Traditional','Folk melody','First phrase','Fret placement','Hear repeated notes.','Read an easy melody edition.','Even attacks and clean notes.')]),
-set('arpeggios','Mauro Giuliani','Classical guitar composer','Notice repeated right-hand motions and how harmony sustains.','Practice one fixed chord shape with PIMA.','https://imslp.org/wiki/120_Arpeggio_Exercises%2C_Op.1_(Giuliani%2C_Mauro)',[
-song('method-arps','Method Vol. 1 · arpeggios','Bradford Werner','Beginner method','First arpeggio exercises','Finger assignment','Notice each chord ringing.','Follow the method fingering.','Eight bars without tension.',source),
-song('giuliani1','120 Arpeggio Exercises, Op. 1','Mauro Giuliani','Technique','Choose one early pattern','PIMA independence','Notice even subdivisions.','Practice from a historical score or legal edition.','Repeat evenly at a comfortable tempo.','https://imslp.org/wiki/120_Arpeggio_Exercises%2C_Op.1_(Giuliani%2C_Mauro)'),
-song('carulli-waltz','Waltz in C','Ferdinando Carulli','Classical étude','Opening phrase','Chord changes','Hear the three-beat grouping.','Choose an easy edition with fingering.','Steady pulse through a phrase.')]),
-set('melody','Francisco Tárrega','Classical guitar repertoire','Hear the independence of lower support and upper melody.','Keep the thumb softer than the singing voice.',score('Tárrega'),[
-song('spanish-romance','Spanish Romance','Anonymous','Classical / traditional','First short section','Melody projection','Hear melody and accompaniment as separate layers.','Choose a simplified or licensed beginner edition; learn voices separately.','Melody remains clear.'),
-song('lagrima','Lágrima','Francisco Tárrega','Classical miniature','First phrase; stretch goal','Held bass','Listen for overlapping sustain.','Read a legal score at a slow tempo.','Two voices remain distinct.'),
-song('method-duet','Method Vol. 1 · two-voice pieces','Bradford Werner','Beginner method','First accessible solo with bass','Separate voices','Identify the highest note.','Work from the method.','Record four bars.',source)]),
-set('polyphony','Fernando Sor','Classical guitar composer','Study economical voicings and contrasting voice lengths.','Mark the melody and bass on a historical score.',score('Fernando Sor'),[
-song('sor60','Introduction to the Study of the Guitar, Op. 60','Fernando Sor','Classical study','Choose an early accessible study','Voice leading','Track the outer voices.','Follow a legal score and rehearse parts separately.','Clear note releases.'),
-song('carcassi60','25 Études, Op. 60','Matteo Carcassi','Classical étude','Choose a teacher-appropriate étude','Arpeggiated harmony','Listen for phrase direction.','Learn a small section from a legal score.','Keep melody above harmony.'),
-song('greensleeves','Greensleeves','Traditional','Folk / early music','An easy solo edition','Chord melody','Hear harmony under the tune.','Use an authorized or public-domain edition.','Smooth changes without dropping the tune.')]),
-set('expression','Julian Bream','Classical guitar interpretation','Study changes of timbre and dynamic direction.','Record the same phrase twice with differing tone.',score('classical guitar tone'),[
-song('adelita','Adelita','Francisco Tárrega','Classical miniature','First phrase','Rubato and legato','Identify phrasing and breathing.','Play from an authorized score.','Shape a phrase without disrupting pulse.'),
-song('estudio-sencillo','Estudios Sencillos','Leo Brouwer','Modern classical','A suitable early study','Dynamic contrast','Observe contrasting articulation.','Use a purchased or authorized score.','Two clearly distinct dynamic levels.',source),
-song('lagrima-complete','Lágrima · complete piece','Francisco Tárrega','Classical','Full piece','Musical storytelling','Compare phrase climaxes.','Practice the full score with marked dynamics.','A convincing uninterrupted recording.')]),
-set('cinematic','Nathan Mills','Beyond The Guitar','Observe the melody hierarchy and changing texture in his arrangements.','Use his official tutorials and an authorized arrangement; learn one outer voice at a time.',channel,[
-song('fairytale','Fairytale (Shrek)','Beyond The Guitar · inspiration','Film','Choose a playable licensed edition','Warm sustained sound','Notice contrast between sparse and dense textures.','Learn from your purchased or authorized score.','One complete accessible section.',channel),
-song('oogway','Oogway Ascends','Beyond The Guitar · inspiration','Film','Choose a suitable licensed edition','Soft melody projection','Listen for space and phrasing.','Study your authorized score at slow tempo.','Melody stays audible.',channel),
-song('romantic-flight','Romantic Flight','Beyond The Guitar · stretch goal','Film','Short accessible phrase','Texture and form','Observe the buildup of intensity.','Choose a legal arrangement matched to your level.','Connect two sections.',channel)]),
-set('technique','Francisco Tárrega','Advanced classical technique','Study how specialized techniques serve a long melodic line.','Practice isolated technique before returning to repertoire.',score('Tárrega tremolo'),[
-song('recuerdos','Recuerdos de la Alhambra','Francisco Tárrega','Advanced classical','One practice phrase','Tremolo','Hear the sustained melodic illusion.','Use a legal edition; practice tremolo slowly first.','Even soft attacks.'),
-song('capricho','Capricho árabe','Francisco Tárrega','Advanced classical','An accessible small section','Slurs and tone','Listen for flexible articulation.','Learn from a legal score.','Clean transitions.'),
-song('harmonics-study','Natural harmonics study','Classical guitar technique','Technique','12th-fret harmonics','Harmonics','Listen for clarity.','Follow the classical guitar lesson library.','Four clear harmonics.',source)]),
-set('arranging','Nathan Mills','Beyond The Guitar Academy','Study his teaching on fretboard chord shapes, voicing and arranging.','Apply the process to a historical melody or other authorized material.',academy,[
-song('arrange-folk','Traditional melody project','Your arrangement','Arranging','One public-domain tune','Playable voicing','Study its phrase shape.','Work from an identified historical score.','Explain your bass and harmony choices.',academy),
-song('arrange-classical','Classical melody reduction','Your arrangement','Arranging','One historical score','Voice priority','Identify essential musical lines.','Plan a playable solo reduction from the score.','Record and revise a short section.',academy),
-song('arrange-capstone','Cinematic arrangement capstone','Your project','Arranging','Authorized material','Texture and form','Compare sparse versus full textures.','Use a melody you have permission to arrange.','Complete and document a performance.',academy)])
+// Each assignment targets the linked edition and scope. Artwork indices point to local illustrations.
+const werner = slug => 'https://www.thisisclassicalguitar.com/' + slug + '/';
+const method = page => ['Free method · p. ' + page, 'https://www.thisisclassicalguitar.com/wp-content/uploads/2024/11/Classical-Guitar-Method-Vol1-Werner.pdf#page=' + page];
+const video = slug => ['Video lesson', werner(slug)];
+const score = slug => ['Score & lesson', werner(slug)];
+const film = path => ['Paid score · Musicnotes', 'https://www.musicnotes.com/sheetmusic/beyond-the-guitar/' + path];
+const manual = werner('free-classical-guitar-method-book-pdf');
+const academy = 'https://www.beyondtheguitar.com/blog/how-to-make-your-first-guitar-arrangement';
+const guitarist = 'https://www.youtube.com/@BeyondTheGuitar';
+function piece(id, art, title, artist, source, section, focus, play, listen, check) {
+  const [label, recording] = source;
+  return {id, cover:'art/'+String(art).padStart(2,'0')+'.webp', title, artist, label, recording, section, focus, play, listen, check};
+}
+function set(level, name, credit, listen, copy, songs) {
+  return {level, player:{name, credit, listen, copy}, songs};
+}
+export const songSets = [
+  set('pulse','Bradford Werner',manual,
+    'Watch the plucking hand in the first melody lessons. Notice how close the fingertips stay to the strings.',
+    'Play one line twice. On the second take let the last sound fade until you can hear the room again.',[
+    piece('ode-joy',0,'Ode to Joy','Beethoven · student part',method(26),
+      'First line of the upper part, then the whole student melody. Leave the duet accompaniment to the teacher.',
+      'Alternating fingers','Read the rhythm aloud. Alternate index and middle even on repeated pitches. Let each fingertip come back close to the string.',
+      'Imagine singing to someone across the room. Build gently toward the middle of the line and let the last note settle.',
+      'One complete line with an even pulse and no extra accent on repeated notes.'),
+    piece('twinkle',3,'Twinkle, Twinkle, Little Star','Traditional · melody',method(30),
+      'First phrase, then its return. Follow the notes above the words.',
+      'String crossings','Look at the next string while the current note sounds. Move the next finger over it without touching it early.',
+      'Make the return sound like a familiar voice. Try it a little softer with the same pace.',
+      'Cross strings without a gap or a louder first note on the new string.'),
+    piece('au-clair',2,'Au clair de la lune','Traditional · melody',method(33),
+      'Student melody through the first change in dynamics, then the entire tune.',
+      'Loud and soft','Mark the volume changes. Play one open string at two volumes by changing how far you displace it before release.',
+      'Think of a quiet question and a confident reply. Keep the tempo identical so the change comes from your touch.',
+      'A listener can tell where the volume changes without looking at the page.')
+  ]),
+  set('arpeggios','Bradford Werner',manual,
+    'Watch the lesson on études 5–8. Follow the thumb once, then listen only to the highest notes.',
+    'Record at low volume. If the thumb swallows the tune, move the bass string less before releasing it.',[
+    piece('waltz-5',7,'Waltz · Étude 5','Bradford Werner',method(39),
+      'First line in three, with the printed open bass notes.',
+      'Quiet thumb','Count three steady beats. Play the upper notes alone, then touch the correct low string with the thumb before adding sound.',
+      'Give the first beat weight without making it heavy. Keep the top note alive above the lighter following beats.',
+      'Two passes where the upper notes ring to their written ends.'),
+    piece('dogwood',17,'The Lonely Dogwood · Étude 7','Bradford Werner',method(41),
+      'First two patterns, then a complete line.',
+      'Ring finger control','Set the thumb and three fingers over the indicated strings. Release each toward the palm and leave the fretting fingers in place while notes overlap.',
+      'Let the highest note glow above the others. If it jumps out harshly, relax the hand before the ring finger plays.',
+      'A full line with even spacing and a clear ring finger attack.'),
+    piece('scarborough',5,'Scarborough Fair','Traditional · accompaniment',method(84),
+      'Opening chord change in the fingerstyle TAB version. This is accompaniment only.',
+      'Changing chords','Read the six lines from high string at the top to low at the bottom. Form only the indicated fretted notes. Rehearse the move silently, then count two plucks per beat.',
+      'Hum over the accompaniment. Let the notes blend until the harmony changes and keep space for the voice.',
+      'The first change returns three times without an extra beat or a clipped final pluck.')
+  ]),
+  set('melody','Bradford Werner',werner('lesson-playing-legato-musical-melodies-guitar'),
+    'Listen to how long the notes last. The connection between attacks makes short guitar sounds seem to sing.',
+    'Hum the melody as you play only the bass. If you lose the tune, simplify to one phrase.',[
+    piece('swan',9,'The Swan · Étude 10','Bradford Werner',method(55),
+      'Opening phrase of the two-voice study.',
+      'Connected voices','Follow upward stems for the melody and downward stems for the lower voice. Retain the old fingertip until the next fretted note speaks when the strings allow it.',
+      'Keep the surface smooth. Listen for little pockets of silence immediately before a crossing.',
+      'Two passes with connected melody and bass releases at their own written times.'),
+    piece('fir',11,'The Old Douglas Fir · Étude 11','Bradford Werner',method(56),
+      'First eight bars, then the second phrase.',
+      'Simultaneous attacks','Prepare both fingertips on the two strings before a shared attack. Release them together, giving slightly more weight to the melody finger.',
+      'Give the arrival room to resonate. Keep counting while both notes ring.',
+      'The two voices meet cleanly without a stagger or rushed approach.'),
+    piece('birch',20,'Little Birch Tree in the Field','Russian folk song',method(58),
+      'First complete phrase in two, then the whole short solo.',
+      'Dotted rhythm','Tap two beats per bar. Divide each beat into halves and give a dotted quarter three eighth-note slots. Add the thumb only when the rhythm is secure.',
+      'Let the longer note lean toward the next one. Play the repeat as a softer echo without stretching the count.',
+      'Keep the pulse in two while the upper rhythm changes over the bass.')
+  ]),
+  set('polyphony','Simon Powis','https://www.classicalguitarcorner.com/graded-repertoire-for-classical-guitar-tab/',
+    'Compare the first few graded studies. Listen for the move from one connected line to several notes sounding together.',
+    'Mark one place where keeping a finger down improves the connection. Test both versions at the same tempo.',[
+    piece('carulli-241',4,'Andantino · Op. 241 No. 5','Ferdinando Carulli',video('lesson-andantino-op241-no5-carulli'),
+      'Opening phrase in Werner’s Grade 1 lesson, then the repeat.',
+      'Broken-chord bass','Block each accompaniment shape by playing its notes together. Keep the hand in that shape as you separate the attacks. Reintroduce the top voice last.',
+      'Make the moving accompaniment feel like a quiet turning wheel. Aim the melody at one destination across the whole phrase.',
+      'You can hum the top line while the accompaniment stays even.'),
+    piece('carcassi-59',10,'Andantino in A minor · Op. 59','Matteo Carcassi',video('grade-2-lesson-andantino-by-carcassi'),
+      'First phrase in each mode in the Grade 2 edition.',
+      'Minor to major','Find the changed accidentals. Compare the major and minor third in isolation, then rehearse the chord on each side of the change with the lightest pressure that stays clear.',
+      'Try a rounder sound near the fingerboard for minor and move slightly toward the bridge for major. Match volume to isolate the color change.',
+      'The mode changes clearly without a pause or a sudden increase in volume.'),
+    piece('mertz-roman',6,'Romanze','Johann Kaspar Mertz',video('grade-2-lesson-romanze-mertz'),
+      'First full melodic sentence in the Grade 2 lesson.',
+      'Inner voice balance','Play only the outside voices. Put the inner chord tones back at half the perceived volume of the melody. Lift only the fingers that must change.',
+      'Choose a single peak, then let the answering notes recede. Check the tune on a quiet phone speaker.',
+      'The top voice remains identifiable through every change in the phrase.')
+  ]),
+  set('expression','Bradford Werner',werner('classical-guitar-repertoire-lessons-grade-3'),
+    'Compare the right-hand choices in Sor with the left-hand movement in Giuliani and Sagreras.',
+    'Circle a spot where physical effort creates an unwanted accent. Rehearse the movement silently before recording.',[
+    piece('sor-44',12,'Andantino · Op. 44 No. 3','Fernando Sor',video('lesson-andantino-op44-no3-sor'),
+      'First two phrases in Werner’s Grade 3 edition.',
+      'Independent releases','Mark a separate end for each voice. Assign the thumb to the lower line and pencil in alternating treble fingers before bringing both parts together.',
+      'Let one phrase ask and the other answer. Match the first note of each phrase, then change how far the volume grows.',
+      'Each line keeps its own duration even when the other line moves.'),
+    piece('giuliani-50',1,'Allegro · Op. 50 No. 10','Mauro Giuliani',video('lesson-allegro-op50-no10-giuliani'),
+      'First slurred figure and the next bass rest, then the first section.',
+      'Slurs and muting','For a hammer-on, land the second fingertip close behind its fret. For a pull-off, prepare the lower note and brush inward gently. Return the thumb to the bass string exactly at its rest.',
+      'Keep the second sound light and clear. Make the short silence below it part of the dance.',
+      'Both slur directions speak cleanly and the bass stops on time.'),
+    piece('sagreras-86',13,'Lección 86','Julio Sagreras',video('lesson-leccion-no86-sagreras'),
+      'One position change with a barré, then the enclosing phrase.',
+      'Barré and shifts','Lay the index just behind the wire over the required strings. Test each contact, relax pressure before moving, look at the landing fret and let your arm carry the hand.',
+      'Listen for an accent after the move. Keep the arrival soft enough that a listener cannot locate the shift.',
+      'Three relaxed landings with each required note clear. Stop and reset if the thumb starts squeezing.')
+  ]),
+  set('cinematic','Francisco Tárrega',werner('vibrato-lesson-classical-guitar'),
+    'Compare a sustained melody in Lágrima with the repeating accompaniment of Romance. Follow the line that you could sing.',
+    'Take an exposed long note and compare stillness with a small delayed vibrato. Keep the version that suits the phrase.',[
+    piece('lagrima',14,'Lágrima','Francisco Tárrega',score('lagrima-by-tarrega-free-pdf'),
+      'First section, then connect both contrasting sections.',
+      'Shifts and vibrato','Find the upper-position destination before releasing the previous shape. On a long fretted note, gently rock the hand along the string with the fingertip planted. Begin with a still attack.',
+      'Let the two sections feel like different memories. Record a warm take and a more distant, quieter one. Choose the contrast you can hear most clearly.',
+      'Keep the melody connected through the shifts and use vibrato on selected notes only.'),
+    piece('sor-35',15,'Study in B minor · Op. 35 No. 22','Fernando Sor',video('lesson-study-in-b-minor-no-22-op-35-by-sor'),
+      'Opening broken chords through the first resting point.',
+      'Sustained harmony','Play the required chord contacts together, checking each string under the index. While the harmony rings, prepare the moving fingertip and let the other contacts stay light.',
+      'Treat the repeated motion as a background pulse. Let the changing top notes draw attention without increasing speed.',
+      'Play the phrase twice with clear inner notes and a melody you can sing back.'),
+    piece('spanish-romance',18,'Spanish Romance','Anonymous',score('spanish-romance-tab-free-pdf'),
+      'Minor section first. Add the major section only after its stretches and barrés feel comfortable.',
+      'Projecting the top line','Play the first-string melody alone using the ring finger. Add quiet inner fingers and then thumb. Test each larger grip separately and release pressure between attempts.',
+      'Aim for one long arc through the repeated texture. Try a brighter color at the change of mode and keep the pulse flowing.',
+      'A complete minor section with even inner voices and no gaps before barrés.')
+  ]),
+  set('technique','J. S. Bach & Francisco Tárrega',werner('bach-prelude-d-minor-bwv-999'),
+    'Compare the forward pull of changing harmony with the floating effect of a repeated high note.',
+    'Choose a short passage and remove the repeated notes in practice. Listen to the larger shape before restoring detail.',[
+    piece('adelita',8,'Adelita','Francisco Tárrega',score('adelita-mazurca-tarrega-free-pdf-or-tab'),
+      'Opening mazurka strain, then the contrasting section.',
+      'Ornaments and time','Count the dance in three. Leave out ornaments on the first pass, then fit them inside the existing pulse. Pre-place the receiving finger for each descending slur.',
+      'Let a small hesitation at a phrase end resolve into a clear next beat. Avoid slowing down only at hard grips.',
+      'The dance pulse remains audible with and without ornamentation.'),
+    piece('bach-999',22,'Prelude in D minor · BWV 999','J. S. Bach · guitar edition',video('bach-prelude-d-minor-bwv-999'),
+      'Opening group of changing harmonies in the linked edition. Check its tuning before playing.',
+      'Harmonic direction','Read each grip as a chord. Follow the moving bass separately, then prepare each new contact while the previous shape is still sounding. Learn one overlap between groups at a time.',
+      'Choose the chord of highest tension. Grow toward it over several changes instead of accenting the first note of every pattern.',
+      'Maintain a continuous pulse across three changes and describe where the tension releases.'),
+    piece('recuerdos',19,'Recuerdos de la Alhambra','Francisco Tárrega · optional extension',score('recuerdos-de-la-alhambra-tarrega-free-pdf'),
+      'Optional advanced study. Begin with one comfortable shape and a very short passage.',
+      'Tremolo','Practice the thumb, ring, middle and index cycle slowly on open strings. Keep the three treble contacts close and equal. Add a single comfortable grip before attempting any shift.',
+      'Listen for a single sustained ribbon of sound. Quiet the thumb if you hear a bump at the beginning of every cycle.',
+      'Several relaxed, evenly spaced cycles. Full performance is a separate long-term project.')
+  ]),
+  set('arranging','Nathan Mills · Beyond The Guitar',academy,
+    'Compare the tune you remember with the texture of a solo guitar performance. Which voice tells you where the harmony changes?',
+    'Take a melody you know well and have permission to arrange. Sketch two registers, try the outer voices, then keep only the inner notes you can sustain comfortably.',[
+    piece('oogway',16,'Oogway Ascends','Kung Fu Panda · Nathan Mills',film('oogway-ascends-from-kung-fu-panda/MN0228450'),
+      'One lyrical phrase from the Mills edition. Check the score for tuning and position first.',
+      'Resonance and space','Mark where each voice should stop. Test lower-string damping with the side of the thumb while allowing the melody to ring. Coordinate the releases before adding rubato.',
+      'Leave the opening intimate. Delay vibrato until a sustained note has settled. Let the quietest phrase end breathe without losing the next entrance.',
+      'Record a phrase where the melody remains audible all the way through the decay.'),
+    piece('fairytale',21,'Fairytale','Shrek · Nathan Mills',film('fairytale-from-shrek/MN0218705'),
+      'Choose one phrase and its continuation in the Mills edition.',
+      'Layering a theme','Identify melody, supporting bass and inner motion. Learn the outer pair first, then add one moving voice at a time. Mark a finger you can retain across each change.',
+      'Try the first entrance as if telling a secret. Bring the sound closer in the answer with a slightly firmer attack and the same tempo.',
+      'Make two sections sound different while the listener can still follow the theme.'),
+    piece('romantic-flight',23,'Romantic Flight','How to Train Your Dragon · Nathan Mills',film('romantic-flight-from-how-to-train-your-dragon/MN0229373'),
+      'Map the full form. Start with one build and release, then link it to adjacent sections.',
+      'Long-range dynamics','Plan the highest position and the release after it. Practice the final move of each section into the first of the next. Save a comfortable volume reserve for the highest point.',
+      'Make the feeling of lift come from a gradually brighter tone and fuller support. Record a second take with less volume and compare the sense of arrival.',
+      'Play through the joined sections without resetting and identify the climax on playback.')
+  ])
 ];

@@ -120,62 +120,6 @@ export class Metronome{
  }
  stop(){this.running=false;this.generation++;this.output?.disconnect();clearInterval(this.timer);this.onBeat(-1)}
 }
-export class GroovePlayer {
- constructor(onStep) {
-  this.onStep = onStep;
-  this.running = false;
- }
-
- async start(lesson, bpm, strings, instrument) {
-  this.stop();
-  const playback = {};
-  this.playback = playback;
-  const audio = instrument ? await prepareAudio('kit', instrument) : await prepareAudio('kit');
-  const { c } = audio;
-  if (this.playback !== playback) return;
-  const output = c.createGain();
-  output.connect(c.destination);
-  this.output = output;
-  this.running = true;
-
-  let tick = 0;
-  let next = c.currentTime + .06;
-  const beat = 60 / bpm;
-  this.timer = setInterval(() => {
-   if (next < c.currentTime) next = c.currentTime + .02;
-   while (next < c.currentTime + .12) {
-    const bar = Math.floor(tick / 8) % lesson.bars.length;
-    const slot = tick % 8;
-    drumAt(audio, slot % 2 ? 'softHat' : 'hat', next, slot % 2 ? .085 : .14, output);
-    if (slot === 0 || slot === 4) drumAt(audio, 'kick', next, slot === 0 ? .46 : .39, output);
-    if (slot === 2 || slot === 6) drumAt(audio, slot === 2 ? 'softSnare' : 'snare', next, .31, output);
-
-    const hit = lesson.bars[bar].hits.find(([at]) => at * 2 === slot);
-    if (hit && instrument) {
-     const [, string, fret, length = 1] = hit;
-     const pitch = strings[string] + fret;
-     const duration = beat * length * .92;
-     stringAt(audio, instrument, pitch, next, duration, .45, output);
-    }
-
-    setTimeout(() => {
-     if (this.playback === playback) this.onStep(bar * 8 + slot);
-    }, Math.max(0, (next - c.currentTime) * 1000));
-    next += beat / 2;
-    tick++;
-   }
-  }, 25);
- }
-
- stop() {
-  clearInterval(this.timer);
-  this.output?.disconnect();
-  this.output = null;
-  this.playback = null;
-  this.running = false;
-  this.onStep(-1);
- }
-}
 export async function micRecorder(){
  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error('Microphone recording requires a supported HTTPS browser.');
  const stream=await navigator.mediaDevices.getUserMedia({audio:true});

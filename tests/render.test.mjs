@@ -19,7 +19,7 @@ test('fingerstyle content, full tuning and resources are consistent', () => {
   assert.deepEqual(songSets.map(s=>s.level),exercises.map(l=>l.id));
   assert.equal(new Set(songSets.flatMap(s=>s.songs.map(x=>x.id))).size,24);
   for(const l of exercises){
-    assert.ok(l.weeks && l.checkpoint && l.recall && l.answer && l.drill.instructions);
+    assert.ok(l.stage && l.checkpoint && l.recall && l.answer && l.entry && l.expression && l.arrange);
     assert.equal(l.steps.length,3); assert.equal(levelResources[l.id].length,3);
   }
   for(const t of studyTracks){
@@ -95,17 +95,29 @@ test('studio renders all fingerstyle routes and preserves legacy progress', asyn
       assert.ok(html.includes(l.title));
       assert.match(html,/data-lesson-check/);
       assert.equal((html.match(/class="learning-links"/g)||[]).length,3);
-      assert.ok(view('repertoire/'+l.id).includes(l.drill.title));
+      assert.doesNotMatch(html,/technique drill|practice-groove|undefined/i); assert.ok(view('repertoire/'+l.id).includes('Practice assignment'));
     }
-    assert.match(view('songs'),/Beyond The Guitar/);
+    const library=view('songs');
+    assert.match(library,/Beyond The Guitar/);
+    assert.equal((library.match(/class="album"/g)||[]).length,24);
+    assert.doesNotMatch(elements.get('#nav').innerHTML,/repertoire"|technique drills/i);
+    assert.match(view('roadmap/0/tune'),/E4/);
+    for(const set of songSets) for(const song of set.songs){
+      const html=view('songs/'+set.level+'/'+song.id);
+      assert.ok(html.includes('id="song-assignment-'+song.id+'" class="track-practice" open'));
+      assert.ok(html.includes('src="'+song.cover+'"'));
+      assert.match(html,/Expression/);
+      assert.doesNotMatch(html,/undefined|NaN|practice-groove/);
+    }
     for(const s of songSets){
       const html=view('songs/'+s.level);
       assert.equal((html.match(/data-song-status=/g)||[]).length,3);
-      assert.ok(html.includes(s.player.name));
+      assert.ok(html.includes(s.player.name.replaceAll('&','&amp;')));
     }
-    await events.change({target:{id:'',value:'learned',dataset:{songStatus:'method-melodies'}}});
+    await events.change({target:{id:'',value:'learned',dataset:{songStatus:'ode-joy'}}});
+    assert.ok(view('today').includes('href="#songs/pulse/twinkle"'));
     assert.match(view('songs/pulse'),/1\/3 sections learned/);
-    assert.equal(JSON.parse(stored).songs['fingerstyle-song-method-melodies'].value,'learned');
+    assert.equal(JSON.parse(stored).songs['fingerstyle-song-ode-joy'].value,'learned');
     for(const t of studyTracks) for(const l of t.lessons){
       const html=view(l.path); assert.ok(html.includes(l.title)); assert.match(html,/class="learning-links"/);
     }
@@ -121,4 +133,18 @@ test('studio renders all fingerstyle routes and preserves legacy progress', asyn
     assert.match(view(study.path),/Review scheduled/);
     assert.equal(JSON.parse(stored).sessions.previous.value.minutes,45);
   } finally {globalThis.setInterval=originalInterval;}
+});
+
+import {readFileSync} from 'node:fs';
+test('Every study is paired with a level and every piece has its own local artwork',()=>{
+  const paths = exercises.flatMap(l=>l.study.map(topic=>'study/'+topic)).sort();
+  assert.deepEqual(paths,studyLessons.map(l=>l.path).sort());
+  const pieces = songSets.flatMap(s=>s.songs);
+  assert.equal(new Set(pieces.map(p=>p.cover)).size,24);
+  for(const p of pieces) {
+    const data=readFileSync(new URL('../docs/'+p.cover,import.meta.url));
+    assert.equal(data.toString('ascii',8,12),'WEBP');
+    assert.ok(p.listen.length>45 && p.play.length>70 && p.focus && p.check && p.section,p.title);
+  }
+  assert.ok(pieces.every(p=>!p.recording.includes('?s=')));
 });

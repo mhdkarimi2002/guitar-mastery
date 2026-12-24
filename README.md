@@ -4,13 +4,17 @@
 
 Learn solo fingerstyle on a standard nylon-string guitar (E2–A2–D3–G3–B3–E4), with cinematic performance and independent arranging as long-term goals. Inspired by Nathan Mills' approach; not affiliated with Beyond The Guitar.
 
-- Level 0: first session, posture, open strings, pitch and pulse.
-- Levels 1–8: coordination, arpeggios, melody over bass, polyphony, expression, cinematic repertoire, advanced technique and arranging.
-- 30 parallel lessons in theory, ear training, six-string fretboard, treble clef and rhythm.
-- 24 repertoire assignments with external learning resources and artist studies. Assignments are indicative, not a promise that every advanced piece is immediately playable; use appropriate authorized or public-domain editions. No soundtrack audio or tabs are included.
-- 15-minute guided practice blocks, standalone timer, metronome with gap mode, isolated technique drills, interactive fretboard, ear quizzes, reading lab, tuning references and microphone recording.
+## How to follow the course
 
-Suggested 45-minute day: 5 min warmup, 15 min roadmap, 10 min musicianship, 15 min repertoire and reflection. Weeks and months are estimates; advance on reliable checkpoints.
+Start at Level 0 with posture, all six open strings, a tuning reference and a steady pulse. Levels 1–3 cover single melodies, chord accompaniment and independent voices. Levels 4–6 introduce graded solo repertoire, articulation, movement around the neck and interpretation. Levels 7–8 cover advanced textures, cinematic performance and an independent arranging project. Use the entry skills and recorded checkpoints to decide when to advance. These stages are independent of examination grades.
+
+Each level links to three pieces, their relevant techniques, expressive choices and specific sections to record. The 30 supporting topics are mapped to the levels where they first become useful. The Today view follows your current level and repertoire status. Old drill bookmarks lead to the relevant repertoire.
+
+The first nine assignments link to the [free Werner method](https://www.thisisclassicalguitar.com/free-classical-guitar-method-book-pdf/). The later lessons use graded resources by [Bradford Werner](https://www.thisisclassicalguitar.com/classical-guitar-repertoire-lessons-grade-3/), [Simon Powis](https://www.classicalguitarcorner.com/graded-repertoire-for-classical-guitar-tab/), the [RCM syllabus](https://teacherportal.rcmusic.com/Resources/Syllabus-Classical-Guitar) and [Nathan Mills](https://www.beyondtheguitar.com/blog/how-to-make-your-first-guitar-arrangement). Some scores are sold separately. The three film scores are optional. The free final project uses familiar traditional melodies.
+
+The 24 cover illustrations and guitar banner are original AI-generated visuals, independent of the publishers and performers. Scores and performances stay on their respective sites.
+
+Suggested 45-minute day — 5 min warmup, 15 min roadmap, 10 min musicianship, 15 min repertoire and reflection. Use the timer, metronome, six-string fretboard, ear quizzes, reading lab, tuning references and recorder as needed.
 
 ## Progress and sync
 

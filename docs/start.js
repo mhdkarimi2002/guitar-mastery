@@ -20,14 +20,14 @@ export const firstSessionSteps = [
     check: 'Find A again without looking at the map. Play it once, let it ring, then stop it.'
   },
   {
-    id: 'tune', label: 'Tune your A', title: 'Match the pitch',
-    intro: 'Start by tuning only A. Pitch is how high or low a note sounds.',
+    id: 'tune', label: 'Tune all six strings', title: 'Match the pitch',
+    intro: 'Start with A, then tune the remaining strings. Pitch is how high or low a note sounds.',
     tasks: [
       'Pluck the open A gently and let it ring. Use a clip-on tuner or a phone tuner app set to standard tuning for your instrument. If you have a chromatic tuner, it can read any note.',
       'Follow the A string to its tuning peg. If the tuner shows A and says flat, raise the pitch a little. If it says sharp, lower it a little. Turn the peg a tiny amount and pluck again. If the reading moves farther from the center, turn it the other way.',
       'Play the reference A on this page to hear the target. You can compare it by ear or use your tuner’s display. If the tuner shows a different note and you are unsure how far away you are, use the standard instrument preset or get help before turning the peg further.'
     ],
-    check: 'Play A again. With a tuner, look for a centered reading on A. You can do the counting exercise while you arrange help with tuning.'
+    check: 'Check string 5 again, then tune 6 through 1 to E2, A2, D3, G3, B3 and E4. Go back to the string map if you need a reference.'
   },
   {
     id: 'count', label: 'Count four beats', title: 'Find the beat',
