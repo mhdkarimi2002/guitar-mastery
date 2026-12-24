@@ -84,17 +84,31 @@ test('studio renders all fingerstyle routes and preserves legacy progress', asyn
     };
     assert.match(view('today'), /Make your guitar/);
     assert.match(view('today'), /0\/9 levels/);
+    assert.match(view('start'),/class="learning-links"/);
+    const zero = view('roadmap/0');
+    assert.equal((zero.match(/<details id="topic-/g)||[]).length,firstSessionSteps.length);
+    assert.equal((zero.match(/class="song-cover"/g)||[]).length,3);
+    assert.doesNotMatch(zero,/starter-main|undefined|practice-panel/);
     for(const step of firstSessionSteps) assert.match(view('roadmap/0/'+step.id),/class="learning-links"/);
     await events.click({target:{closest:()=>({dataset:{action:'finish-first-session'}})}});
     assert.equal(JSON.parse(stored).checks['fingerstyle-first-session'].value,true);
     assert.ok(JSON.parse(stored).checks['bass-pulse'].value);
     assert.match(view('roadmap'),/1 of 9 passed/);
-    assert.equal((view('roadmap').match(/class="roadmap-level-card"/g)||[]).length,8);
+    assert.equal((view('roadmap').match(/class="roadmap-level-card"/g)||[]).length,9);
     for(const l of exercises){
       const html=view('roadmap/'+l.id);
       assert.ok(html.includes(l.title));
       assert.match(html,/data-lesson-check/);
-      assert.equal((html.match(/class="learning-links"/g)||[]).length,3);
+      assert.equal((html.match(/<details id="topic-/g)||[]).length,6);
+      assert.equal((html.match(/class="song-cover"/g)||[]).length,3);
+      assert.doesNotMatch(html,/practice-panel|practice-timer|practice-songs|Review scheduled|Recall from memory|class="learning-links"|data-song-status|Start session/);
+      for(const song of songSets.find(set=>set.level===l.id).songs) {
+        assert.ok(html.includes('href="#songs/'+l.id+'/'+song.id+'"'));
+      }
+      const art='art/level-'+(exercises.indexOf(l)+1)+'.webp';
+      assert.ok(html.includes('src="'+art+'"') && view('roadmap').includes('src="'+art+'"'));
+      const file=readFileSync(new URL('../docs/'+art,import.meta.url));
+      assert.equal(file.toString('ascii',8,12),'WEBP');
       assert.doesNotMatch(html,/technique drill|practice-groove|undefined/i); assert.ok(view('repertoire/'+l.id).includes('Practice assignment'));
     }
     const library=view('songs');

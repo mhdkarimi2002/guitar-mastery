@@ -8,11 +8,11 @@ Learn solo fingerstyle on a standard nylon-string guitar (E2–A2–D3–G3–B3
 
 Start at Level 0 with posture, all six open strings, a tuning reference and a steady pulse. Levels 1–3 cover single melodies, chord accompaniment and independent voices. Levels 4–6 introduce graded solo repertoire, articulation, movement around the neck and interpretation. Levels 7–8 cover advanced textures, cinematic performance and an independent arranging project. Use the entry skills and recorded checkpoints to decide when to advance. These stages are independent of examination grades.
 
-Each level links to three pieces, their relevant techniques, expressive choices and specific sections to record. The 30 supporting topics are mapped to the levels where they first become useful. The Today view follows your current level and repertoire status. Old drill bookmarks lead to the relevant repertoire.
+Each roadmap level has a short list of expandable skills and three songs alongside it. Level 0 previews the first three songs. Open Repertoire for the pieces, their relevant techniques, expressive choices and specific sections to record. The 30 supporting topics are mapped to the levels where they first become useful. The Today view follows your current level and repertoire status. Old drill bookmarks lead to the relevant repertoire.
 
 The first nine assignments link to the [free Werner method](https://www.thisisclassicalguitar.com/free-classical-guitar-method-book-pdf/). The later lessons use graded resources by [Bradford Werner](https://www.thisisclassicalguitar.com/classical-guitar-repertoire-lessons-grade-3/), [Simon Powis](https://www.classicalguitarcorner.com/graded-repertoire-for-classical-guitar-tab/), the [RCM syllabus](https://teacherportal.rcmusic.com/Resources/Syllabus-Classical-Guitar) and [Nathan Mills](https://www.beyondtheguitar.com/blog/how-to-make-your-first-guitar-arrangement). Some scores are sold separately. The three film scores are optional. The free final project uses familiar traditional melodies.
 
-The 24 cover illustrations and guitar banner are original AI-generated visuals, independent of the publishers and performers. Scores and performances stay on their respective sites.
+The 24 cover illustrations and nine roadmap banners are original AI-generated visuals, independent of the publishers and performers. Scores and performances stay on their respective sites.
 
 Suggested 45-minute day — 5 min warmup, 15 min roadmap, 10 min musicianship, 15 min repertoire and reflection. Use the timer, metronome, six-string fretboard, ear quizzes, reading lab, tuning references and recorder as needed.
 

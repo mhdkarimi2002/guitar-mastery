@@ -9,6 +9,7 @@ export const lessonKey = lesson => 'fingerstyle-v1-'+lesson.id;
 // Stage names describe the work here. They are independent of examination grades.
 export const exercises = [
   {
+    topics:["Guitar notation and finger names", "Find the first three strings and count the beat", "Fret cleanly and alternate i and m", "Play a melody at two volumes", "Shape the end of a phrase", "Follow a tune by ear"],
     id:'pulse', title:'Your first melody', stage:'First position', bpm:50,
     focus:'Alternation and tone',
     entry:'Tune all six strings and play open A on the beat. Review Level 0 if you need help finding it.',
@@ -28,6 +29,7 @@ export const exercises = [
     study:['fretboard/open','literacy/clef','literacy/durations','rhythm/pulse','ear/direction']
   },
   {
+    topics:["Read chord shapes and arpeggios", "Coordinate thumb and fingers", "Change chords without breaking the pulse", "Control ringing notes", "Balance accompaniment against a voice", "Hear the bass and melody separately"],
     id:'arpeggios', title:'Thumb, fingers and chords', stage:'Foundations', bpm:50,
     focus:'Arpeggios and chord changes',
     entry:'Alternate i and m through a short melody without catching adjacent strings.',
@@ -47,6 +49,7 @@ export const exercises = [
     study:['literacy/tab','rhythm/eighths','theory/notes','theory/triads','ear/quality']
   },
   {
+    topics:["Read two voices and dotted notes", "Track independent note lengths", "Play simultaneous attacks and releases", "Balance the thumb with the melody", "Connect notes across strings", "Map the two voices by ear"],
     id:'melody', title:'Two independent voices', stage:'Early solo playing', bpm:50,
     focus:'Sustain and balance',
     entry:'Keep a quiet thumb under moving fingers and read simple treble melodies.',
@@ -66,6 +69,7 @@ export const exercises = [
     study:['literacy/voices','rhythm/independence','rhythm/meter','ear/bass','ear/rhythm']
   },
   {
+    topics:["Chord voicings and accidentals", "Identify the melody and bass in a chord", "Move between chords with common fingers", "Join phrases and change tone color", "Bring out a change in harmony", "Choose a playable melody position"],
     id:'polyphony', title:'Chord melody and color', stage:'Developing soloist', bpm:52,
     focus:'Voicings and transitions',
     entry:'Read two voices, find the natural notes on all six strings and change open chords without pausing. Use Werner’s pp. 60–72 and the Volume 2 lessons to fill gaps before graded repertoire.',
@@ -85,6 +89,7 @@ export const exercises = [
     study:['theory/keys','theory/inversions','fretboard/octaves','fretboard/scale','fretboard/shapes','literacy/signatures']
   },
   {
+    topics:["Distinguish slurs, ties and barrés", "Mute bass notes independently", "Hammer-ons, pull-offs and partial barrés", "Shift positions without an accent", "Shape the arrival after a slur", "Find an easier voicing"],
     id:'expression', title:'Slurs, shifts and barrés', stage:'Intermediate', bpm:48,
     focus:'Clean articulation',
     entry:'Maintain a melody over broken chords and identify fingerings, accidentals and rests in both voices.',
@@ -104,6 +109,7 @@ export const exercises = [
     study:['fretboard/shifts','ear/intervals','literacy/form','rhythm/gap']
   },
   {
+    topics:["Vibrato and rubato", "Prepare a shift and delay the vibrato", "Project a melody with the ring finger", "Stretch time and recover the pulse", "Give each section a distinct character", "Build a fuller return"],
     id:'cinematic', title:'A singing melody', stage:'Interpretation', bpm:48,
     focus:'Vibrato and dynamics',
     entry:'Shift into upper positions, hold a comfortable barré and keep the upper voice clear while the inner fingers move.',
@@ -123,6 +129,7 @@ export const exercises = [
     study:['rhythm/rubato','ear/form','fretboard/register']
   },
   {
+    topics:["Ornaments and tremolo", "Fit ornaments into the dance pulse", "Connect chord shapes and explore tremolo", "Restart from different points", "Shape tension over several chords", "Simplify a dense texture"],
     id:'technique', title:'Advanced textures', stage:'Advanced', bpm:45,
     focus:'Ornaments and continuity',
     entry:'Perform a complete intermediate solo with clean shifts, controlled slurs, steady broken chords and planned dynamics.',
@@ -142,6 +149,7 @@ export const exercises = [
     study:['theory/sevenths']
   },
   {
+    topics:["Reduce a soundtrack to one guitar", "Map the form and choose a key", "Select bass notes and inner voices", "Rehearse, record and revise the full piece", "Create an emotional arc", "Arrange a familiar tune independently"],
     id:'arranging', title:'Cinematic arranging', stage:'Independent mastery', bpm:50,
     focus:'Arranging and performance',
     entry:'Perform contrasting pieces, recover from a missed note, identify a melody and bass by ear and find several playable chord shapes.',
