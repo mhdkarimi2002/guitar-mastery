@@ -636,3 +636,11 @@ dialog > * + * { margin-top: 12px; }
 .take-checks input { flex-shrink: 0; margin-inline: 0; }
 .other-score { display: block; margin-top: 8px; }
 @media (max-width: 870px) { .goal-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+
+/* Midnight sessions */
+.blues-bars {display:grid;grid-template-columns:repeat(4,1fr);padding:0;gap:5px;list-style:none}
+.blues-bars li {display:grid;text-align:center;padding:6px 0;background:rgba(151,133,98,.13);border-radius:8px}
+.blues-bars small {opacity:.72}
+.hero {background-color:#101e2b}
+.song-cover,.roadmap-art {object-fit:cover}
+@media(min-width:950px){.daily-plan{grid-template-columns:repeat(5,1fr)}}

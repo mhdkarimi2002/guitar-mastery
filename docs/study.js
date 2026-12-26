@@ -1,10 +1,10 @@
 export const stages=[
-{title:'Orient yourself',weeks:'Weeks 1–8',milestone:'Read natural notes and play a short melody in time.'},
-{title:'Connect harmony and hands',weeks:'Weeks 9–16',milestone:'Read an arpeggiated chord and identify its tones.'},
-{title:'Separate voices',weeks:'Weeks 17–24',milestone:'Play bass and melody independently.'},
-{title:'Follow form',weeks:'Weeks 25–32',milestone:'Navigate chord inversions and read a longer phrase.'},
-{title:'Interpret the score',weeks:'Weeks 33–40',milestone:'Recognize harmony and perform with expressive contrast.'},
-{title:'Arrange independently',weeks:'Weeks 41–52+',milestone:'Explain and document a playable reduction of authorized material.'}];
+{title:'Orient yourself',weeks:'Levels 0–1',milestone:'Play one note in time and sing it back.'},
+{title:'Build a phrase',weeks:'Level 2',milestone:'Hear intervals and count through rests.'},
+{title:'Follow the changes',weeks:'Level 3',milestone:'Land on the third when the chord changes.'},
+{title:'Support a soloist',weeks:'Level 4',milestone:'Use quiet chords under the melody.'},
+{title:'Connect the form',weeks:'Levels 5–6',milestone:'Recognize harmony and cue the next section.'},
+{title:'Rehearse with others',weeks:'Levels 7–8',milestone:'Lead a tune from a chart and follow the band.'}];
 export const studyRoutine=[{title:'Understand the idea',minutes:3,icon:'guide'},{title:'Work the drill',minutes:7,icon:'hand'},{title:'Apply and check',minutes:5,icon:'journal'}];
 const make=(id,title,learn,drill,apply,pass,recall,answer)=>({id,title,learn,drill,apply,pass,recall,answer});
 const data=[
@@ -32,17 +32,17 @@ make('register','Choose the register','A higher melody can leave room for bass a
 ['literacy','Music literacy','literacy','Read guitar tablature, treble clef and polyphonic notation.','reading',[
 make('clef','Treble clef for guitar','Guitar uses treble clef and sounds an octave below the written note. Lines E G B D F; spaces F A C E.','Use note quiz and name the letter.','Locate the sounding pitch on the guitar.','Name eight of ten written notes.','Written E4 sounds as what on guitar?','E3.'),
 make('durations','Durations and rests','Quarter = one beat, half = two, eighth = half in 4/4.','Count one bar in Reading lab.','Clap and then play its rhythm.','Count the complete bar without drift.','What is a rest?','A specified duration of silence.'),
-make('tab','Tablature and fingering','Tab has six lines, highest string at top; numbers specify frets.','Read fingering labels in a beginner method.','Compare one notated pitch with its tab location.','Explain a tab position and corresponding note.','What does 0 mean in tab?','Open string.'),
-make('voices','Multiple voices and ties','Independent stem directions can distinguish voices; a tie extends one pitch.','Find two separate voices in a legal score.','Play each voice separately.','Explain two concurrent note lengths.','Does a tied note attack again?','No.'),
+make('tab','Tablature and fingering','Tab has six lines, highest string at top; numbers specify frets.','Find a string and fret number on a blues exercise.','Compare one notated pitch with its tab location.','Explain a tab position and corresponding note.','What does 0 mean in tab?','Open string.'),
+make('voices','Ties across the beat','A tie extends the same pitch across beats.','Pick a note on the last eighth of a bar.','Hold it over beat one without picking again.','Keep the pulse during the tie.','Does a tied note attack again?','No.'),
 make('signatures','Keys, accidentals and meter','Key signatures specify recurring sharps or flats; meter specifies beat grouping.','Identify the signature of a legal score.','Find its tonic and count the bar.','Read a short passage with correct accidentals.','How many eighths in 6/8?','Six.'),
 make('form','Reading form and expression','Repeats, dynamics, slurs and tempo markings guide performance.','Mark repeats and section boundaries.','Identify a phrase direction and fingering.','Read a short complete piece from its score.','What does a crescendo request?','Gradually increase loudness.')]],
-['rhythm','Rhythm and timing','tools','Maintain pulse while layering independent voices.','practice',[
+['rhythm','Rhythm and timing','tools','Keep time through rests, offbeat chords and swing.','practice',[
 make('pulse','Pulse and meter','Four quarter beats fill 4/4.','Count four steady bars at 60 BPM.','Play one note per click.','Maintain pulse for 30 seconds.','What is a bar?','A grouping of beats.'),
 make('eighths','Eighths and subdivisions','Two even eighth notes divide one quarter beat.','Count 1 & 2 & with subdivisions.','Alternate fingers on an open string.','Even eighths for four bars.','When is & of 2?','Halfway between beats 2 and 3.'),
-make('independence','Independent rhythms','One voice may sustain while another attacks.','Tap one hand on beats 1 and 3; other on each beat.','Repeat with thumb and open treble.','Four bars without moving the thumb unintentionally.','Must each voice attack together?','No.'),
+make('independence','Offbeat accents','An offbeat falls between clicks.','Count 1 and 2 and 3 and 4 and.','Pick just the ands while tapping the pulse.','Four bars without moving the beat.','Where does an eighth-note offbeat fall?','Between quarter-note clicks.'),
 make('meter','Three and compound meter','3/4 feels three quarter beats; 6/8 often feels two groups of three eighths.','Set clicks to 3 beats then 2 with triplets.','Clap grouping in both meters.','Differentiate both feels.','How many main beats in common 6/8?','Two.'),
 make('rubato','Tempo and rubato','Expressive flexibility still needs a stable underlying pulse.','Practice an accessible phrase to a click.','Repeat without click with one intentional breath.','Explain where and why timing changes.','Is rubato random slowing?','No.'),
 make('gap','Internal pulse','Silent metronome bars expose drift.','Use gap mode one bar on, one off.','Play a familiar exercise through the gap.','Rejoin the click three times.','What does the returning click reveal?','Whether your internal pulse drifted.')]]
 ];
-export const studyTracks=data.map(([id,title,icon,summary,tab,lessons])=>({id,title,icon,summary,tool:'tools/'+tab,lessons:lessons.map((l,i)=>({...l,key:'fingerstyle-study-v1-'+id+'-'+l.id,stage:i,path:'study/'+id+'/'+l.id,track:id,tool:'tools/'+tab,toolLabel:'Open '+(tab==='practice'?'metronome':tab),steps:[l.learn,l.drill,l.apply]}))}));
+export const studyTracks=data.map(([id,title,icon,summary,tab,lessons])=>({id,title,icon,summary,tool:'tools/'+tab,lessons:lessons.map((l,i)=>({...l,key:'midnight-study-v1-'+id+'-'+l.id,stage:i,path:'study/'+id+'/'+l.id,track:id,tool:'tools/'+tab,toolLabel:'Open '+(tab==='practice'?'metronome':tab),steps:[l.learn,l.drill,l.apply]}))}));
 export const studyLessons=studyTracks.flatMap(t=>t.lessons);

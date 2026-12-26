@@ -11,11 +11,11 @@ export const shapes = {
   g: shape('G', 'G major', '320003', '21---3', 'Sound the two outside strings separately. Keep the three middle open strings clear.'),
   e: shape('E', 'E major', '022100', '-231--', 'Check the G♯ under finger 1. Compare it with the open G in E minor.'),
   f3: shape('F', 'F major · three strings', 'xx321x', '--321-', 'Play only strings 4, 3 and 2. This gives you F, A and C without a barré.'),
-  bdim: shape('Bdim', 'B diminished', 'x23x3x', '-12-3-', 'Pluck only strings 5, 4 and 2. Hear the tension between B and F.'),
+  bdim: shape('Bdim', 'B diminished', 'x23x3x', '-12-3-', 'Pick only strings 5, 4 and 2. Hear the tension between B and F.'),
   ce: shape('C/E', 'C major · first inversion', '032010', '-32-1-', 'Use the open C shape but include the low E. Listen for the change in bass.'),
   cg: shape('C/G', 'C major · second inversion', '332010', '342-1-', 'Use finger 4 on string 5 so finger 3 can reach the low G.'),
-  ce3: shape('C/E', 'First inversion · three strings', 'xx201x', '--2-1-', 'Pluck strings 4 through 2. Let the open G ring between the fretted notes.'),
-  cg3: shape('C/G', 'Second inversion · three strings', 'xxx010', '----1-', 'Fret C on string 2. Pluck just the top three strings and listen for G below C.'),
+  ce3: shape('C/E', 'First inversion · three strings', 'xx201x', '--2-1-', 'Pick strings 4 through 2. Let the open G ring between the fretted notes.'),
+  cg3: shape('C/G', 'Second inversion · three strings', 'xxx010', '----1-', 'Fret C on string 2. Pick just the top three strings and listen for G below C.'),
   e7: shape('E7', 'E dominant seventh', '020100', '-2-1--', 'Leave string 4 open. Its D gives the chord a more unsettled sound.'),
   a7: shape('A7', 'A dominant seventh', 'x02020', '--1-2-', 'Arch both fingers high enough for the open G between them.'),
   d7: shape('D7', 'D dominant seventh', 'xx0212', '---213', 'Keep finger 1 on C and let the two outer fingers frame it.'),
@@ -44,61 +44,24 @@ export const shapes = {
   as2: shape('Asus2', 'A suspended second', 'x02200', '--12--', 'Leave the B and high E open. Keep both audible over the bass.'),
   cadd9: shape('Cadd9', 'C major with added ninth', 'x32033', '-21-34', 'Listen for D on string 2 and E on string 4. Both belong in this color.'),
   gB: shape('G/B', 'G major · first inversion', 'x20033', '-1--34', 'Start with B on string 5. Leave the low E out so the bass stays clear.'),
-  dFs: shape('D/F♯', 'D major · first inversion', '2x0232', '2--143', 'Reach string 6 with finger 2. Skip string 5 with your thumb and keep the open D.')
+  half: shape('Dm7♭5','D half diminished','x5656x','-1324-','Brush only the middle four strings. The flat fifth is A-flat.'),
+  cm7: shape('Cm7','C minor seventh','x35343','-13121','Bar at fret 3. Listen for the E-flat on string 2.'),
+  nine: shape('E9','E dominant ninth','x76777','-21333','Start on string 5. Flatten finger 3 lightly across the top strings.'),
+  gShell: shape('G7','G dominant shell','3x34xx','1-23--','Mute string 5 with the edge of finger 1. Play strings 6 to 3.'),
+  cShell: shape('Cmaj7','C major seventh shell','x324xx','-213--','Pick strings 5, 4 and 3. Listen for B on top.'),
+  dShell: shape('Dm7','D minor seventh shell','x535xx','-213--','Play strings 5, 4 and 3. Lower C one fret to reach B over G7.')
 };
-
-// A level introduces each shape once. Reviews refer back to the same entry.
 export const chordLevels = [
-  {
-    title: 'Find the open strings', learn: [], review: [], preview: ['em', 'am'],
-    focus: 'No chords required yet. Learn to read the chart and locate open strings. The first shapes below are a preview for Level 2.',
-    study: 'fretboard/open'
-  },
-  {
-    title: 'Keep the melody clear', learn: [], review: [], preview: ['am', 'em', 'a', 'c'],
-    focus: 'Your student parts use single notes. No chord changes are required. If you feel ready, preview the fretting fingers one at a time.',
-    study: 'literacy/tab'
-  },
-  {
-    title: 'Open chords', learn: ['am', 'em', 'a', 'c'], review: [],
-    focus: 'Start with the two minor shapes for the accompaniment task. Compare major and minor by ear, then name the three different notes in C. Pick each string separately.',
-    study: 'theory/triads', song: 'scarborough'
-  },
-  {
-    title: 'Bass and melody together', learn: ['dm', 'd', 'g', 'e'], review: ['am', 'em', 'c'],
-    focus: 'Use each shape to practice two voices. Sound the lowest and highest strings marked to play. Keep one ringing while you stop the other, then try the same control in the study.',
-    study: 'literacy/voices', song: 'fir'
-  },
-  {
-    title: 'Triads and inversions', learn: ['f3', 'bdim', 'ce', 'cg', 'ce3', 'cg3', 'e7', 'a7', 'd7'],
-    review: ['c', 'dm', 'em', 'g', 'am', 'd', 'a', 'e'],
-    focus: 'Find the seven triads in C major. Compare the bass of each C shape, then bring out its top note. A slash names the bass note. Try the dominant sevenths as separate examples of tension.',
-    study: 'theory/inversions', song: 'mertz-roman'
-  },
-  {
-    title: 'Partial barrés and shifts', learn: ['f4', 'bm4', 'dm5', 'e4', 'b7'], review: ['f3', 'dm', 'e', 'e7'],
-    focus: 'Start with two strings under the index. Compare the four-string minor grips in different positions. Release pressure before shifting and keep the first attack after the move soft.',
-    study: 'fretboard/shifts', song: 'sagreras-86'
-  },
-  {
-    title: 'Full barrés and upper positions', learn: ['f', 'bm', 'fs7', 'fsm', 'csm', 'am5', 'em7pos', 'e7pos'],
-    review: ['bm4', 'b7', 'e', 'em', 'a', 'am', 'e4'],
-    focus: 'Use short, relaxed attempts. Check the bass and melody first, then add only the inner notes you need. Compare the open and upper E shapes. Stop if anything hurts.',
-    study: 'fretboard/register', song: 'sor-35'
-  },
-  {
-    title: 'Seventh chords and moving voices', learn: ['g7', 'cmaj7', 'gmaj7', 'am7', 'dm7', 'gm', 'em7'],
-    review: ['d7', 'e7', 'a7', 'b7', 'fs7', 'dm', 'am', 'em', 'c', 'g'],
-    focus: 'Compare the seventh in G7 and Gmaj7. Play each grip as a block before separating its voices. These charts use standard tuning. Recheck string 6 if your edition uses drop D.',
-    study: 'theory/sevenths', song: 'merry-go-round'
-  },
-  {
-    title: 'Color under a vocal melody', learn: ['ds2', 'ds4', 'as2', 'cadd9', 'gB', 'dFs'],
-    review: ['d', 'a', 'g', 'c', 'ce', 'cg', 'am7', 'cmaj7', 'em7', 'dm7'],
-    focus: 'Explore these colors as separate shapes. A suspended chord replaces the third. An added ninth keeps it. Choose voicings that leave the melody free. Follow the shapes, tuning and capo in your chosen solo version.',
-    study: 'theory/arrangement', song: 'nothing-else-matters'
-  }
-];
+ ['Roots before chords','fretboard/open','','','Pick open E, open A and fret 2 on A. Preview the chords for next month.'],
+ ['First blues in E','rhythm/pulse','e7 a7 b7','','One downstroke per bar. Move to the next root without losing the beat.'],
+ ['Hear the third','ear/quality','am am7 em em7 e a','e7 a7 b7','Compare A7 with Am7. Sing the note on string 2.'],
+ ['Transpose to A','theory/keys','d d7 dm c g','e7 a7','Practice I, IV and V using A7, D7 and E7.'],
+ ['Jazz ii–V–I','theory/sevenths','dm7 g7 cmaj7 dShell gShell cShell','am7','Compare full chords with three-note shells.'],
+ ['Minor turns','theory/inversions','half cm7 gm bm fs7 bdim','g7','Move from Dm7♭5 through G7 to Cm7.'],
+ ['Ballad colors','fretboard/shapes','gmaj7 ce cg ce3 cg3 f3 f4 f bm4 dm5 e4','dm7 cmaj7','Listen to the highest note as the bass moves.'],
+ ['Electric positions','fretboard/shifts','am5 em7pos e7pos fsm csm nine','a7 d7 e7','Lighten the grip after each short stroke. Compare E7 with E9.'],
+ ['Band voicings','theory/arrangement','ds2 ds4 as2 cadd9 gB','half cm7 nine dShell gShell cShell','Use suspensions and inversions sparingly. Leave the low register for the bassist.']
+].map(([title,study,learn,review,focus],i)=>({title,study,focus,learn:learn.split(' ').filter(Boolean),review:review.split(' ').filter(Boolean),preview:i?[]:['e7','a7','b7']}));
 
 const names = ['C','C♯','D','D♯','E','F','F♯','G','G♯','A','B♭','B'];
 const tuning = [4, 9, 2, 7, 11, 4];
