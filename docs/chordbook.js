@@ -52,16 +52,16 @@ export const shapes = {
   dShell: shape('Dm7','D minor seventh shell','x535xx','-213--','Play strings 5, 4 and 3. Lower C one fret to reach B over G7.')
 };
 export const chordLevels = [
- ['Roots before chords','fretboard/open','','','Pick open E, open A and fret 2 on A. Preview the chords for next month.'],
- ['First blues in E','rhythm/pulse','e7 a7 b7','','One downstroke per bar. Move to the next root without losing the beat.'],
- ['Hear the third','ear/quality','am am7 em em7 e a','e7 a7 b7','Compare A7 with Am7. Sing the note on string 2.'],
- ['Transpose to A','theory/keys','d d7 dm c g','e7 a7','Practice I, IV and V using A7, D7 and E7.'],
- ['Jazz ii–V–I','theory/sevenths','dm7 g7 cmaj7 dShell gShell cShell','am7','Compare full chords with three-note shells.'],
- ['Minor turns','theory/inversions','half cm7 gm bm fs7 bdim','g7','Move from Dm7♭5 through G7 to Cm7.'],
- ['Ballad colors','fretboard/shapes','gmaj7 ce cg ce3 cg3 f3 f4 f bm4 dm5 e4','dm7 cmaj7','Listen to the highest note as the bass moves.'],
+ ['Open strings','fretboard/open','','','Pick one string at a time. Preview your first two chords.'],
+ ['Open chords','rhythm/pulse','em am c g d e a dm','','Test one string at a time. Begin with Em and Am.'],
+ ['Movable shapes','fretboard/shapes','f3 f4 f bm4 bm gm','c g d am em','Start with the three-string F and add one string at a time.'],
+ ['Triads and inversions','theory/inversions','ce cg ce3 cg3 dm5 e4 bdim','c dm g','Name the lowest pitch. Compare inversions with the same root.'],
+ ['Seventh chords','theory/sevenths','am7 em7 dm7 g7 cmaj7 gmaj7','f bm','Compare a triad with its seventh chord.'],
+ ['Dominant chords','theory/keys','e7 a7 b7 d7 fs7','am7 em7','Play a blues in E, then move it to A.'],
+ ['Jazz shells and minor turns','theory/inversions','dShell gShell cShell half cm7','dm7 g7 cmaj7','Play ii–V–I with shells. Then compare Dm7♭5, G7 and Cm7.'],
  ['Electric positions','fretboard/shifts','am5 em7pos e7pos fsm csm nine','a7 d7 e7','Lighten the grip after each short stroke. Compare E7 with E9.'],
  ['Band voicings','theory/arrangement','ds2 ds4 as2 cadd9 gB','half cm7 nine dShell gShell cShell','Use suspensions and inversions sparingly. Leave the low register for the bassist.']
-].map(([title,study,learn,review,focus],i)=>({title,study,focus,learn:learn.split(' ').filter(Boolean),review:review.split(' ').filter(Boolean),preview:i?[]:['e7','a7','b7']}));
+].map(([title,study,learn,review,focus],i)=>({title,study,focus,learn:learn.split(' ').filter(Boolean),review:review.split(' ').filter(Boolean),preview:i?[]:['em','am']}));
 
 const names = ['C','C♯','D','D♯','E','F','F♯','G','G♯','A','B♭','B'];
 const tuning = [4, 9, 2, 7, 11, 4];

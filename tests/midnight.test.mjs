@@ -11,7 +11,7 @@ test('Course links and progress keys resolve',()=>{
  for(const skill of Object.values(levelSkills).flat()) assert.ok(topics.has('study/'+skill.lesson));
  for(const [i,l] of exercises.entries()){
    assert.equal(songSets[i].level,l.id);
-   assert.ok(lessonKey(l).startsWith('midnight-'));
+   assert.ok(lessonKey(l).startsWith('foundation-'));
    for(const m of modules[i+1]) if(m.song) assert.ok(songSets[i].songs.some(s=>s.id===m.song));
  }
  for(const level of chordLevels){
@@ -43,11 +43,24 @@ test('Render every level, study and assignment with isolated progress',async t=>
    assert.doesNotMatch(html.replace(/data:image[^"]+/g,""),/undefined|\bNaN\b|fingerstyle|Werner|classical guitar/i,path);
    return html;
  };
- for(const path of ['today','roadmap','roadmap/0','songs','study','guide','journal','settings','reviews','chordbook/all',
+ for(const path of ['today','roadmap','roadmap/0','songs','study','guide','guide/readiness','journal','settings','reviews','chordbook/all',
    ...['practice','ear','reading','fretboard','record'].map(p=>'tools/'+p),
    ...firstSessionSteps.map(s=>'start/'+s.id),...studyLessons.map(s=>s.path),
    ...chordLevels.map((_,i)=>'chordbook/'+i),...exercises.map(e=>'roadmap/'+e.id),
    ...songSets.flatMap(set=>set.songs.map(s=>'songs/'+set.level+'/'+s.id))])go(path);
+ for(const e of exercises.slice(0,4)) assert.doesNotMatch(go('roadmap/'+e.id),/12-bar blues|jazz solo/i);
+ assert.match(go('roadmap/blues'),/12-bar blues in E/);
+ assert.match(go('guide/readiness'),/0\/11 skills · 0\/10 complete tunes/);
+ const tunes=songSets.slice(0,4).flatMap(set=>set.songs);
+ assert.equal(tunes.length,10);
+ const markSong=(id,value)=>events.change({target:{dataset:{songStatus:id},value}});
+ await markSong(tunes[0].id,'learned');
+ assert.match(go('guide/readiness'),/0\/10 complete tunes/);
+ for(const song of tunes) await markSong(song.id,'full-song');
+ for(let i=0;i<11;i++)await events.change({target:{dataset:{ready:String(i)},checked:true}});
+ assert.match(go('guide/readiness'),/11\/11 skills · 10\/10 complete tunes/);
+ assert.match(go('guide'),/Ready for blues rhythm and lead/);
+ assert.match(go('roadmap'),/0 of 9 passed/);
  go('roadmap/0');
  for(const lessonCheck of ['0',...exercises.map(e=>e.id)]){
    await events.change({target:{dataset:{lessonCheck},checked:true}});

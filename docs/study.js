@@ -2,7 +2,7 @@ export const stages=[
 {title:'Orient yourself',weeks:'Levels 0–1',milestone:'Play one note in time and sing it back.'},
 {title:'Build a phrase',weeks:'Level 2',milestone:'Hear intervals and count through rests.'},
 {title:'Follow the changes',weeks:'Level 3',milestone:'Land on the third when the chord changes.'},
-{title:'Support a soloist',weeks:'Level 4',milestone:'Use quiet chords under the melody.'},
+{title:'Connect chord tones',weeks:'Level 4',milestone:'Find the closest chord tone at each change.'},
 {title:'Connect the form',weeks:'Levels 5–6',milestone:'Recognize harmony and cue the next section.'},
 {title:'Rehearse with others',weeks:'Levels 7–8',milestone:'Lead a tune from a chart and follow the band.'}];
 export const studyRoutine=[{title:'Understand the idea',minutes:3,icon:'guide'},{title:'Work the drill',minutes:7,icon:'hand'},{title:'Apply and check',minutes:5,icon:'journal'}];
@@ -29,14 +29,14 @@ make('scale','Scale geography','A major scale uses whole steps (two frets) and h
 make('shapes','Triad shapes','A triad can be voiced in several string sets.','Find C major on strings 1–3.','Find another inversion on strings 2–4.','Play two isolated C inversions.','What is an inversion?','A chord with another chord tone in the bass.'),
 make('shifts','Position shifts','The left hand moves as a unit with minimal pressure.','Move between two positions on a single string.','Find the same note on a neighboring string.','Shift quietly with a relaxed thumb.','Why release pressure during a shift?','To avoid friction and tension.'),
 make('register','Choose the register','A higher melody can leave room for bass and inner notes.','Find one note in three locations.','Compare their tone and remaining available strings.','Explain which position best fits a melody.','Does the same pitch always sound identical across strings?','No; string and position affect timbre.')]],
-['literacy','Music literacy','literacy','Read guitar tablature, treble clef and polyphonic notation.','reading',[
+['literacy','Music literacy','literacy','Read guitar tablature, treble clef and rhythm notation.','reading',[
 make('clef','Treble clef for guitar','Guitar uses treble clef and sounds an octave below the written note. Lines E G B D F; spaces F A C E.','Use note quiz and name the letter.','Locate the sounding pitch on the guitar.','Name eight of ten written notes.','Written E4 sounds as what on guitar?','E3.'),
 make('durations','Durations and rests','Quarter = one beat, half = two, eighth = half in 4/4.','Count one bar in Reading lab.','Clap and then play its rhythm.','Count the complete bar without drift.','What is a rest?','A specified duration of silence.'),
-make('tab','Tablature and fingering','Tab has six lines, highest string at top; numbers specify frets.','Find a string and fret number on a blues exercise.','Compare one notated pitch with its tab location.','Explain a tab position and corresponding note.','What does 0 mean in tab?','Open string.'),
+make('tab','Tablature and fingering','Tab has six lines, highest string at top; numbers specify frets.','Find a string and fret number on a simple melody.','Compare one notated pitch with its tab location.','Explain a tab position and corresponding note.','What does 0 mean in tab?','Open string.'),
 make('voices','Ties across the beat','A tie extends the same pitch across beats.','Pick a note on the last eighth of a bar.','Hold it over beat one without picking again.','Keep the pulse during the tie.','Does a tied note attack again?','No.'),
 make('signatures','Keys, accidentals and meter','Key signatures specify recurring sharps or flats; meter specifies beat grouping.','Identify the signature of a legal score.','Find its tonic and count the bar.','Read a short passage with correct accidentals.','How many eighths in 6/8?','Six.'),
 make('form','Reading form and expression','Repeats, dynamics, slurs and tempo markings guide performance.','Mark repeats and section boundaries.','Identify a phrase direction and fingering.','Read a short complete piece from its score.','What does a crescendo request?','Gradually increase loudness.')]],
-['rhythm','Rhythm and timing','tools','Keep time through rests, offbeat chords and swing.','practice',[
+['rhythm','Rhythm and timing','tools','Keep time through rests, offbeat accents and subdivisions.','practice',[
 make('pulse','Pulse and meter','Four quarter beats fill 4/4.','Count four steady bars at 60 BPM.','Play one note per click.','Maintain pulse for 30 seconds.','What is a bar?','A grouping of beats.'),
 make('eighths','Eighths and subdivisions','Two even eighth notes divide one quarter beat.','Count 1 & 2 & with subdivisions.','Alternate fingers on an open string.','Even eighths for four bars.','When is & of 2?','Halfway between beats 2 and 3.'),
 make('independence','Offbeat accents','An offbeat falls between clicks.','Count 1 and 2 and 3 and 4 and.','Pick just the ands while tapping the pulse.','Four bars without moving the beat.','Where does an eighth-note offbeat fall?','Between quarter-note clicks.'),
