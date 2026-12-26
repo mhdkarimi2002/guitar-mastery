@@ -31,7 +31,7 @@ test('Render every level, study and assignment with isolated progress',async t=>
  const bindings={
    location:{hash:'#today'},window:{addEventListener(k,f){events[k]=f},scrollTo(){}},
    document:{documentElement:find('html'),getElementById:find,querySelector:s=>s==='#timerValue'?null:find(s),querySelectorAll:()=>[],addEventListener(k,f){events[k]=f}},
-   localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},setInterval:()=>0
+   localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},setInterval:()=>0,setTimeout:()=>0
  };
  for(const [key,val] of Object.entries(bindings)){
    const old=globalThis[key];globalThis[key]=val;
@@ -89,11 +89,30 @@ test('Render every level, study and assignment with isolated progress',async t=>
  assert.match(go('guide/readiness'),/11\/11 skills · 10\/10 complete tunes/);
  assert.match(go('guide'),/Ready for blues rhythm and lead/);
  assert.match(go('roadmap'),/0 of 9 passed/);
+ assert.equal((go('roadmap').match(/data-lesson-check=/g)||[]).length,9);
+ assert.match(go('start'),/Finish Level 0/);
+ const toggle=async (lessonCheck,checked)=>events.change({target:{dataset:{lessonCheck},checked}});
+ await toggle('0',true);
+ assert.match(find('#main').innerHTML,/Level 0 complete!/);
+ assert.match(find('#toast').textContent,/Level 0 complete!/);
+ assert.match(go('roadmap'),/data-lesson-check="0"[^>]* checked/);
+ await toggle('0',false);
+ assert.match(find('#main').innerHTML,/0 of 9 passed/);
+ assert.match(go('start'),/Finish Level 0/);
+ await toggle('stage',true);
+ assert.doesNotMatch(go('roadmap/stage'),/All 9 levels complete/);
+ await toggle('stage',false);
  go('roadmap/0');
  for(const lessonCheck of ['0',...exercises.map(e=>e.id)]){
    await events.change({target:{dataset:{lessonCheck},checked:true}});
    go('today');
  }
  assert.match(go('roadmap'),/9 of 9 passed/);
+ assert.match(find('#toast').textContent,/finished all 9/);
+ assert.match(go('roadmap/stage'),/All 9 levels complete/);
+ assert.match(go('roadmap/integration'),/Level 4 complete!/);
+ await toggle('pulse',false);
+ assert.match(go('roadmap'),/8 of 9 passed/);
+ assert.match(go('roadmap/stage'),/Continue to Level 1/);
  assert.match(go('reviews/all'),/Where does the IV chord/);
 });

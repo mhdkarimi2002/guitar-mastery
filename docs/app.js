@@ -283,7 +283,7 @@ function renderToday() {
 function renderFirstSession() {
   return roadmapLessonNav() + pageHead('Level 0 · First session','10–15 minutes') +
     `<section class="card"><div class="resource-list">${starterList()}</div>
-    <div class="card-foot row">${firstSessionComplete() ? link('Continue to Level 1','roadmap/pulse','primary') : button('Finish first session','finish-first-session','','primary','check')}</div></section>`;
+    </section>${finishCard(0)}`;
 }
 
 // Abstract record sleeves, drawn locally so every assignment works offline once loaded.
@@ -321,6 +321,40 @@ const moduleLink = (i,m) => `<a href="${esc(skillLinks[m.id])}" target="_blank" 
   <b>${unitNumber(i,m)}</b><span>${esc(m.title)} ↗</span>
   <small>${moduleDone(m)?'Completed':'Open'}</small></a>`;
 
+function completionToggle(i, compact = false) {
+  const passed = levelPassed(i);
+  const title = passed ? (compact ? 'Completed' : `Level ${i} complete!`) : (compact ? 'Mark complete' : `Finish Level ${i}`);
+  const sparks = ['♪','✦','♫','✦','♪','✦'].map((mark,j) =>
+    `<i style="--angle:${j*60+15}deg">${mark}</i>`).join('');
+  return `<label class="finish-toggle ${compact ? 'compact' : ''}">
+    <input type="checkbox" data-lesson-check="${courseLevels[i]?.id || '0'}"
+      aria-label="Complete Level ${i} · ${esc(levelTitle(i))}" ${passed?'checked':''}>
+    <span class="finish-mark" aria-hidden="true">${icon('check')}${passed?sparks:''}</span>
+    <span>${title}${compact?'':`<small>${passed?'Uncheck to reopen':'Mark this level complete'}</small>`}</span>
+  </label>`;
+}
+
+function finishCard(i) {
+  const passed = levelPassed(i);
+  const count = courseLevels.filter((_,n)=>levelPassed(n)).length;
+  const full = count === courseLevels.length;
+  const grade = grades[gradeFor(i)];
+  const gradeDone = grade.levels.every(levelPassed);
+  const next = courseLevels.findIndex((_,n)=>n>i && !levelPassed(n));
+  const pending = next<0 ? courseLevels.findIndex((_,n)=>!levelPassed(n)) : next;
+  const milestone = full ? 'All 9 levels complete' : gradeDone ? 'Grade '+(gradeFor(i)+1)+' complete' : count+' of 9 levels complete';
+  const action = full ? link('View your roadmap','roadmap','primary') :
+    i===4 ? link('Check readiness','guide/readiness','primary') :
+    pending>=0 && pending!==i ? link('Continue to Level '+pending,levelPath(pending),'primary','arrow') :
+    link('Roadmap','roadmap');
+  return `<section class="level-finish ${passed?'is-complete':''}" id="level-check">
+    ${completionToggle(i)}
+    <p>${passed ? esc(levelTitle(i))+' · '+milestone : esc(courseLevels[i]?.checkpoint || firstSessionSteps.at(-1).check)}</p>
+    <div class="finish-progress" aria-hidden="true">${courseLevels.map((_,n)=>`<span class="${levelPassed(n)?'filled':''}"></span>`).join('')}</div>
+    <div class="row spread"><strong>${count}/9 levels</strong>${action}</div>
+  </section>`;
+}
+
 function renderRoadmap() {
   if (guidedStart) return renderFirstSession();
   if (inLevelZero || selectedLesson) return renderLesson(selectedLesson);
@@ -342,8 +376,8 @@ function renderRoadmap() {
       const resume = modules[i].some(moduleDone);
       const status = levelPassed(i) ? 'Review level' : !next ? 'Check readiness' : resume ? 'Continue' : 'Start level';
       const target = levelPassed(i) ? levelPath(i) : next ? unitPath(i,next) : levelPath(i) + '/check';
-      return `<article class="roadmap-level-card" data-grade="${gradeFor(i)+1}" ${i===active?'data-current':''}>
-        <div class="outline-label"><span>Grade ${gradeFor(i)+1}</span><b>Level ${i}</b>${i===active?'<em>Up next</em>':levelPassed(i)?'<em>Passed</em>':''}</div>
+      return `<article class="roadmap-level-card" data-grade="${gradeFor(i)+1}" ${i===active?'data-current':''} ${levelPassed(i)?'data-passed':''}>
+        <div class="outline-label"><span>Grade ${gradeFor(i)+1}</span><b>Level ${i}</b>${i===active?'<em>Up next</em>':''} ${completionToggle(i,true)}</div>
         <div class="outline-box">
           <div class="outline-row">
             <a class="outline-art" href="#${levelPath(i)}" aria-label="Open Level ${i}">${roadmapImage(i,i<2)}</a>
@@ -364,7 +398,7 @@ function roadmapLessonNav(lesson) {
   return `<div class="roadmap-lesson-nav">
     <a class="back-link" href="#roadmap">← Roadmap</a>
     <nav class="roadmap-level-tabs" aria-label="Roadmap levels">
-      ${[null,...exercises].map((item,i)=>`<a href="#roadmap/${item?.id || 0}" aria-label="Level ${i} · ${esc(item?.title || 'Your first session')}" ${(i ? lesson===item : inLevelZero) ? 'aria-current="page"' : ''}>${i}</a>`).join('')}
+      ${[null,...exercises].map((item,i)=>`<a href="#roadmap/${item?.id || 0}" ${levelPassed(i)?'data-passed':''} aria-label="Level ${i} · ${esc(levelTitle(i))}${levelPassed(i)?' · Completed':''}" ${(i ? lesson===item : inLevelZero) ? 'aria-current="page"' : ''}>${i}</a>`).join('')}
     </nav>
   </div>`;
 }
@@ -381,7 +415,7 @@ function renderLesson(lesson) {
   const index = courseLevels.indexOf(lesson);
   const set = lesson ? songSetsByLevel.get(lesson.id) : songSets[0];
 
-  const passed = levelPassed(index);
+
   const units = modules[index];
 
   const grade = gradeFor(index);
@@ -397,11 +431,7 @@ function renderLesson(lesson) {
         <div class="skill-heading"><h2>What to learn</h2>
           <a href="#chordbook/${index}">${icon('chordbook')} Chordbook</a></div>
         ${units.map(m=>renderUnit(index,m)).join('')}
-        <div class="level-finish" id="level-check"><h3>Level ${index} check</h3>
-          <p>${esc(lesson?.checkpoint || firstSessionSteps.at(-1).check)}</p>
-          <div class="unit-actions"><label><input type="checkbox" data-lesson-check="${lesson?.id || '0'}" ${passed?'checked':''}>Level complete</label>
-          ${index===4?link('Check readiness','guide/readiness'):index<exercises.length?`<a href="#${levelPath(index+1)}">Next level →</a>`:'<a href="#roadmap">Course overview →</a>'}</div>
-        </div>
+        ${finishCard(index)}
       </section>
       <aside class="card level-songs">
         <h2>${index===8 ? 'Your final performances' : index ? 'Songs for this level' : 'First songs to explore'}</h2>
@@ -1206,10 +1236,6 @@ function markReview(lesson, result) {
 }
 
 const actions = {
-  'finish-first-session': () => {
-    if (!firstSessionComplete()) save('checks', FIRST_SESSION_KEY, true);
-    go('roadmap/pulse');
-  },
   log: () => logDialog(),
   'log-edit': ({ id }) => {
     const entry = sessions().find(item => item.id === id);
@@ -1423,18 +1449,24 @@ document.addEventListener('change', async ({ target }) => {
       count.textContent = selectedSongSet.songs.filter(songSectionLearned).length + '/' + selectedSongSet.songs.length + ' sections learned';
     }
   }
-  if (id === '0') {
-    save('checks', FIRST_SESSION_KEY, target.checked);
-    return;
-  }
   if (id || studyKey) {
     const lesson = studyKey ? lessonByKey.get(studyKey) : exercises.find(item => item.id === id);
-    if (!lesson) return;
-    const key = recordKey(lesson);
-    save('checks', key, target.checked);
-    if (target.checked && !value('reviews', key, null)) save('reviews', key, scheduleReview(null, true));
+    if (!lesson && id !== '0') return;
+    const key = id === '0' ? FIRST_SESSION_KEY : recordKey(lesson);
+    const checked = target.checked;
+    save('checks', key, checked);
+    if (lesson && checked && !value('reviews', key, null)) save('reviews', key, scheduleReview(null, true));
     render();
-    $(studyKey ? `[data-study-check="${studyKey}"]` : `[data-lesson-check="${id}"]`)?.focus({ preventScroll: true });
+    const input = $(studyKey ? `[data-study-check="${studyKey}"]` : `[data-lesson-check="${id}"]`);
+    input?.focus({ preventScroll: true });
+    if (!studyKey && !loadError) {
+      const i = id === '0' ? 0 : courseLevels.indexOf(lesson);
+      const count = courseLevels.filter((_,n)=>levelPassed(n)).length;
+      if (checked) input?.closest?.('.finish-toggle')?.classList.add('celebrate');
+      toast(checked ? (count===courseLevels.length ? 'You finished all 9 levels!' :
+        `Level ${i} complete! ${levelTitle(i)} · ${count}/9`) : `Level ${i} reopened`);
+    }
+    return;
   }
   if (target.id === 'fretRoot') {
     fretRoot = Number(target.value);

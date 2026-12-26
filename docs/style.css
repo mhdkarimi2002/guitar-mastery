@@ -654,3 +654,48 @@ dialog > * + * { margin-top: 12px; }
 .resource-link:hover>span,.resource-link:focus-visible>span {text-decoration:underline}
 .resource-row input[type=checkbox] {width:20px;height:20px;justify-self:center;cursor:pointer;accent-color:var(--accent);outline-offset:4px}
 .resource-list>.resource-link+.resource-link {border-top:1px solid var(--line)}
+
+/* Each level keeps its checkmark. Only a new completion plays the flourish. */
+.level-finish {margin-top:20px;padding:18px;border-radius:16px}
+.level-finish.is-complete {border-color:var(--green);background:color-mix(in srgb,var(--green) 9%,var(--surface))}
+.finish-toggle {display:flex;position:relative;align-items:center;gap:14px;min-height:48px;cursor:pointer;font-size:1.18rem;line-height:1.25;font-weight:750;color:var(--ink);border-radius:10px}
+.finish-toggle input[type=checkbox] {position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer;z-index:1}
+.finish-toggle small {display:block;margin-top:3px;font-size:.81rem;font-weight:500;color:var(--muted)}
+.finish-mark {position:relative;display:grid;place-items:center;flex:none;width:42px;height:42px;border:2px solid var(--accent);background:var(--surface);border-radius:13px;color:white}
+.finish-mark svg {opacity:0;width:72%;height:72%;stroke-width:3}
+.finish-toggle:hover .finish-mark {box-shadow:0 0 0 4px var(--accent-soft)}
+.finish-toggle input:focus-visible+.finish-mark {outline:3px solid var(--accent);outline-offset:4px}
+.finish-toggle input:checked+.finish-mark {background:#256448;border-color:#256448;border-radius:50%;box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--green)}
+.finish-toggle input:checked+.finish-mark svg {opacity:1}
+.finish-toggle input:checked~span:last-child {color:var(--green)}
+.finish-progress {display:flex;gap:4px;margin:12px 0 16px}
+.finish-progress span {flex:1;height:6px;border-radius:5px;background:var(--line)}
+.finish-progress .filled {background:var(--green)}
+.level-finish .row strong {font-size:.84rem;color:var(--muted)}
+.outline-label {flex-wrap:wrap}
+.outline-label .finish-toggle.compact {margin-left:auto;gap:8px;min-height:44px;font-size:.8rem;text-transform:none;letter-spacing:0;padding:0 6px}
+.outline-label .finish-toggle span {padding:0;background:transparent}
+.outline-label .finish-toggle .finish-mark {width:20px;height:20px;border:1.5px solid var(--muted);border-radius:6px}
+.outline-label .finish-toggle input:checked+.finish-mark {border-radius:50%;background:#256448;border-color:#256448;box-shadow:none}
+.roadmap-level-card[data-passed] .outline-label b {background:#256448}
+.roadmap-level-tabs a[data-passed] {color:var(--green);border-color:var(--green);position:relative}
+.roadmap-level-tabs a[data-passed]::after {content:"✓";position:absolute;top:-6px;right:-3px;background:#256448;color:white;font-size:10px;line-height:14px;width:14px;border-radius:50%;text-align:center}
+.finish-mark i {display:none}
+@media (prefers-reduced-motion:no-preference) {
+ .celebrate .finish-mark svg {animation:tick-in .45s ease-out}
+ .celebrate .finish-mark i {display:block;position:absolute;pointer-events:none;color:var(--accent);font:700 18px Georgia,serif;opacity:0;animation:note-burst .85s ease-out}
+ .celebrate .finish-mark i:nth-child(even) {color:var(--green)}
+ @keyframes tick-in {0%{transform:scale(.3)}55%{transform:scale(1.35)}100%{transform:scale(1)}}
+ @keyframes note-burst {
+   0% {transform:rotate(var(--angle)) translateY(-10px);opacity:0}
+   22% {opacity:1}
+   100% {transform:rotate(var(--angle)) translateY(-48px) rotate(calc(-1 * var(--angle)));opacity:0}
+ }
+}
+@media (max-width:500px){
+ .outline-label span,.outline-label b {padding:7px 6px}
+ .outline-label {font-size:.66rem}
+ .outline-label em {margin-left:2px}
+ .outline-label .finish-toggle.compact {font-size:.72rem;gap:5px}
+ .level-finish .btn {max-width:100%;white-space:normal}
+}
