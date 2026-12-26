@@ -53,15 +53,15 @@ export const shapes = {
 };
 export const chordLevels = [
  ['Open strings','fretboard/open','','','Pick one string at a time. Preview your first two chords.'],
- ['Open chords','rhythm/pulse','em am c g d e a dm','','Test one string at a time. Begin with Em and Am.'],
- ['Movable shapes','fretboard/shapes','f3 f4 f bm4 bm gm','c g d am em','Start with the three-string F and add one string at a time.'],
- ['Triads and inversions','theory/inversions','ce cg ce3 cg3 dm5 e4 bdim','c dm g','Name the lowest pitch. Compare inversions with the same root.'],
- ['Seventh chords','theory/sevenths','am7 em7 dm7 g7 cmaj7 gmaj7','f bm','Compare a triad with its seventh chord.'],
- ['Dominant chords','theory/keys','e7 a7 b7 d7 fs7','am7 em7','Play a blues in E, then move it to A.'],
- ['Jazz shells and minor turns','theory/inversions','dShell gShell cShell half cm7','dm7 g7 cmaj7','Play ii–V–I with shells. Then compare Dm7♭5, G7 and Cm7.'],
- ['Electric positions','fretboard/shifts','am5 em7pos e7pos fsm csm nine','a7 d7 e7','Lighten the grip after each short stroke. Compare E7 with E9.'],
- ['Band voicings','theory/arrangement','ds2 ds4 as2 cadd9 gB','half cm7 nine dShell gShell cShell','Use suspensions and inversions sparingly. Leave the low register for the bassist.']
-].map(([title,study,learn,review,focus],i)=>({title,study,focus,learn:learn.split(' ').filter(Boolean),review:review.split(' ').filter(Boolean),preview:i?[]:['em','am']}));
+ ['First chords','rhythm/pulse','d a e','','D, A and E major.'],
+ ['Major, minor and barre chords','ear/quality','em am dm c g f3 f','d a e','Open chords and two versions of F.'],
+ ['Picking across strings','rhythm/eighths','','d a em am','Familiar shapes for single-note picking.'],
+ ['Triads and keys','theory/triads','ce3 cg3 dm5 e4','c g d am em f','Major and minor triads.'],
+ ['Dominant sevenths','theory/sevenths','e7 a7 b7 d7','e a d','Blues in E and A.'],
+ ['Jazz chords and shells','theory/inversions','dm7 g7 cmaj7 dShell gShell cShell','a7 d7','Full chords and shells for a ii–V–I.'],
+ ['Electric tone','fretboard/register','','am e7 dm7 g7 cmaj7','Familiar chords for checking amplified tone.'],
+ ['Playing with a band','theory/keys','','e7 a7 b7 dShell gShell cShell','Blues accompaniment and jazz shells.']
+].map(([title,study,learn,review,focus],i)=>({title,study,focus,learn:learn.split(' ').filter(Boolean),review:review.split(' ').filter(Boolean),preview:i?[]:['d','a']}));
 
 const names = ['C','C♯','D','D♯','E','F','F♯','G','G♯','A','B♭','B'];
 const tuning = [4, 9, 2, 7, 11, 4];

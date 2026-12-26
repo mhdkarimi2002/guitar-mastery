@@ -7,18 +7,10 @@ export const patterns = {'All notes':[0,1,2,3,4,5,6,7,8,9,10,11],'Root & fifth':
 Object.assign(patterns, {'Major pentatonic':[0,2,4,7,9], 'Blues':[0,3,5,6,7,10], 'Minor seventh':[0,3,7,10]});
 export const lessonKey = lesson => 'foundation-v2-'+lesson.id;
 export const grades = [
-  {title:'Year 1 · Foundations',levels:[0,1,2,3,4],goal:'Learn ten tunes, read and play by ear, and connect rhythm to harmony.'},
-  {title:'Year 2 · Blues & jazz',levels:[5,6],goal:'Follow the harmony, accompany a soloist and lead a 15-minute set.'},
+  {title:'Year 1 · Foundations',levels:[0,1,2,3,4],goal:'Play a complete song in time, keep unused strings quiet and learn a melody by ear.'},
+  {title:'Year 2 · Blues & jazz',levels:[5,6],goal:'Keep a blues shuffle going, then accompany and solo on a jazz standard.'},
   {title:'Electric & live',levels:[7,8],goal:'Control pitch and amplified tone. React to real musicians and prepare a working set.'}
 ];
-export const firstSessionSteps = [
- ['hold','Grip','Hold your pick','Start with a comfortable seat and a relaxed shoulder.',['Rest the guitar securely so the fretting hand can move freely.','Hold a rounded pick lightly between thumb and curled index. Expose just a small tip.','Move from the wrist across one string. Keep the pick clear of the soundboard.'],'Can you make four quiet attacks without squeezing?'],
- ['strings','Strings','Find open A','The thickest string is number 6. Open means no fret is pressed.',['Find the second thickest string, number 5.','Pick down through A, then back up. Stop it with the edge of your picking hand.'],'Can you pick A without hitting a neighbor?'],
- ['tune','Tune','Match the reference','Use a tuner for all six strings.',['Pick one string and compare its pitch with the reference.','Adjust in small steps. Stop if the string feels unusually tight. Check E A D G B E from thick to thin.'],'Does your tuner show A2 on string 5?'],
- ['count','Count','Feel four beats','One click is one beat. Four clicks make a bar here.',['Count 1, 2, 3, 4 out loud. Tap a foot on every click.','Keep tapping while counting silently for a bar.'],'Can you return on beat one?'],
- ['play','Play','Play and leave space','Stay with the click even when the guitar is silent.',['Pick A on 1 and 3. Mute it on 2 and 4.','Repeat for four bars, then try alternating down and up on every click.','On the thinnest string try frets 0, 3 and 5. Sing a question and play your own answer.'],'Keep 16 bars in time, including a bar of silence. Match the volume of down and up strokes.']
-].map(([id,label,title,intro,tasks,check])=>({id,label,title,intro,tasks,check}));
-
 // Listening references grouped by level.
 const repertoire = [
  ['Hot Cross Buns','Traditional','Three pitches','Complete melody','Hum each phrase. Find its pitches on one string and count the longer notes.','Play through with no extra pauses.'],
@@ -59,69 +51,89 @@ export const songSets = ids.map((level,i)=>({level,songs:repertoire.slice(offset
 export const alternateScores = {};
 export const firstPass = [];
 
-// Period, outcome, performance test, recall, then hands / blues / jazz.
+// Stable skill IDs keep progress independent of display order.
 const plan = [
- ['Week 1','Your first session',firstSessionSteps[4].check,'How do you stop the string?','Rest the edge of the picking hand lightly on it.',[
- ['Know the guitar','fretboard/open','Locate the bridge, saddle, frets, nut and tuning keys. Trace the thickest string to its key.','Tune in small steps, check again after playing and wipe down the strings. Use replacement strings intended for your nylon-string instrument.','Name the strings from thickest to thinnest.'],
- ['Relaxed pick grip','rhythm/pulse','Balance the guitar without squeezing the neck. Rest a small rounded pick between thumb and curled index.','Pick open A slowly. Stop, relax your shoulders and repeat with less force.','Play eight even notes without tension.'],
- ['Sound and silence','literacy/durations','Count to four at 60 BPM. Play on beats 1 and 3.','Touch the string lightly on 2 and 4. Count through a silent bar and rejoin.','Return on beat one three times.']]],
- ['Weeks 2–13','Clean notes and steady time','Play three complete short tunes, change open chords in time and read a simple rhythm with rests.','What do the lines and numbers on a tab mean?','Lines are strings, with the thinnest at the top. Numbers are frets, and zero means open.',[
- ['Fretting without buzz','fretboard/open','Number your fretting fingers 1 to 4 from index to little finger. Place the fingertip just behind a fret wire.','Play frets 1 to 4 in turn on string 1. Reduce pressure until it buzzes, then add only enough to clear it.','Each finger makes one clear note without a tight grip.'],
- ['Cross strings quietly','rhythm/pulse','Pick open strings 3 and 2 in turn with small downstrokes.','Stop the previous string with either hand. Add string 1 and reverse direction.','Record four bars with no neighboring strings ringing.'],
- ['Read tab and rhythm','literacy/tab','Read a fret number on a six-line tab, then find the same note in Reading lab. A quarter note lasts one beat in 4/4, a half note two.','Clap a rhythm before picking it. Count the rests aloud and stop the sound for their whole duration.','Read four unfamiliar bars without losing a beat.'],
- ['Open chords and strumming','ear/quality','Look up Em and Am in Chordbook. Sound each string in turn. Start Em on string 6 and Am on 5.','Change every four beats, brushing once on beat one. Build to four downstrokes. Add C, G and D one at a time.','Complete eight changes without pausing the strumming hand.'],
- ['Finish a simple tune','ear/direction','Hum one phrase, find its first note and decide whether the next moves up or down.','Join two short phrases at a time. Mark repeats, count in and give the last note its full length.','Record the complete melody, even if you have to slow down.']]],
- ['Months 4–6','Control both hands','Reach six tunes. Alternate pick across strings, shift cleanly and play a movable chord with relaxed hands.','What should happen just before a shift?','Release excess pressure and look at the landing fret before moving.',[
- ['Alternate picking','rhythm/eighths','Count 1 and 2 and 3 and 4 and. Pick down on numbers and up on each and.','Play one fretted note per stroke. Slow down until the pick and fingertip arrive together. Skip from string 4 to 2 and back.','Three clean passes with even accents before adding 3 BPM.'],
- ['Position shifts','fretboard/shifts','Move your index from fret 3 to 5 without squeezing. Watch the destination.','Move a two-finger shape together, then find the same target pitch on another string.','Make five quiet shifts each way.'],
- ['Slurs, slides and vibrato','ear/intervals','Pick fret 3, hammer onto 5, then pull off to the waiting finger at 3. Compare with separately picked notes.','Slide between the frets. On one sustained note gently rock along the string for a narrow vibrato. Contrast soft and strong attacks.','A listener can tell a slide from a hammer-on with eyes closed.'],
- ['Partial and full barrés','fretboard/shapes','Build F on three strings, then four. Bring your elbow into a comfortable position and use the side of your index.','Add the lower strings gradually. Release after every attempt. Use the smaller shape if a full grip causes strain.','Sound every intended string clearly and move the grip up two frets.'],
- ['Map the neck','fretboard/octaves','Name the natural notes on one string per day through fret 12. B–C and E–F are one fret apart.','Find the notes of C major on two strings. Ascend softly, descend louder and repeat with shorter notes.','Locate any named natural note on two strings without counting from the nut.']]],
- ['Months 7–9','Hear and build harmony','Reach eight tunes. Work out a melody by ear and explain its key and chords. Sight-read a short unfamiliar passage.','Why do C major and A natural minor sound different?','They share seven pitches but resolve to different home notes.',[
- ['Intervals and major scales','theory/notes','One fret is a semitone. Build a major scale by moving 2, 2, 1, 2, 2, 2, 1 frets.','Sing the root, third and fifth before checking. Repeat from G and name the changed note.','Build and sing a major scale from a new root.'],
- ['Relative minor and keys','literacy/signatures','Play the notes of C major from A to A for natural minor. Compare which note sounds settled.','Draw the circle of fifths from C. Move to G then D, adding F-sharp then C-sharp. Move toward F and add B-flat.','Name the relative minors and key signatures of C, G and F major.'],
- ['Triads and inversions','theory/triads','Stack alternate notes of a major scale. Compare C E G with C E-flat G.','Put the third, then fifth, in the bass. Find the C, C/E and C/G shapes in Chordbook.','Spell major and minor triads and identify the bass of each inversion.'],
- ['Diatonic and functional harmony','theory/keys','Build a triad on each C major scale degree. Label major, minor and diminished.','Compare the stable I, the departure to IV and the pull from V back to I. Identify these roles in a tune.','Explain the chord movements and find I, IV and V in another key.'],
- ['Transcription and reading','literacy/clef','Sing a short phrase from memory. Write its rhythm first and then pitches in tab or notation.','Check against the source. Next sight-read four new bars in Reading lab or a beginner score without stopping.','Identify the first mismatch by ear and correct it.'],
- ['Create an answer','ear/rhythm','Choose three notes of a triad. Sing a short question and leave a gap.','Answer with the same rhythm but a different ending. Try a second rhythm using the same pitches.','Keep the beat while creating two different replies.']]],
- ['Months 10–12','Connect the fretboard','Complete ten tunes. Transpose, improvise and perform without restarting. Use the foundation checklist before Level 5.','How can a solo follow a chord change?','Aim for a note in the new chord and connect it to the previous phrase by a small movement.',[
- ['CAGED and neighboring positions','fretboard/shapes','Find the roots of C in C, A, G, E and D shape families. Use fragments instead of forcing stretches.','Connect two overlapping shapes through a shared note. Map major and minor pentatonic notes around their roots in the fretboard tool.','Move between two positions while keeping the same key.'],
- ['Sevenths and arpeggios','theory/sevenths','Add a seventh to a triad. Compare major 7, minor 7 and dominant 7 by naming their thirds and sevenths.','Play one chord tone at a time, then target the nearest third of the next chord.','Hear and name the chord quality before checking the diagram.'],
- ['Voice leading and transposition','theory/inversions','Keep common notes and move other voices by the smallest practical distance.','Label the chords in a song by scale degree. Change its key and move the melody by the same interval.','Perform a verse in two keys with smooth transitions.'],
- ['Syncopation and compound time','rhythm/meter','Clap between clicks, then count three even subdivisions per beat for triplets.','Compare two groups of three in 6/8 with three groups of two in 3/4. Accentuate the group starts.','Keep the same pulse through a silent bar.'],
- ['Structure and improvisation','ear/form','Map the intro, sections, repeats and ending. Record a simple backing for one section.','Develop a short motif over it. Change one thing at a time, leave space and recover at the next section if lost.','Record a complete take. Identify one timing issue and improve it a week later.']]],
- ['Months 13–18','Blues rhythm and lead','Play three continuous 12-bar choruses in two keys, switching between backing and lead. Follow a minor blues ending.','Where does the IV chord enter in the practice chart?','Bar 5, with A7.',[
- ['12-bar blues','rhythm/pulse','Read the E chart below. Use just the roots E, A and B before adding dominant chords.','Isolate bars 9–12 into bar 1, then transpose to A using A7, D7 and E7.','Keep your place through two rounds.'],
- ['Shuffle and slow 12/8','rhythm/eighths','Play the first and third parts of each triplet. Compare with straight eighths.','Feel four groups of three in 12/8. Keep the pulse behind a singer and leave gaps for replies.','Maintain the feel through the turnaround.'],
- ['Pentatonics and target notes','ear/quality','Compare major and minor pentatonic over A7. Use E-flat as a passing note between D and E in A blues.','Move C-sharp to C as A7 changes to D7. Sing the destination first.','Make a chord change audible with a single-note line.'],
- ['B.B. King phrasing','ear/rhythm','Listen to one vocal response. Clap the entry and mark the silence.','Improvise a different reply with the same amount of space. Use slides on nylon.','The response ends before the next vocal.'],
- ['Minor blues','ear/bass','Follow a chart of The Thrill Is Gone. Label each root and chord quality.','Compare its last four bars with the E chart. Sing the roots before playing them.','Play the ending from memory.']]],
- ['Months 19–24','Jazz harmony and improvisation','Play a theme, solo for a chorus and return to the theme. Record a 15-minute set with a blues, swing tune and ballad.','What makes a shell chord?','Root, third and seventh. A bassist can cover the root.',[
- ['Swing and space','rhythm/gap','Tap 2 and 4 and hum the melody of a slow swing tune.','Imitate note lengths on a single pitch. Then learn the melody in one key.','Stay in time through a full rest.'],
- ['Shell chords and ii–V–I','theory/sevenths','Play Dm7, G7 and Cmaj7. Pick strings 4 and 3 at fret pairs 3/5, 3/4 and 2/4.','Record roots D, G and C underneath. Hear C fall to B, then F to E.','Move just one guide tone per change.'],
- ['Comping','theory/inversions','Play short quiet supporting chords behind a melody. Release pressure to stop the sound.','Try a ninth if it leaves room for the lead. Compare swing to the even feel of Blue Bossa.','Keep the melody clear throughout.'],
- ['Solo through changes','theory/keys','Identify a minor ii–V–i such as Dm7♭5, G7, Cm7. Sing the thirds.','Approach one third from a fret away. Mark jazz blues turnarounds in a C Jam Blues chart.','Return to the theme after trading four bars each.'],
- ['Ballad and ensemble','rhythm/rubato','Play the melody of Misty, then accompany it in a separate pass.','Count in a partner. Delay a phrase without shifting the next beat and cue an ending.','Reach the bridge and finish together.']]],
- ['Year 3 · Electric','Bends, vibrato and tone','Match eight of ten bend targets by ear. Play a 25-minute set, trade solos and finish together.','When should vibrato begin on a bent note?','First arrive at the target pitch and stabilize it.',[
- ['Month 1 · Amplified touch','fretboard/register','Replay your easiest tune on a clean amp. Reduce fretting pressure until attacks stay in tune.','Mute lower strings with the picking hand and unused upper strings with light fretting-hand contact.','Every rest sounds quiet at normal playing volume.'],
- ['Months 2–3 · Bend to pitch','ear/intervals','On electric, play a target, then bend from one fret below to match. Support the bending finger with its neighbors. Check with a tuner.','Add whole steps gradually. Mute before releasing, then try a pre-bend. Practice small wrist vibrato on a steady note before adding it to bends. Stop if anything hurts.','Reach pitch without overshooting or sounding the return.'],
- ['Months 4–12 · Two tones','ear/rhythm','Try a clean neck pickup for jazz and a lightly driven blues sound at matched volume.','Compare controlled sustain, clipped double stops and a muted rake into one accented pitch. Record both sounds.','Change tone between songs without a volume jump.']]],
- ['Year 4 onward','On the bandstand','Play two contrasting 45-minute sets. Record a blues, a ballad and a swing tune for a demo. Get feedback from working players.','What do you agree on before a tune?','Key, feel, tempo, form, solo order and ending.',[
- ['Rehearsal and stagecraft','literacy/form','Prepare charts with key, tempo, count-in and ending. Check your cables, tuning and stage volume.','Have a partner call tunes at random. Rehearse a shortened ending and one unexpected key change.','Follow a new cue without losing the groove.'],
- ['Build a blues set','rhythm/gap','Contrast slow blues with a shuffle. Plan where to stop behind the singer and where to take a solo.','Record a rehearsal with permission. Check whether each solo has space, contrast and one clear peak.','Keep time through stops and bring the band back together.'],
- ['Lead a jazz trio','theory/arrangement','Read a new lead sheet. State the melody, comp under the bassist and trade fours with the drummer.','Try one altered dominant or substitute over a cadence. Check it against the melody and agree on it with the band.','Play a ballad and swing tune at different tempos and cue both endings.']]]
+  ["Weeks 1–2", "Your first session", "Tune the guitar and pick one clear note on each click for four bars.", "", "", [
+    ["s0-0", "Know the parts of your guitar", "fretboard/open"],
+    ["posture", "Hold the guitar comfortably", "fretboard/open"],
+    ["s0-1", "Hold a pick", "fretboard/open"],
+    ["strings", "Name the open strings", "fretboard/open"],
+    ["tune", "Tune all six strings", "fretboard/open"],
+    ["s1-0", "Fret a clear note", "fretboard/open"],
+    ["pulse", "Keep time with a metronome", "rhythm/pulse"],
+  ]],
+  ["Weeks 3–13", "First chords and clean changes", "Change between D and A for eight bars without pausing or sounding unwanted strings.", "What does an X above a chord diagram mean?", "Leave that string silent.", [
+    ["boxes", "Read a chord diagram", "fretboard/open"],
+    ["open-d", "D major", "fretboard/open"],
+    ["open-a", "A major", "fretboard/open"],
+    ["changes", "Change between D and A", "rhythm/pulse"],
+    ["down", "Strum steady downstrokes", "rhythm/pulse"],
+    ["two", "Play a two-chord song", "rhythm/pulse"],
+    ["open-e", "E major", "rhythm/pulse"],
+    ["mute", "Mute unused strings", "rhythm/pulse"],
+  ]],
+  ["Months 4–6", "Rhythm and chord control", "Switch between major and minor chords, keep the upstrokes even and stop on cue.", "Where does the upstroke fall in even eighths?", "Halfway between beats.", [
+    ["open-em", "E minor", "ear/quality"],
+    ["open-am", "A minor", "ear/quality"],
+    ["open-dm", "D minor", "ear/quality"],
+    ["open-c", "C major", "ear/quality"],
+    ["open-g", "G major", "ear/quality"],
+    ["eighths", "Count eighth notes", "rhythm/eighths"],
+    ["up", "Add upstrokes", "rhythm/eighths"],
+    ["stop", "Stop all strings on cue", "rhythm/eighths"],
+    ["s2-3", "F major and the first barre", "fretboard/shapes"],
+  ]],
+  ["Months 7–9", "Melody, picking and ear", "Play a short melody by ear with even pick strokes and a deliberate change in volume.", "What does zero mean in tab?", "Play the open string.", [
+    ["tab", "Read guitar tab", "literacy/tab"],
+    ["s2-0", "Alternate picking across strings", "rhythm/eighths"],
+    ["notes", "Find notes in the first five frets", "fretboard/open"],
+    ["ear", "Match a melody by ear", "ear/direction"],
+    ["volume", "Control volume with the pick", "ear/rhythm"],
+  ]],
+  ["Months 10–12", "Keys, chords and a complete song", "Name the key and play one complete song from memory without losing the beat.", "Which notes form a major triad?", "The root, major third and perfect fifth.", [
+    ["major", "Play a major scale", "fretboard/scale"],
+    ["triads", "Find major and minor triads", "theory/triads"],
+    ["key", "Identify the key of a song", "theory/keys"],
+    ["transcribe", "Work out a song by ear", "ear/form"],
+    ["memory", "Play a complete song from memory", "ear/form"],
+  ]],
+  ["Months 13–18", "Blues rhythm and lead", "Keep a 12-bar shuffle going, then play short replies in the gaps. Recognize a minor blues ending.", "Where does the IV chord first enter a standard 12-bar blues without a quick change?", "Bar five. In E, that chord is A7.", [
+    ["dom", "Dominant seventh chords", "theory/sevenths"],
+    ["s5-0", "Follow a 12-bar blues in I, IV and V", "theory/keys"],
+    ["s5-1", "Play a shuffle rhythm", "rhythm/eighths"],
+    ["pent", "Minor pentatonic in one position", "fretboard/scale"],
+    ["solo", "Play a first blues solo", "fretboard/scale"],
+    ["s5-3", "B.B. King phrasing and space", "ear/rhythm"],
+    ["s5-4", "Follow a minor blues", "ear/bass"],
+  ]],
+  ["Months 19–24", "Jazz rhythm and improvisation", "Play a standard’s melody, comp for one chorus, solo for one and return to the melody in time.", "What makes a shell chord?", "Root, third and seventh. A bassist can cover the root.", [
+    ["s6-0", "Feel the swing pulse", "rhythm/pulse"],
+    ["jchords", "Major, minor and dominant sevenths", "theory/sevenths"],
+    ["s6-1", "Connect shell chords in a ii–V–I", "theory/inversions"],
+    ["s6-2", "Comp behind a melody", "theory/inversions"],
+    ["arp", "Outline chords with arpeggios", "theory/triads"],
+    ["s6-3", "Solo through chord changes", "ear/bass"],
+    ["s6-4", "Phrase a slow jazz ballad", "ear/rhythm"],
+  ]],
+  ["Year 3 · Electric", "Blues bends and clean jazz tone", "Match a bend to its target pitch, add vibrato and leave the other strings silent. Play clean jazz chords at the same volume.", "When should vibrato begin on a bent note?", "Once the pitch is stable.", [
+    ["amp", "Set a clean amp tone", "fretboard/register"],
+    ["s7-0", "Silence string noise under amplification", "fretboard/register"],
+    ["s7-1", "Bend to a target pitch", "ear/intervals"],
+    ["vibrato", "Control blues vibrato", "ear/intervals"],
+  ]],
+  ["Year 4 onward", "Blues and jazz with a band", "Count in a blues and a jazz standard. Trade backing and lead, follow the form and cue both endings.", "What do you agree on before a tune?", "Key, feel, tempo, form, solo order and ending.", [
+    ["jam", "Keep time with another player", "rhythm/gap"],
+    ["jblues", "Follow jazz blues changes", "theory/keys"],
+    ["s8-2", "Accompany a jazz soloist and trade roles", "ear/form"],
+  ]],
 ];
 export const modules = [], levelSkills = {}, exercises = [];
 plan.forEach(([period,title,checkpoint,recall,answer,rows],i)=>{
  const id=ids[i-1] || 0;
- const tracks=songSets[Math.max(i-1,0)].songs;
- const links=[
-   [],[0,0,1,0,2],[0,2,1,0,2],[0,1,0,1,0,1],[0,0,0,1,1],
-   [1,1,2,0,4],[0,1,3,4,5],[1,0,1],[0,1,2]
- ][i];
- levelSkills[id]=rows.map(([title,lesson,start,apply,check],n)=>({title,lesson,start,apply,check,song:tracks[links[n]]?.id}));
- modules.push(levelSkills[id].map((s,n)=>({id:'s'+i+'-'+n,title:s.title,skills:[n+1],song:s.song,practice:s.apply,pass:s.check})));
+ levelSkills[id]=rows.map(([id,title,lesson])=>({id,title,lesson}));
+ modules.push(rows.map(([id,title],n)=>({id,title,skills:[n+1]})));
  if(i) exercises.push({id,title,period,summary:period+' · '+checkpoint,entry:period,checkpoint,recall,answer,
-   steps:[rows[0][2],rows[0][3],tracks[0].play],study:rows.map(r=>r[1]),bpm:60,
-   expression:rows[1][3],arrange:rows[2][3],nylon:i<7?'Play with a pick on nylon. Keep the hands relaxed.':'Use electric guitar and check the noise between phrases.'});
+   study:[...new Set(rows.map(r=>r[2]))],bpm:60,
+   nylon:i<7?'Use a pick on nylon.':'Use electric guitar and check the noise between phrases.'});
 });
+export const firstSessionSteps = modules[0].map(m=>({...m,check:plan[0][2]}));

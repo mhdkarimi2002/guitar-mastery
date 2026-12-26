@@ -78,15 +78,15 @@ test('Render every level, study and assignment with isolated progress',async t=>
  await events.change({target:{dataset:{studyCheck:studyLessons[0].key},checked:true}});
  assert.match(go('study/theory'),/data-study-check="[^"]+" checked/);
 
- assert.match(go('guide/readiness'),/0\/11 skills · 0\/10 complete tunes/);
+ assert.match(go('guide/readiness'),/0\/6 skills · 0\/1 complete song/);
  const tunes=songSets.slice(0,4).flatMap(set=>set.songs);
  assert.equal(tunes.length,10);
  const markSong=(id,value)=>events.change({target:{dataset:{songStatus:id},value}});
  await markSong(tunes[0].id,'learned');
- assert.match(go('guide/readiness'),/0\/10 complete tunes/);
- for(const song of tunes) await markSong(song.id,'full-song');
- for(let i=0;i<11;i++)await events.change({target:{dataset:{ready:String(i)},checked:true}});
- assert.match(go('guide/readiness'),/11\/11 skills · 10\/10 complete tunes/);
+ assert.match(go('guide/readiness'),/0\/1 complete song/);
+ await markSong(tunes[0].id,'full-song');
+ for(let i=0;i<6;i++)await events.change({target:{dataset:{ready:String(i)},checked:true}});
+ assert.match(go('guide/readiness'),/6\/6 skills · 1\/1 complete song/);
  assert.match(go('guide'),/Ready for blues rhythm and lead/);
  assert.match(go('roadmap'),/0 of 9 passed/);
  assert.equal((go('roadmap').match(/data-lesson-check=/g)||[]).length,9);
