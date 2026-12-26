@@ -1,3 +1,4 @@
+import {skillLinks,starterLinks,studyLinks} from '../docs/links.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { exercises, songSets, modules, levelSkills, firstSessionSteps, lessonKey } from '../docs/midnight.js';
@@ -49,7 +50,27 @@ test('Render every level, study and assignment with isolated progress',async t=>
    ...chordLevels.map((_,i)=>'chordbook/'+i),...exercises.map(e=>'roadmap/'+e.id),
    ...songSets.flatMap(set=>set.songs.map(s=>'songs/'+set.level+'/'+s.id))])go(path);
  for(const e of exercises.slice(0,4)) assert.doesNotMatch(go('roadmap/'+e.id),/12-bar blues|jazz solo/i);
- assert.match(go('roadmap/blues'),/12-bar blues in E/);
+ const assertResources=(html,urls)=>{
+   const anchors=[...html.matchAll(/<a class="resource-link" href="([^"]+)" target="_blank" rel="noopener noreferrer">/g)];
+   assert.deepEqual(anchors.map(m=>m[1]),urls);
+   assert.ok(urls.every(url=>url && new URL(url).protocol==='https:'));
+   assert.doesNotMatch(html,/skill-tutorial|starter-instructions|How to start|Practice steps/);
+ };
+ for(const [i,units] of modules.entries()){
+   const html=go('roadmap/'+(exercises[i-1]?.id||0));
+   assertResources(html,units.map(m=>skillLinks[m.id]));
+   assert.equal((html.match(/data-module=/g)||[]).length,units.length);
+ }
+ assertResources(go('start'),firstSessionSteps.map(step=>starterLinks[step.id]));
+ for(const track of new Set(studyLessons.map(l=>l.track))){
+   const lessons=studyLessons.filter(l=>l.track===track);
+   assertResources(go('study/'+track),lessons.map(l=>studyLinks[l.path]));
+ }
+ await events.change({target:{dataset:{module:'s0-0'},checked:true}});
+ assert.match(go('roadmap/0'),/data-module="s0-0" checked/);
+ await events.change({target:{dataset:{studyCheck:studyLessons[0].key},checked:true}});
+ assert.match(go('study/theory'),/data-study-check="[^"]+" checked/);
+
  assert.match(go('guide/readiness'),/0\/11 skills · 0\/10 complete tunes/);
  const tunes=songSets.slice(0,4).flatMap(set=>set.songs);
  assert.equal(tunes.length,10);

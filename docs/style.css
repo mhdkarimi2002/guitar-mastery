@@ -644,3 +644,13 @@ dialog > * + * { margin-top: 12px; }
 .hero {background-color:#101e2b}
 .song-cover,.roadmap-art {object-fit:cover}
 @media(min-width:950px){.daily-plan{grid-template-columns:repeat(5,1fr)}}
+
+/* One outbound resource and an independent completion control per skill. */
+.resource-row {display:grid;grid-template-columns:40px minmax(0,1fr) 44px;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}
+.resource-row:target {background:var(--soft)}
+.resource-link {display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:4px;padding:12px 0;min-width:0;color:var(--ink);font-weight:650;text-decoration:none;overflow-wrap:anywhere}
+.resource-link small {font-size:.77rem;color:var(--muted);font-weight:450}
+.resource-link span[aria-hidden] {color:var(--accent)}
+.resource-link:hover>span,.resource-link:focus-visible>span {text-decoration:underline}
+.resource-row input[type=checkbox] {width:20px;height:20px;justify-self:center;cursor:pointer;accent-color:var(--accent);outline-offset:4px}
+.resource-list>.resource-link+.resource-link {border-top:1px solid var(--line)}
