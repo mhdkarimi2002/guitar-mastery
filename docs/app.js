@@ -515,7 +515,7 @@ function renderStudyTrack(track) {
 }
 
 function coverImage(song) {
-  return `<img class="song-cover" src="${sleeve(song.number)}" width="246" height="246" alt="" loading="lazy">`;
+  return `<img class="song-cover" src="covers/${song.id.normalize('NFD').replace(/\p{M}/gu,'')}.webp" width="246" height="246" alt="" loading="lazy">`;
 }
 
 const songPath = id => 'songs/' + songSets.find(set=>set.songs.some(song=>song.id===id)).level + '/' + id;

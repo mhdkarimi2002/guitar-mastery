@@ -1,3 +1,4 @@
+import {readFileSync} from "node:fs";
 import {skillLinks,starterLinks,studyLinks} from '../docs/links.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -50,6 +51,12 @@ test('Render every level, study and assignment with isolated progress',async t=>
    ...chordLevels.map((_,i)=>'chordbook/'+i),...exercises.map(e=>'roadmap/'+e.id),
    ...songSets.flatMap(set=>set.songs.map(s=>'songs/'+set.level+'/'+s.id))])go(path);
  for(const e of exercises.slice(0,4)) assert.doesNotMatch(go('roadmap/'+e.id),/12-bar blues|jazz solo/i);
+ const covers = [...go('songs').matchAll(/class="song-cover" src="(covers\/[a-z-]+\.webp)"/g)].map(m=>m[1]);
+ assert.equal(new Set(covers).size,songSets.flatMap(s=>s.songs).length);
+ for(const cover of covers){
+   const file=readFileSync(new URL('../docs/'+cover,import.meta.url));
+   assert.equal(file.toString('ascii',8,12),'WEBP');
+ }
  const assertResources=(html,urls)=>{
    const anchors=[...html.matchAll(/<a class="resource-link" href="([^"]+)" target="_blank" rel="noopener noreferrer">/g)];
    assert.deepEqual(anchors.map(m=>m[1]),urls);
